@@ -21,7 +21,7 @@ import {
 import { FIELDS, getMap as mapFor, loadMaps } from "./maps.js";
 import { SYSTEM_PROMPT, buildGradeRequest, buildLessonRequest } from "./lesson.js";
 import { mockGrade, mockLesson } from "./mock.js";
-import { DEMO_KEY, askForJSON, clearKey, getKey, isDemo, maskedKey, setKey, testKey } from "./ai.js";
+import { DEMO_KEY, askForJSON, cleanKey, clearKey, getKey, isDemo, maskedKey, setKey, testKey } from "./ai.js";
 
 const FORMAT_LABELS = {
   typed: "Quick answer",
@@ -594,7 +594,7 @@ function settings(firstRun = false) {
   </main>`);
   document.getElementById("savekey").onclick = async () => {
     const input = document.getElementById("key");
-    const v = input.value.trim().replace(/\s+/g, "");
+    const v = cleanKey(input.value);
     const msg = document.getElementById("keymsg");
     if (!v) {
       input.focus();
@@ -602,6 +602,10 @@ function settings(firstRun = false) {
     }
     if (v !== DEMO_KEY && !v.startsWith("sk-ant-")) {
       msg.innerHTML = `<p class="error">That doesn't look like an Anthropic API key. It should start with sk-ant-.</p>`;
+      return;
+    }
+    if (v !== DEMO_KEY && (v.includes("…") || v.includes("...") || v.length < 60)) {
+      msg.innerHTML = `<p class="error">That key looks cut short (${v.length} characters; full keys are about 100). The Console shows the full key only once, right after you create it. Create a new key and copy it from that screen.</p>`;
       return;
     }
     const previous = getKey();
@@ -666,12 +670,22 @@ function settings(firstRun = false) {
 
 function errorBox(err, back) {
   const hint = err.kind === "key" ? ` <button class="link" data-go="settings">Open Settings</button>` : "";
-  return `<div class="card error"><p>${esc(err.message || "Something went wrong.")}${hint}</p>${back ? `<button class="link" data-go="${back}">Back</button>` : ""}</div>`;
+  const more = err.details ? `<p class="muted small">Details from Anthropic: ${esc(err.details)}</p>` : "";
+  return `<div class="card error"><p>${esc(err.message || "Something went wrong.")}${hint}</p>${more}${back ? `<button class="link" data-go="${back}">Back</button>` : ""}</div>`;
 }
 
 // ---------- start ----------
 
 if ("serviceWorker" in navigator) {
+  // When an update installs, reload once so the new version shows right away.
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hadController && !reloaded) {
+      reloaded = true;
+      location.reload();
+    }
+  });
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 home();

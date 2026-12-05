@@ -1,6 +1,6 @@
 // Offline shell: the app's own files and concept maps load even with a bad
 // connection. Calls to Anthropic (a different site) are never cached.
-const CACHE = "core-learning-v2";
+const CACHE = "core-learning-v3";
 const SHELL = [
   "./",
   "index.html",
@@ -24,7 +24,7 @@ const SHELL = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
