@@ -2,7 +2,40 @@
 
 A phone learning app that teaches one short lesson a day. You open it, pick a field (or let it choose), and it teaches one narrow concept in about five minutes. Each lesson starts with a puzzle or a "why does this happen?" question, opens with a quick recall of an earlier concept it builds on, and ends with active recall. Spaced review runs in the background, so there are no cards to manage.
 
-It's planned as a web app for iPhone. The project is still in the planning stage; there's no app code yet.
+It's a web app you add to your iPhone home screen. A first working prototype covers personal finance only. To put it on your phone, follow [DEPLOY.md](DEPLOY.md).
+
+## The app (prototype)
+
+What works now, for personal finance:
+
+- "Pick a field, or should I choose?" on the home screen (the other five fields show as coming soon).
+- Each lesson is chosen from the concept map: the next concept whose prerequisites you've learned, preferring one that builds on something due for review.
+- A lesson opens with a recall question on an earlier concept it builds on, then a hook, a short lesson, a takeaway with a cross-field connection, and questions.
+- Seven question formats: quick answer, name it (reverse), fill in the blank, spot the error, put in order, one sentence, and use it (scenario). Formats rotate so a concept isn't asked the same way twice in a row.
+- Confidence bets on every question. A confident mistake gets an explanation of the mix-up, a follow-up question in a different format before the lesson ends, and an early review.
+- Spaced review runs in the background. Due concepts show up inside new lessons as review questions, and you can tap a learned concept under "Your concepts" to quiz yourself.
+- Progress is saved on the phone only, with backup and restore in Settings.
+
+Not built yet: the visual knowledge map, the other five fields, and checked source links.
+
+### How it's put together
+
+- `public/` is the app itself: plain HTML, CSS, and JavaScript with no build step. `public/js/store.js` holds progress, spaced review, and lesson choice. `public/js/app.js` is the screens.
+- `api/` holds three small server functions that run on Vercel. `api/lesson.js` writes a lesson, `api/grade.js` grades typed answers, and `api/map.js` serves the concept maps. They read the Anthropic API key from an environment variable, so the key never appears in the code or in your browser. Every request needs the app passcode.
+- `lib/` is shared server code. `lib/lesson.js` builds the prompts from the concept map and checks that every requested concept exists in it, so the AI can't wander outside the map.
+- Lessons use Claude Opus 5.5 (`claude-opus-5-5`).
+
+### Running it on a computer (optional)
+
+With Node.js 20 or newer:
+
+```
+npm install
+npm test
+APP_PASSCODE=test MOCK_AI=1 npm run dev
+```
+
+`MOCK_AI=1` uses canned lessons so you can click through without an API key. To use the real AI locally, set `ANTHROPIC_API_KEY` instead of `MOCK_AI`.
 
 ## Concept maps
 
