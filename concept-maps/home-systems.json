@@ -1,0 +1,1107 @@
+{
+  "schema_version": 1,
+  "field": {
+    "id": "home",
+    "name": "Home systems",
+    "locale": "US"
+  },
+  "units": [
+    {
+      "id": "house",
+      "name": "How a house works"
+    },
+    {
+      "id": "water",
+      "name": "Plumbing and water"
+    },
+    {
+      "id": "electrical",
+      "name": "Electrical"
+    },
+    {
+      "id": "hvac",
+      "name": "Heating and cooling"
+    },
+    {
+      "id": "envelope",
+      "name": "Roof, walls, and moisture"
+    },
+    {
+      "id": "safety",
+      "name": "Home safety"
+    },
+    {
+      "id": "ownership",
+      "name": "Owning and maintaining"
+    }
+  ],
+  "link_types": {
+    "foundation": "The linked concept explains why this one works.",
+    "application": "This concept gets used or shows up in the linked field.",
+    "parallel": "Same underlying idea in a different setting."
+  },
+  "concepts": [
+    {
+      "id": "home.how_a_house_works",
+      "name": "How a house works",
+      "unit": "house",
+      "order": 1,
+      "summary": "A house is a structure plus systems (water, power, air) wrapped in an envelope that keeps weather out.",
+      "prereqs": [],
+      "hook": "A house keeps water, air, and heat on the right side of its walls. Which one does the most damage when it gets loose?",
+      "links": [
+        {
+          "to": "pf.home_buying_costs",
+          "type": "application",
+          "why": "What you're buying is a set of systems, not just rooms."
+        }
+      ],
+      "sources": [
+        "U.S. Department of Energy",
+        "InterNACHI"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.building_envelope",
+      "name": "The building envelope",
+      "unit": "house",
+      "order": 2,
+      "summary": "Roof, walls, foundation, and windows control water, air, heat, and vapor, in that order of importance.",
+      "prereqs": [
+        "home.how_a_house_works"
+      ],
+      "hook": "Why can a brand-new, airtight house grow mold faster than a drafty old one?",
+      "links": [
+        {
+          "to": "phys.heat_transfer",
+          "type": "foundation",
+          "why": "How heat moves through walls."
+        }
+      ],
+      "sources": [
+        "U.S. Department of Energy",
+        "Building Science Corporation"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.water_supply_and_pressure",
+      "name": "Water supply and pressure",
+      "unit": "water",
+      "order": 3,
+      "summary": "Clean water arrives under pressure through supply pipes; waste leaves by gravity through separate drains.",
+      "prereqs": [
+        "home.how_a_house_works"
+      ],
+      "hook": "Why can water reach a second-floor shower without a pump, while drains have to slope downhill?",
+      "links": [
+        {
+          "to": "phys.pressure",
+          "type": "foundation",
+          "why": "What water pressure is."
+        },
+        {
+          "to": "phys.fluid_flow",
+          "type": "foundation",
+          "why": "Why pipe size and length affect flow."
+        },
+        {
+          "to": "econ.flows_vs_stocks",
+          "type": "parallel",
+          "why": "Flow rate vs. stored volume."
+        }
+      ],
+      "sources": [
+        "U.S. EPA (WaterSense)",
+        "InterNACHI"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.shutoff_valves",
+      "name": "Shutoff valves",
+      "unit": "water",
+      "order": 4,
+      "summary": "Knowing where your main and fixture shutoffs are is the single fastest way to limit water damage.",
+      "prereqs": [
+        "home.water_supply_and_pressure"
+      ],
+      "hook": "A pipe bursts and water pours into your kitchen. Where's the valve that stops it, and could you find it in the dark?",
+      "links": [
+        {
+          "to": "pf.home_renters_insurance",
+          "type": "application",
+          "why": "Fast shutoff limits claims and deductibles."
+        }
+      ],
+      "sources": [
+        "American Red Cross",
+        "InterNACHI"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.drain_and_vent_system",
+      "name": "Drains, traps, and vents",
+      "unit": "water",
+      "order": 5,
+      "summary": "U-shaped traps hold water to block sewer gas, and roof vents let air in so drains flow and traps stay full.",
+      "prereqs": [
+        "home.water_supply_and_pressure"
+      ],
+      "hook": "Why is there always a little water sitting in the U-shaped pipe under your sink?",
+      "links": [
+        {
+          "to": "phys.atmospheric_pressure",
+          "type": "foundation",
+          "why": "Vents equalize air pressure so traps don't siphon dry."
+        }
+      ],
+      "sources": [
+        "InterNACHI",
+        "International Code Council (plumbing code)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.fixtures_and_clogs",
+      "name": "Toilets, faucets, and clogs",
+      "unit": "water",
+      "order": 6,
+      "summary": "How toilets flush and refill, why faucets drip, and how most clogs form and get cleared.",
+      "prereqs": [
+        "home.drain_and_vent_system"
+      ],
+      "hook": "Why do 'flushable' wipes clog pipes even though they flush?",
+      "links": [
+        {
+          "to": "crit.evaluating_sources",
+          "type": "application",
+          "why": "Marketing labels vs. what testing shows."
+        }
+      ],
+      "sources": [
+        "U.S. EPA (WaterSense)",
+        "Municipal wastewater utilities"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.water_heaters",
+      "name": "Water heaters",
+      "unit": "water",
+      "order": 7,
+      "summary": "Tank and tankless heaters, temperature settings, sediment, and the pressure relief valve that prevents explosions.",
+      "prereqs": [
+        "home.water_supply_and_pressure"
+      ],
+      "hook": "Why do many experts recommend setting your water heater to 120\u00b0F?",
+      "links": [
+        {
+          "to": "health.burns_and_heat_illness",
+          "type": "application",
+          "why": "Scald risk rises fast above 120\u00b0F."
+        },
+        {
+          "to": "health.bacterial_growth",
+          "type": "application",
+          "why": "Too low a setting can let Legionella grow."
+        },
+        {
+          "to": "phys.temperature_and_heat",
+          "type": "foundation",
+          "why": "Heating water takes a lot of energy."
+        }
+      ],
+      "sources": [
+        "U.S. Department of Energy",
+        "CDC (Legionella)",
+        "U.S. Consumer Product Safety Commission"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.water_damage",
+      "name": "Water damage",
+      "unit": "water",
+      "order": 8,
+      "summary": "Leaks, overflows, and floods are among the costliest home problems; how fast you catch them decides the cost.",
+      "prereqs": [
+        "home.shutoff_valves",
+        "home.building_envelope"
+      ],
+      "hook": "Why can a slow hidden leak end up costing more than a dramatic burst pipe?",
+      "links": [
+        {
+          "to": "pf.home_renters_insurance",
+          "type": "application",
+          "why": "Sudden vs. gradual damage is treated differently by insurers."
+        },
+        {
+          "to": "health.allergies_and_asthma",
+          "type": "application",
+          "why": "Damp homes worsen asthma."
+        }
+      ],
+      "sources": [
+        "Insurance Information Institute",
+        "U.S. EPA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.frozen_pipes",
+      "name": "Frozen pipes",
+      "unit": "water",
+      "order": 9,
+      "summary": "Pipes in cold spots can freeze and burst; heat, insulation, and dripping faucets prevent it.",
+      "prereqs": [
+        "home.water_supply_and_pressure",
+        "home.water_damage"
+      ],
+      "hook": "Why do plumbers say to let a faucet drip on very cold nights?",
+      "links": [
+        {
+          "to": "phys.thermal_expansion",
+          "type": "foundation",
+          "why": "Water expands when it freezes."
+        }
+      ],
+      "sources": [
+        "American Red Cross",
+        "Insurance Institute for Business and Home Safety"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.drainage_and_grading",
+      "name": "Gutters, grading, and sump pumps",
+      "unit": "water",
+      "order": 10,
+      "summary": "Moving rainwater away from the foundation prevents most wet basements and foundation trouble.",
+      "prereqs": [
+        "home.building_envelope",
+        "home.water_damage"
+      ],
+      "hook": "Most wet basements are fixed outside the house, not inside. Why?",
+      "links": [
+        {
+          "to": "crit.probability_over_time",
+          "type": "application",
+          "why": "Heavy storms are near-certain over the life of a house."
+        },
+        {
+          "to": "pf.home_renters_insurance",
+          "type": "application",
+          "why": "Sump pump backup needs separate coverage."
+        }
+      ],
+      "sources": [
+        "Building Science Corporation",
+        "FEMA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.service_panel_and_breakers",
+      "name": "The electrical panel and breakers",
+      "unit": "electrical",
+      "order": 11,
+      "summary": "Power arrives at the panel, which splits it into circuits, each protected by a breaker that trips on overload.",
+      "prereqs": [
+        "home.how_a_house_works"
+      ],
+      "hook": "The power goes out in one room but not the rest of the house. What happened, and where do you fix it?",
+      "links": [
+        {
+          "to": "phys.ac_vs_dc",
+          "type": "foundation",
+          "why": "How 120 and 240 volts reach your panel."
+        },
+        {
+          "to": "phys.grounding_and_faults",
+          "type": "foundation",
+          "why": "Why breakers trip."
+        }
+      ],
+      "sources": [
+        "U.S. Consumer Product Safety Commission",
+        "NFPA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.circuits_and_amperage",
+      "name": "Circuits and amperage",
+      "unit": "electrical",
+      "order": 12,
+      "summary": "Each circuit is rated for a maximum current (often 15 or 20 amps), and wire size must match.",
+      "prereqs": [
+        "home.service_panel_and_breakers"
+      ],
+      "hook": "Why does a 15-amp circuit trip when you run a hair dryer and a space heater at the same time?",
+      "links": [
+        {
+          "to": "phys.circuits",
+          "type": "foundation",
+          "why": "Household circuits are wired in parallel."
+        },
+        {
+          "to": "phys.electrical_power_and_heating",
+          "type": "foundation",
+          "why": "Watts = volts x amps."
+        }
+      ],
+      "sources": [
+        "NFPA",
+        "U.S. Consumer Product Safety Commission"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.electrical_load",
+      "name": "Electrical load and extension cords",
+      "unit": "electrical",
+      "order": 13,
+      "summary": "Adding up what's plugged in tells you whether a circuit or cord is overloaded.",
+      "prereqs": [
+        "home.circuits_and_amperage"
+      ],
+      "hook": "How many things can you safely plug into one circuit?",
+      "links": [
+        {
+          "to": "phys.electrical_power_and_heating",
+          "type": "foundation",
+          "why": "Overloaded wires overheat."
+        },
+        {
+          "to": "crit.fermi_estimation",
+          "type": "application",
+          "why": "Quick wattage math."
+        },
+        {
+          "to": "pf.fixed_vs_variable",
+          "type": "application",
+          "why": "Big loads drive your electric bill."
+        }
+      ],
+      "sources": [
+        "NFPA",
+        "U.S. Consumer Product Safety Commission"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.grounding_and_outlets",
+      "name": "Outlets and grounding",
+      "unit": "electrical",
+      "order": 14,
+      "summary": "Three-prong outlets include a ground path for fault current; old two-slot outlets lack it.",
+      "prereqs": [
+        "home.circuits_and_amperage"
+      ],
+      "hook": "Why do some older houses have outlets with only two slots, and is that a problem?",
+      "links": [
+        {
+          "to": "phys.grounding_and_faults",
+          "type": "foundation",
+          "why": "What the ground wire does."
+        }
+      ],
+      "sources": [
+        "U.S. Consumer Product Safety Commission",
+        "InterNACHI"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.gfci_and_afci",
+      "name": "GFCI and AFCI protection",
+      "unit": "electrical",
+      "order": 15,
+      "summary": "GFCIs cut power when current leaks through a person; AFCIs cut power when wiring arcs and could start a fire.",
+      "prereqs": [
+        "home.grounding_and_outlets"
+      ],
+      "hook": "Why do bathroom outlets have little 'Test' and 'Reset' buttons?",
+      "links": [
+        {
+          "to": "phys.resistance_and_ohms_law",
+          "type": "foundation",
+          "why": "Wet skin lowers resistance."
+        },
+        {
+          "to": "health.electric_shock",
+          "type": "application",
+          "why": "GFCIs prevent electrocution."
+        }
+      ],
+      "sources": [
+        "U.S. Consumer Product Safety Commission",
+        "NFPA",
+        "OSHA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.electrical_safety_limits",
+      "name": "Electrical DIY: where the line is",
+      "unit": "electrical",
+      "order": 16,
+      "summary": "Some electrical jobs are safe for careful homeowners with the power off; others need a permit or a licensed electrician.",
+      "prereqs": [
+        "home.electrical_load",
+        "home.gfci_and_afci"
+      ],
+      "hook": "Swapping a light fixture is often a fine DIY job. Adding a new circuit usually isn't. Where's the line?",
+      "links": [
+        {
+          "to": "phys.voltage",
+          "type": "foundation",
+          "why": "Why touching a live wire while grounded is deadly."
+        },
+        {
+          "to": "phys.electric_shock",
+          "type": "foundation",
+          "why": "What shock does to the body."
+        }
+      ],
+      "sources": [
+        "NFPA",
+        "Local building departments"
+      ],
+      "facts_that_change": [
+        "Local permit rules"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "home.furnaces",
+      "name": "Furnaces and boilers",
+      "unit": "hvac",
+      "order": 17,
+      "summary": "Furnaces heat air and boilers heat water; efficiency (AFUE) says how much fuel becomes usable heat.",
+      "prereqs": [
+        "home.how_a_house_works"
+      ],
+      "hook": "A furnace rated 95% AFUE and one rated 80%. Where does the missing heat go?",
+      "links": [
+        {
+          "to": "phys.heat_engines",
+          "type": "parallel",
+          "why": "Combustion always loses some heat."
+        },
+        {
+          "to": "pf.fixed_vs_variable",
+          "type": "application",
+          "why": "Heating is a major household cost."
+        }
+      ],
+      "sources": [
+        "U.S. Department of Energy",
+        "ENERGY STAR"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.heat_pumps_and_ac",
+      "name": "Air conditioners and heat pumps",
+      "unit": "hvac",
+      "order": 18,
+      "summary": "Both move heat with refrigerant; a heat pump runs the cycle in either direction to heat or cool.",
+      "prereqs": [
+        "home.furnaces"
+      ],
+      "hook": "Your air conditioner drips water outside. Where does it come from?",
+      "links": [
+        {
+          "to": "phys.heat_pumps_and_refrigeration",
+          "type": "foundation",
+          "why": "How moving heat works."
+        },
+        {
+          "to": "phys.phase_changes",
+          "type": "foundation",
+          "why": "Refrigerant absorbs heat as it evaporates."
+        }
+      ],
+      "sources": [
+        "U.S. Department of Energy",
+        "ENERGY STAR"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.ducts_and_filters",
+      "name": "Ducts and air filters",
+      "unit": "hvac",
+      "order": 19,
+      "summary": "Ducts deliver conditioned air; dirty filters and leaky ducts waste energy and strain equipment.",
+      "prereqs": [
+        "home.furnaces"
+      ],
+      "hook": "Why can a clogged furnace filter raise your energy bill and shorten your system's life?",
+      "links": [
+        {
+          "to": "phys.fluid_flow",
+          "type": "foundation",
+          "why": "Restricted airflow follows the same rules as water in pipes."
+        },
+        {
+          "to": "health.allergies_and_asthma",
+          "type": "application",
+          "why": "Filters affect indoor allergens."
+        }
+      ],
+      "sources": [
+        "ENERGY STAR",
+        "U.S. EPA (Indoor Air Quality)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.ventilation_and_humidity",
+      "name": "Ventilation and humidity",
+      "unit": "hvac",
+      "order": 20,
+      "summary": "Bathroom and kitchen fans remove moisture and pollutants; indoor humidity around 30 to 50% limits mold and dust mites.",
+      "prereqs": [
+        "home.ducts_and_filters",
+        "home.building_envelope"
+      ],
+      "hook": "Why does a bathroom exhaust fan matter more than it seems?",
+      "links": [
+        {
+          "to": "phys.phase_changes",
+          "type": "foundation",
+          "why": "Condensation forms when moist air cools."
+        },
+        {
+          "to": "health.allergies_and_asthma",
+          "type": "application",
+          "why": "Humidity drives mold and dust mites."
+        }
+      ],
+      "sources": [
+        "U.S. EPA (Indoor Air Quality)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.roofing",
+      "name": "Roofs",
+      "unit": "envelope",
+      "order": 21,
+      "summary": "How shingles, flashing, and underlayment shed water, how long roofs last, and early warning signs.",
+      "prereqs": [
+        "home.building_envelope"
+      ],
+      "hook": "Asphalt shingle roofs often last around 20 to 30 years. What usually fails first?",
+      "links": [
+        {
+          "to": "pf.home_renters_insurance",
+          "type": "application",
+          "why": "Roof age affects coverage and claims."
+        },
+        {
+          "to": "phys.thermal_expansion",
+          "type": "foundation",
+          "why": "Freeze-thaw and ice dams."
+        },
+        {
+          "to": "pf.sinking_funds",
+          "type": "application",
+          "why": "Saving ahead for replacement."
+        }
+      ],
+      "sources": [
+        "InterNACHI",
+        "Insurance Institute for Business and Home Safety"
+      ],
+      "facts_that_change": [
+        "Typical replacement costs"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "home.insulation_and_air_sealing",
+      "name": "Insulation and air sealing",
+      "unit": "envelope",
+      "order": 22,
+      "summary": "Insulation slows heat flow (measured by R-value); air sealing stops drafts. You need both.",
+      "prereqs": [
+        "home.building_envelope"
+      ],
+      "hook": "Your attic has thick insulation, but the house is still drafty. Why doesn't insulation stop drafts?",
+      "links": [
+        {
+          "to": "phys.heat_transfer",
+          "type": "foundation",
+          "why": "Conduction vs. convection."
+        }
+      ],
+      "sources": [
+        "U.S. Department of Energy",
+        "ENERGY STAR"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.windows",
+      "name": "Windows",
+      "unit": "envelope",
+      "order": 23,
+      "summary": "Glazing, frames, and coatings set how much heat and light pass through; condensation reveals humidity and cold spots.",
+      "prereqs": [
+        "home.insulation_and_air_sealing"
+      ],
+      "hook": "Why does condensation form on the inside of windows in winter?",
+      "links": [
+        {
+          "to": "phys.light_and_em_spectrum",
+          "type": "foundation",
+          "why": "Low-E coatings filter infrared."
+        },
+        {
+          "to": "phys.phase_changes",
+          "type": "foundation",
+          "why": "Condensation on cold surfaces."
+        }
+      ],
+      "sources": [
+        "U.S. Department of Energy",
+        "Efficient Windows Collaborative"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.foundations_and_basements",
+      "name": "Foundations and basements",
+      "unit": "envelope",
+      "order": 24,
+      "summary": "Slab, crawlspace, and basement foundations, and how to tell harmless cracks from structural ones.",
+      "prereqs": [
+        "home.drainage_and_grading"
+      ],
+      "hook": "Why do some basement wall cracks mean nothing, while others mean serious trouble?",
+      "links": [
+        {
+          "to": "pf.home_buying_costs",
+          "type": "application",
+          "why": "Foundation issues can sink a home purchase."
+        }
+      ],
+      "sources": [
+        "InterNACHI",
+        "Building Science Corporation"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.mold",
+      "name": "Mold and moisture",
+      "unit": "envelope",
+      "order": 25,
+      "summary": "Mold needs moisture; fixing the water source matters far more than cleaning the mold.",
+      "prereqs": [
+        "home.ventilation_and_humidity",
+        "home.water_damage"
+      ],
+      "hook": "Bleach makes mold on a wall disappear. Why does it often come back?",
+      "links": [
+        {
+          "to": "health.allergies_and_asthma",
+          "type": "application",
+          "why": "Mold triggers asthma and allergies."
+        },
+        {
+          "to": "crit.evaluating_sources",
+          "type": "application",
+          "why": "Separating real mold risks from scare marketing."
+        }
+      ],
+      "sources": [
+        "U.S. EPA (A Brief Guide to Mold)",
+        "CDC"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.fire_safety",
+      "name": "Fire safety",
+      "unit": "safety",
+      "order": 26,
+      "summary": "Smoke alarms, escape plans, extinguishers, and the most common causes of house fires.",
+      "prereqs": [
+        "home.electrical_safety_limits"
+      ],
+      "hook": "Smoke alarms should be replaced about every 10 years, even if they still beep when tested. Why?",
+      "links": [
+        {
+          "to": "phys.density",
+          "type": "foundation",
+          "why": "Why water spreads grease fires."
+        },
+        {
+          "to": "phys.electrical_power_and_heating",
+          "type": "foundation",
+          "why": "Overheated cords and wiring."
+        }
+      ],
+      "sources": [
+        "NFPA",
+        "U.S. Fire Administration"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.carbon_monoxide",
+      "name": "Carbon monoxide",
+      "unit": "safety",
+      "order": 27,
+      "summary": "Fuel-burning appliances can leak an odorless gas that blocks oxygen in your blood; detectors are the only warning.",
+      "prereqs": [
+        "home.furnaces"
+      ],
+      "hook": "Carbon monoxide has no smell. How do people end up poisoned in their own homes?",
+      "links": [
+        {
+          "to": "health.lungs_and_breathing",
+          "type": "application",
+          "why": "CO displaces oxygen in the blood."
+        }
+      ],
+      "sources": [
+        "CDC",
+        "U.S. Consumer Product Safety Commission"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.radon",
+      "name": "Radon",
+      "unit": "safety",
+      "order": 28,
+      "summary": "A natural radioactive gas from soil that can build up indoors; testing is cheap and fixes work.",
+      "prereqs": [
+        "home.foundations_and_basements"
+      ],
+      "hook": "Radon is the second leading cause of lung cancer in the U.S. Why have most people never tested for it?",
+      "links": [
+        {
+          "to": "phys.ionizing_radiation",
+          "type": "foundation",
+          "why": "Radon's radiation damages lung tissue."
+        },
+        {
+          "to": "health.cancer_basics",
+          "type": "application",
+          "why": "Radon and lung cancer risk."
+        },
+        {
+          "to": "crit.cognitive_biases",
+          "type": "application",
+          "why": "Invisible risks get ignored."
+        }
+      ],
+      "sources": [
+        "U.S. EPA",
+        "National Cancer Institute"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.ladder_and_tool_safety",
+      "name": "Ladder and tool safety",
+      "unit": "safety",
+      "order": 29,
+      "summary": "Ladder setup, power tool basics, and the protective gear that prevents most DIY injuries.",
+      "prereqs": [
+        "home.how_a_house_works"
+      ],
+      "hook": "What is the 4-to-1 rule for setting up a ladder, and why does it matter?",
+      "links": [
+        {
+          "to": "phys.center_of_mass_and_torque",
+          "type": "foundation",
+          "why": "Why ladders tip."
+        },
+        {
+          "to": "health.injury_prevention",
+          "type": "application",
+          "why": "Falls are a leading cause of injury."
+        }
+      ],
+      "sources": [
+        "OSHA",
+        "U.S. Consumer Product Safety Commission"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.lead_and_asbestos",
+      "name": "Lead paint and asbestos",
+      "unit": "safety",
+      "order": 30,
+      "summary": "Older homes may contain lead paint (pre-1978) or asbestos; disturbing them is the main danger.",
+      "prereqs": [
+        "home.how_a_house_works"
+      ],
+      "hook": "Your house was built in 1970 and has old paint. Why is sanding it worse than leaving it alone?",
+      "links": [
+        {
+          "to": "health.dose_and_toxicity",
+          "type": "application",
+          "why": "Lead harms children even at low doses."
+        },
+        {
+          "to": "pf.home_buying_costs",
+          "type": "application",
+          "why": "Disclosure rules for older homes."
+        }
+      ],
+      "sources": [
+        "U.S. EPA",
+        "CDC"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.energy_efficiency",
+      "name": "Energy efficiency",
+      "unit": "ownership",
+      "order": 31,
+      "summary": "Heating and cooling dominate most home energy use; air sealing, insulation, and efficient equipment cut it most.",
+      "prereqs": [
+        "home.insulation_and_air_sealing",
+        "home.heat_pumps_and_ac",
+        "home.electrical_load"
+      ],
+      "hook": "Heating and cooling are the biggest energy users in most U.S. homes. Which upgrades actually pay for themselves?",
+      "links": [
+        {
+          "to": "phys.energy_and_power",
+          "type": "foundation",
+          "why": "Reading kilowatt-hours and therms."
+        },
+        {
+          "to": "pf.time_value_of_money",
+          "type": "application",
+          "why": "Payback periods for upgrades."
+        },
+        {
+          "to": "pf.fixed_vs_variable",
+          "type": "application",
+          "why": "Lowering utility bills."
+        }
+      ],
+      "sources": [
+        "U.S. Department of Energy",
+        "ENERGY STAR",
+        "U.S. Energy Information Administration"
+      ],
+      "facts_that_change": [
+        "Tax credits and rebates"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "home.component_lifespans",
+      "name": "How long things last",
+      "unit": "ownership",
+      "order": 32,
+      "summary": "Water heaters, roofs, HVAC, and appliances have typical lifespans you can plan around.",
+      "prereqs": [
+        "home.water_heaters",
+        "home.heat_pumps_and_ac",
+        "home.roofing"
+      ],
+      "hook": "Tank water heaters typically last about 8 to 12 years. Why does knowing that save you money?",
+      "links": [
+        {
+          "to": "pf.sinking_funds",
+          "type": "application",
+          "why": "Saving ahead for replacements."
+        },
+        {
+          "to": "pf.emergency_fund",
+          "type": "application",
+          "why": "Many 'emergencies' are predictable."
+        }
+      ],
+      "sources": [
+        "U.S. Department of Energy",
+        "InterNACHI"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.maintenance_schedule",
+      "name": "Seasonal maintenance",
+      "unit": "ownership",
+      "order": 33,
+      "summary": "A short list of seasonal checks (gutters, filters, smoke alarms, shutoffs) prevents most expensive failures.",
+      "prereqs": [
+        "home.component_lifespans"
+      ],
+      "hook": "Which 15-minute jobs each season prevent the most expensive repairs?",
+      "links": [
+        {
+          "to": "health.preventive_care",
+          "type": "parallel",
+          "why": "Same logic as health screenings: small checks catch big problems."
+        }
+      ],
+      "sources": [
+        "InterNACHI",
+        "ENERGY STAR"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.maintenance_costs",
+      "name": "The cost of upkeep",
+      "unit": "ownership",
+      "order": 34,
+      "summary": "A common rule of thumb is 1 to 4% of a home's value per year for maintenance, varying with age and climate.",
+      "prereqs": [
+        "home.component_lifespans"
+      ],
+      "hook": "Why is the usual home maintenance budget such a wide range, 1 to 4% of the home's value a year?",
+      "links": [
+        {
+          "to": "pf.rent_vs_buy",
+          "type": "application",
+          "why": "Upkeep is a big part of owning's true cost."
+        },
+        {
+          "to": "crit.uncertainty_and_ranges",
+          "type": "foundation",
+          "why": "Why the estimate is a range."
+        }
+      ],
+      "sources": [
+        "Freddie Mac",
+        "HUD"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.home_inspection",
+      "name": "Home inspections",
+      "unit": "ownership",
+      "order": 35,
+      "summary": "What an inspector checks, what they can't see, and how to read the report before buying.",
+      "prereqs": [
+        "home.component_lifespans"
+      ],
+      "hook": "What can a home inspector find, and what can't they see?",
+      "links": [
+        {
+          "to": "pf.home_buying_costs",
+          "type": "application",
+          "why": "Inspection before closing."
+        },
+        {
+          "to": "econ.information_asymmetry",
+          "type": "foundation",
+          "why": "Sellers know more than buyers."
+        }
+      ],
+      "sources": [
+        "HUD",
+        "InterNACHI",
+        "ASHI"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "home.permits_and_codes",
+      "name": "Building codes and permits",
+      "unit": "ownership",
+      "order": 36,
+      "summary": "Codes set minimum safety standards; permits make sure work meets them, and unpermitted work can haunt a sale.",
+      "prereqs": [
+        "home.electrical_safety_limits"
+      ],
+      "hook": "Why can unpermitted work cause problems when you sell a house years later?",
+      "links": [
+        {
+          "to": "pf.home_renters_insurance",
+          "type": "application",
+          "why": "Insurers can deny claims tied to unpermitted work."
+        }
+      ],
+      "sources": [
+        "International Code Council",
+        "Local building departments"
+      ],
+      "facts_that_change": [
+        "Local code adoption"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "home.hiring_contractors",
+      "name": "Hiring contractors",
+      "unit": "ownership",
+      "order": 37,
+      "summary": "Licenses, insurance, written estimates, and payment schedules protect you; the lowest bid isn't always the cheapest.",
+      "prereqs": [
+        "home.permits_and_codes"
+      ],
+      "hook": "Why can the lowest bid end up being the most expensive?",
+      "links": [
+        {
+          "to": "pf.investment_scams",
+          "type": "parallel",
+          "why": "Same red flags: pressure, cash only, large upfront payment."
+        },
+        {
+          "to": "crit.persuasion_red_flags",
+          "type": "application",
+          "why": "Storm-chaser contractor tactics."
+        }
+      ],
+      "sources": [
+        "FTC",
+        "State contractor licensing boards"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    }
+  ]
+}

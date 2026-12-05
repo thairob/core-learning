@@ -1,0 +1,1145 @@
+{
+  "schema_version": 1,
+  "field": {
+    "id": "econ",
+    "name": "Economics",
+    "locale": "US"
+  },
+  "units": [
+    {
+      "id": "core",
+      "name": "Core ideas"
+    },
+    {
+      "id": "markets",
+      "name": "How markets work"
+    },
+    {
+      "id": "market_failures",
+      "name": "When markets fail"
+    },
+    {
+      "id": "work_firms",
+      "name": "Work and companies"
+    },
+    {
+      "id": "money",
+      "name": "Money, banking, and inflation"
+    },
+    {
+      "id": "macro",
+      "name": "The whole economy"
+    },
+    {
+      "id": "government",
+      "name": "Government and the economy"
+    },
+    {
+      "id": "global",
+      "name": "Trade and the world"
+    },
+    {
+      "id": "behavior",
+      "name": "Behavior and financial markets"
+    }
+  ],
+  "link_types": {
+    "foundation": "The linked concept explains why this one works.",
+    "application": "This concept gets used or shows up in the linked field.",
+    "parallel": "Same underlying idea in a different setting."
+  },
+  "concepts": [
+    {
+      "id": "econ.scarcity",
+      "name": "Scarcity",
+      "unit": "core",
+      "order": 1,
+      "summary": "Wants exceed resources, so every person, company, and country has to choose.",
+      "prereqs": [],
+      "hook": "Why can't a rich country just print enough money to make everyone rich?",
+      "links": [
+        {
+          "to": "pf.budgeting",
+          "type": "application",
+          "why": "A budget is scarcity made personal."
+        }
+      ],
+      "sources": [
+        "Khan Academy (Economics)",
+        "Federal Reserve Education"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.opportunity_cost",
+      "name": "Opportunity cost",
+      "unit": "core",
+      "order": 2,
+      "summary": "The real cost of anything is the best alternative you gave up to get it.",
+      "prereqs": [
+        "econ.scarcity"
+      ],
+      "hook": "College tuition is $20,000 a year. Why do economists say a year of college costs more than that?",
+      "links": [
+        {
+          "to": "pf.budgeting",
+          "type": "application",
+          "why": "Every budget line has an opportunity cost."
+        },
+        {
+          "to": "pf.time_value_of_money",
+          "type": "application",
+          "why": "Money spent now gives up what it could have earned."
+        }
+      ],
+      "sources": [
+        "Khan Academy (Economics)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.incentives",
+      "name": "Incentives",
+      "unit": "core",
+      "order": 3,
+      "summary": "People respond to rewards and penalties, often in ways rule-makers didn't intend.",
+      "prereqs": [
+        "econ.scarcity"
+      ],
+      "hook": "In 1902, officials in Hanoi paid a bounty for every rat tail. Soon tailless rats were running around the city. What went wrong?",
+      "links": [
+        {
+          "to": "health.habit_formation",
+          "type": "parallel",
+          "why": "Rewards shape personal habits the same way they shape markets."
+        }
+      ],
+      "sources": [
+        "Khan Academy (Economics)",
+        "Michael Vann, The Great Hanoi Rat Hunt (2019)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.marginal_thinking",
+      "name": "Thinking at the margin",
+      "unit": "core",
+      "order": 4,
+      "summary": "Good decisions compare the extra benefit of one more unit against its extra cost.",
+      "prereqs": [
+        "econ.opportunity_cost"
+      ],
+      "hook": "Why is water, which keeps you alive, cheap while diamonds are expensive?",
+      "links": [
+        {
+          "to": "crit.expected_value",
+          "type": "parallel",
+          "why": "Both compare extra gains against extra costs."
+        }
+      ],
+      "sources": [
+        "Khan Academy (Economics)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.sunk_costs",
+      "name": "Sunk costs",
+      "unit": "core",
+      "order": 5,
+      "summary": "Money already spent and unrecoverable shouldn't drive future decisions, though it usually does.",
+      "prereqs": [
+        "econ.marginal_thinking"
+      ],
+      "hook": "You paid $100 for a concert ticket, then got sick. Should the $100 affect whether you go?",
+      "links": [
+        {
+          "to": "crit.cognitive_biases",
+          "type": "foundation",
+          "why": "The sunk cost fallacy is a well-documented bias."
+        },
+        {
+          "to": "pf.money_psychology",
+          "type": "application",
+          "why": "People hold losing investments to avoid 'wasting' what they paid."
+        }
+      ],
+      "sources": [
+        "Khan Academy (Economics)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.comparative_advantage",
+      "name": "Specialization and comparative advantage",
+      "unit": "core",
+      "order": 6,
+      "summary": "Trade helps both sides even when one is better at everything, because each gives up less to make what it trades.",
+      "prereqs": [
+        "econ.opportunity_cost"
+      ],
+      "hook": "A lawyer types faster than her assistant. Why should she still hire one?",
+      "links": [
+        {
+          "to": "pf.employer_retirement_plans",
+          "type": "parallel",
+          "why": "Same logic behind paying a fund to diversify for you."
+        }
+      ],
+      "sources": [
+        "Khan Academy (Economics)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.flows_vs_stocks",
+      "name": "Flows vs. stocks",
+      "unit": "core",
+      "order": 7,
+      "summary": "A flow is measured per period (income, deficit); a stock is a total at a moment (wealth, debt).",
+      "prereqs": [
+        "econ.scarcity"
+      ],
+      "hook": "A country can cut its deficit while its debt keeps growing. How?",
+      "links": [
+        {
+          "to": "pf.cash_flow",
+          "type": "application",
+          "why": "Your monthly cash flow is a flow."
+        },
+        {
+          "to": "pf.net_worth",
+          "type": "application",
+          "why": "Your net worth is a stock."
+        },
+        {
+          "to": "home.water_supply_and_pressure",
+          "type": "parallel",
+          "why": "Flow rate vs. tank volume is the same distinction."
+        }
+      ],
+      "sources": [
+        "Federal Reserve Education"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.supply_and_demand",
+      "name": "Supply and demand",
+      "unit": "markets",
+      "order": 8,
+      "summary": "Prices rise when buyers want more than sellers offer and fall when the reverse is true.",
+      "prereqs": [
+        "econ.incentives"
+      ],
+      "hook": "Why do plane tickets for the day before Thanksgiving cost so much more than the week after?",
+      "links": [
+        {
+          "to": "pf.stocks",
+          "type": "application",
+          "why": "Stock prices are set by buyers and sellers."
+        },
+        {
+          "to": "crit.correlation_vs_causation",
+          "type": "application",
+          "why": "Price and quantity move together for different reasons depending on which side shifted."
+        }
+      ],
+      "sources": [
+        "Khan Academy (Economics)",
+        "OpenStax Principles of Economics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.equilibrium_and_shortages",
+      "name": "Equilibrium, shortages, and surpluses",
+      "unit": "markets",
+      "order": 9,
+      "summary": "Prices move toward the point where quantity supplied equals quantity demanded; shortages and gluts signal a price that's off.",
+      "prereqs": [
+        "econ.supply_and_demand"
+      ],
+      "hook": "Why did stores run out of toilet paper in 2020 when the factories were still running?",
+      "links": [
+        {
+          "to": "crit.cognitive_biases",
+          "type": "application",
+          "why": "Panic buying spreads through social proof."
+        }
+      ],
+      "sources": [
+        "OpenStax Principles of Economics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.elasticity",
+      "name": "Elasticity",
+      "unit": "markets",
+      "order": 10,
+      "summary": "How much buyers change their purchases when price changes; necessities barely budge, luxuries swing widely.",
+      "prereqs": [
+        "econ.supply_and_demand"
+      ],
+      "hook": "When gas prices jump 30%, why do people barely drive less, at least at first?",
+      "links": [
+        {
+          "to": "pf.fixed_vs_variable",
+          "type": "application",
+          "why": "Hard-to-cut expenses are the inelastic part of your budget."
+        },
+        {
+          "to": "health.risk_factors",
+          "type": "application",
+          "why": "Cigarette taxes work better on teens, whose demand is more elastic."
+        }
+      ],
+      "sources": [
+        "OpenStax Principles of Economics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.price_controls",
+      "name": "Price ceilings and floors",
+      "unit": "markets",
+      "order": 11,
+      "summary": "Caps and minimums on prices can protect buyers or sellers but often cause shortages or surpluses.",
+      "prereqs": [
+        "econ.equilibrium_and_shortages"
+      ],
+      "hook": "Rent control is meant to make housing affordable. Why do most economists think it shrinks the housing supply?",
+      "links": [
+        {
+          "to": "crit.evaluating_sources",
+          "type": "application",
+          "why": "Separating economists' consensus from contested claims."
+        }
+      ],
+      "sources": [
+        "OpenStax Principles of Economics",
+        "IGM Forum (Chicago Booth expert panels)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.competition_and_monopoly",
+      "name": "Competition and monopoly",
+      "unit": "markets",
+      "order": 12,
+      "summary": "Competition pushes prices toward cost; firms with market power can charge more and produce less.",
+      "prereqs": [
+        "econ.supply_and_demand"
+      ],
+      "hook": "Why is your internet bill so much higher in towns with only one provider?",
+      "links": [
+        {
+          "to": "pf.index_funds_and_fees",
+          "type": "application",
+          "why": "Competition among index funds drove fees down."
+        }
+      ],
+      "sources": [
+        "OpenStax Principles of Economics",
+        "FTC"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.externalities",
+      "name": "Externalities",
+      "unit": "market_failures",
+      "order": 13,
+      "summary": "Costs or benefits that land on people outside a deal, like pollution or vaccination, get over- or under-produced.",
+      "prereqs": [
+        "econ.supply_and_demand",
+        "econ.incentives"
+      ],
+      "hook": "Why does your neighbor's flu shot protect you?",
+      "links": [
+        {
+          "to": "health.vaccines",
+          "type": "application",
+          "why": "Herd immunity is a positive externality."
+        },
+        {
+          "to": "phys.heat_engines",
+          "type": "application",
+          "why": "Burning fuel creates pollution no one in the sale pays for."
+        }
+      ],
+      "sources": [
+        "OpenStax Principles of Economics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.public_goods",
+      "name": "Public goods and the commons",
+      "unit": "market_failures",
+      "order": 14,
+      "summary": "Goods nobody can be excluded from tend to be underfunded, and shared resources tend to be overused.",
+      "prereqs": [
+        "econ.externalities"
+      ],
+      "hook": "Why do fisheries collapse even though every fisher would be better off if they lasted?",
+      "links": [
+        {
+          "to": "crit.decision_making_under_uncertainty",
+          "type": "parallel",
+          "why": "Individually rational choices can add up badly."
+        }
+      ],
+      "sources": [
+        "OpenStax Principles of Economics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.information_asymmetry",
+      "name": "Information asymmetry",
+      "unit": "market_failures",
+      "order": 15,
+      "summary": "When one side knows more, markets break down: used-car 'lemons,' adverse selection, and moral hazard.",
+      "prereqs": [
+        "econ.supply_and_demand"
+      ],
+      "hook": "Why does a car lose so much value the moment you drive it off the lot?",
+      "links": [
+        {
+          "to": "pf.insurance_basics",
+          "type": "application",
+          "why": "Insurers face adverse selection and moral hazard."
+        },
+        {
+          "to": "pf.choosing_health_plans",
+          "type": "application",
+          "why": "Why health insurance markets need mandates or subsidies to work."
+        },
+        {
+          "to": "home.home_inspection",
+          "type": "application",
+          "why": "Inspections close the gap between what the seller and buyer know."
+        }
+      ],
+      "sources": [
+        "OpenStax Principles of Economics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.game_theory",
+      "name": "Cooperation and the prisoner's dilemma",
+      "unit": "market_failures",
+      "order": 16,
+      "summary": "Situations where each side's best move leaves both worse off, and how repetition and rules fix that.",
+      "prereqs": [
+        "econ.incentives"
+      ],
+      "hook": "Two gas stations across the street from each other keep cutting prices until neither makes money. Why don't they stop?",
+      "links": [
+        {
+          "to": "crit.decision_making_under_uncertainty",
+          "type": "foundation",
+          "why": "Choosing when the outcome depends on what others do."
+        }
+      ],
+      "sources": [
+        "Stanford Encyclopedia of Philosophy",
+        "OpenStax Principles of Economics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.corporations_and_profit",
+      "name": "Companies and profit",
+      "unit": "work_firms",
+      "order": 17,
+      "summary": "Profit is revenue minus all costs; it signals where resources are valued and rewards owners for risk.",
+      "prereqs": [
+        "econ.competition_and_monopoly"
+      ],
+      "hook": "Amazon reported little or no profit for years while growing huge. Why did investors keep buying?",
+      "links": [
+        {
+          "to": "pf.stocks",
+          "type": "application",
+          "why": "Stock prices reflect expected future profits."
+        }
+      ],
+      "sources": [
+        "OpenStax Principles of Economics",
+        "Investor.gov (SEC)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.labor_markets",
+      "name": "Labor markets and wages",
+      "unit": "work_firms",
+      "order": 18,
+      "summary": "Wages are prices for work, set mostly by how productive and how scarce a worker's skills are.",
+      "prereqs": [
+        "econ.supply_and_demand"
+      ],
+      "hook": "Why do nurses earn less than software engineers when nursing is arguably more vital?",
+      "links": [
+        {
+          "to": "pf.gross_vs_net",
+          "type": "application",
+          "why": "Your gross pay is your price in the labor market."
+        }
+      ],
+      "sources": [
+        "Bureau of Labor Statistics",
+        "OpenStax Principles of Economics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.human_capital",
+      "name": "Human capital",
+      "unit": "work_firms",
+      "order": 19,
+      "summary": "Skills, education, and health are investments that raise future earnings, with real costs and uneven returns.",
+      "prereqs": [
+        "econ.labor_markets",
+        "econ.opportunity_cost"
+      ],
+      "hook": "On average college graduates earn far more. Does that mean college causes higher pay for everyone?",
+      "links": [
+        {
+          "to": "pf.student_loans",
+          "type": "application",
+          "why": "Borrowing for education is a bet on human capital."
+        },
+        {
+          "to": "crit.confounding_variables",
+          "type": "foundation",
+          "why": "Graduates differ from non-graduates in more than their degree."
+        },
+        {
+          "to": "health.exercise_and_fitness",
+          "type": "parallel",
+          "why": "Health is also capital that pays off over decades."
+        }
+      ],
+      "sources": [
+        "Bureau of Labor Statistics",
+        "Federal Reserve Bank of New York"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.money",
+      "name": "What money is",
+      "unit": "money",
+      "order": 20,
+      "summary": "Money works because it's a medium of exchange, unit of account, and store of value, backed by trust.",
+      "prereqs": [
+        "econ.comparative_advantage"
+      ],
+      "hook": "A $100 bill costs only pennies to print. Why is it worth $100?",
+      "links": [
+        {
+          "to": "pf.bank_accounts",
+          "type": "application",
+          "why": "Most money today exists only as bank records."
+        }
+      ],
+      "sources": [
+        "Federal Reserve Education",
+        "Bureau of Engraving and Printing"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.banking_system",
+      "name": "How banks create money",
+      "unit": "money",
+      "order": 21,
+      "summary": "Banks lend out most deposits, which creates new money and is why bank runs are dangerous.",
+      "prereqs": [
+        "econ.money"
+      ],
+      "hook": "If everyone tried to withdraw their deposits on the same day, why would even a healthy bank fail?",
+      "links": [
+        {
+          "to": "pf.bank_accounts",
+          "type": "application",
+          "why": "Deposit insurance exists to stop bank runs."
+        },
+        {
+          "to": "crit.probability_over_time",
+          "type": "parallel",
+          "why": "Rare runs still happen over enough years."
+        }
+      ],
+      "sources": [
+        "Federal Reserve Education",
+        "FDIC"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.interest_rates",
+      "name": "Interest rates",
+      "unit": "money",
+      "order": 22,
+      "summary": "An interest rate is the price of borrowing, set by supply and demand for loans plus risk and expected inflation.",
+      "prereqs": [
+        "econ.banking_system",
+        "econ.opportunity_cost"
+      ],
+      "hook": "Why does a risky borrower pay 25% while the U.S. government pays around 4%?",
+      "links": [
+        {
+          "to": "pf.interest_apr_apy",
+          "type": "application",
+          "why": "The rates you earn and pay come from here."
+        },
+        {
+          "to": "pf.mortgage_basics",
+          "type": "application",
+          "why": "Mortgage rates track long-term interest rates."
+        },
+        {
+          "to": "pf.bonds",
+          "type": "application",
+          "why": "Rate changes move bond prices."
+        }
+      ],
+      "sources": [
+        "Federal Reserve Education"
+      ],
+      "facts_that_change": [
+        "Current Treasury yields and typical loan rates"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "econ.inflation",
+      "name": "Inflation",
+      "unit": "money",
+      "order": 23,
+      "summary": "A general rise in prices, measured by indexes like the CPI, caused when spending outpaces what the economy can produce.",
+      "prereqs": [
+        "econ.money",
+        "econ.supply_and_demand"
+      ],
+      "hook": "A movie ticket averaged about $4.35 in 1995. Did movies get better, or did the dollar get worse?",
+      "links": [
+        {
+          "to": "pf.inflation_real_returns",
+          "type": "application",
+          "why": "Inflation erodes savings."
+        },
+        {
+          "to": "crit.averages_and_spread",
+          "type": "foundation",
+          "why": "CPI is an average basket; your personal inflation can differ."
+        }
+      ],
+      "sources": [
+        "Bureau of Labor Statistics",
+        "Federal Reserve Education"
+      ],
+      "facts_that_change": [
+        "Current inflation rate"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "econ.nominal_vs_real",
+      "name": "Nominal vs. real values",
+      "unit": "money",
+      "order": 24,
+      "summary": "Adjusting dollar figures for inflation before comparing across time.",
+      "prereqs": [
+        "econ.inflation"
+      ],
+      "hook": "The highest-grossing movie ever, adjusted for inflation, isn't the one with the biggest box-office number. Why?",
+      "links": [
+        {
+          "to": "pf.inflation_real_returns",
+          "type": "application",
+          "why": "Real returns are nominal returns minus inflation."
+        },
+        {
+          "to": "crit.misleading_comparisons",
+          "type": "foundation",
+          "why": "Unadjusted dollar comparisons across decades mislead."
+        }
+      ],
+      "sources": [
+        "Bureau of Labor Statistics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.hyperinflation_and_deflation",
+      "name": "Hyperinflation and deflation",
+      "unit": "money",
+      "order": 25,
+      "summary": "Runaway inflation destroys savings and trust; falling prices can stall spending and worsen debt burdens.",
+      "prereqs": [
+        "econ.inflation"
+      ],
+      "hook": "In 2009 Zimbabwe issued a 100 trillion dollar note, and it was soon nearly worthless. How does a currency collapse like that?",
+      "links": [
+        {
+          "to": "crit.exponential_growth",
+          "type": "foundation",
+          "why": "Hyperinflation is exponential growth in prices."
+        }
+      ],
+      "sources": [
+        "Federal Reserve Education",
+        "IMF"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.gdp",
+      "name": "GDP and what it measures",
+      "unit": "macro",
+      "order": 26,
+      "summary": "Gross domestic product is the market value of everything produced in a year; useful, but it misses a lot.",
+      "prereqs": [
+        "econ.flows_vs_stocks"
+      ],
+      "hook": "If you hire someone to clean your house, GDP goes up. If you clean it yourself, it doesn't. Does that make sense?",
+      "links": [
+        {
+          "to": "crit.misleading_comparisons",
+          "type": "application",
+          "why": "Total GDP vs. GDP per person tell different stories."
+        }
+      ],
+      "sources": [
+        "Bureau of Economic Analysis"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.economic_growth",
+      "name": "Economic growth and productivity",
+      "unit": "macro",
+      "order": 27,
+      "summary": "Long-run living standards rise almost entirely from producing more per hour of work.",
+      "prereqs": [
+        "econ.gdp",
+        "econ.human_capital"
+      ],
+      "hook": "An average American today is many times richer than one in 1900. Where did that wealth come from?",
+      "links": [
+        {
+          "to": "crit.exponential_growth",
+          "type": "foundation",
+          "why": "Small growth rates compound into huge differences."
+        },
+        {
+          "to": "phys.heat_engines",
+          "type": "application",
+          "why": "Engines and electricity drove the biggest productivity jumps."
+        }
+      ],
+      "sources": [
+        "Bureau of Labor Statistics",
+        "OpenStax Principles of Economics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.unemployment",
+      "name": "Unemployment",
+      "unit": "macro",
+      "order": 28,
+      "summary": "Who counts as unemployed, the different types, and why some unemployment is normal.",
+      "prereqs": [
+        "econ.labor_markets",
+        "econ.gdp"
+      ],
+      "hook": "Someone who stopped looking for work isn't counted as unemployed. Why does that matter?",
+      "links": [
+        {
+          "to": "crit.misleading_comparisons",
+          "type": "application",
+          "why": "How a definition changes the headline number."
+        },
+        {
+          "to": "pf.emergency_fund",
+          "type": "application",
+          "why": "Job loss is the main emergency the fund covers."
+        }
+      ],
+      "sources": [
+        "Bureau of Labor Statistics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.business_cycle",
+      "name": "The business cycle and recessions",
+      "unit": "macro",
+      "order": 29,
+      "summary": "Economies alternate between expansions and recessions, and the timing is very hard to predict.",
+      "prereqs": [
+        "econ.gdp",
+        "econ.unemployment"
+      ],
+      "hook": "Economists are notoriously bad at predicting recessions. Why?",
+      "links": [
+        {
+          "to": "pf.market_volatility",
+          "type": "application",
+          "why": "Stock markets swing with the cycle, often ahead of it."
+        },
+        {
+          "to": "crit.uncertainty_and_ranges",
+          "type": "foundation",
+          "why": "Forecasts come with wide uncertainty."
+        }
+      ],
+      "sources": [
+        "National Bureau of Economic Research",
+        "Bureau of Economic Analysis"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.central_banks",
+      "name": "The Federal Reserve",
+      "unit": "government",
+      "order": 30,
+      "summary": "The Fed sets short-term interest rates and acts as lender of last resort, independent of elected officials by design.",
+      "prereqs": [
+        "econ.banking_system",
+        "econ.interest_rates"
+      ],
+      "hook": "Why is the Fed designed so that the President can't easily tell it what to do?",
+      "links": [
+        {
+          "to": "pf.mortgage_basics",
+          "type": "application",
+          "why": "Fed decisions ripple into mortgage rates."
+        }
+      ],
+      "sources": [
+        "Federal Reserve Board"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.monetary_policy",
+      "name": "Monetary policy",
+      "unit": "government",
+      "order": 31,
+      "summary": "Raising rates cools inflation and slows the economy; cutting rates does the opposite.",
+      "prereqs": [
+        "econ.central_banks",
+        "econ.inflation",
+        "econ.business_cycle"
+      ],
+      "hook": "Why would the Fed deliberately try to slow down the economy?",
+      "links": [
+        {
+          "to": "pf.bonds",
+          "type": "application",
+          "why": "Rate hikes caused the 2022 bond losses."
+        },
+        {
+          "to": "health.hormones_and_feedback",
+          "type": "parallel",
+          "why": "Same negative feedback loop the body uses for balance."
+        }
+      ],
+      "sources": [
+        "Federal Reserve Board"
+      ],
+      "facts_that_change": [
+        "Current federal funds rate"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "econ.taxes_and_incentives",
+      "name": "Taxes and incentives",
+      "unit": "government",
+      "order": 32,
+      "summary": "Taxes raise money but also change behavior, which is why tax breaks are used to encourage saving, housing, and more.",
+      "prereqs": [
+        "econ.incentives",
+        "econ.elasticity"
+      ],
+      "hook": "Why does the government give you a tax break for saving in a 401(k) but not in a savings account?",
+      "links": [
+        {
+          "to": "pf.tax_brackets",
+          "type": "application",
+          "why": "How income taxes are structured."
+        },
+        {
+          "to": "pf.employer_retirement_plans",
+          "type": "application",
+          "why": "Tax breaks designed to encourage saving."
+        }
+      ],
+      "sources": [
+        "IRS",
+        "Tax Policy Center"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.government_budgets",
+      "name": "Government budgets, deficits, and debt",
+      "unit": "government",
+      "order": 33,
+      "summary": "Deficits add to the national debt; what matters is debt relative to the economy and the cost to service it.",
+      "prereqs": [
+        "econ.taxes_and_incentives",
+        "econ.flows_vs_stocks"
+      ],
+      "hook": "The U.S. has run deficits most years for decades. Why hasn't it gone bankrupt like a household would?",
+      "links": [
+        {
+          "to": "pf.social_security",
+          "type": "application",
+          "why": "Social Security's trust fund is part of the federal budget picture."
+        }
+      ],
+      "sources": [
+        "Congressional Budget Office",
+        "U.S. Treasury"
+      ],
+      "facts_that_change": [
+        "Debt and deficit figures"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "econ.fiscal_policy",
+      "name": "Fiscal policy",
+      "unit": "government",
+      "order": 34,
+      "summary": "Government spending and tax changes used to soften recessions, with debates over timing and size.",
+      "prereqs": [
+        "econ.government_budgets",
+        "econ.business_cycle"
+      ],
+      "hook": "In 2020 the government mailed checks to most households. What was that supposed to do?",
+      "links": [
+        {
+          "to": "crit.correlation_vs_causation",
+          "type": "application",
+          "why": "Hard to separate policy effects from everything else happening."
+        }
+      ],
+      "sources": [
+        "Congressional Budget Office"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.international_trade",
+      "name": "International trade",
+      "unit": "global",
+      "order": 35,
+      "summary": "Trade lets countries specialize, lowering prices overall while creating concentrated winners and losers.",
+      "prereqs": [
+        "econ.comparative_advantage"
+      ],
+      "hook": "If trade makes countries richer overall, why do some towns get hollowed out by it?",
+      "links": [
+        {
+          "to": "crit.averages_and_spread",
+          "type": "application",
+          "why": "Average gains can hide big losses for some groups."
+        }
+      ],
+      "sources": [
+        "OpenStax Principles of Economics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.tariffs",
+      "name": "Tariffs",
+      "unit": "global",
+      "order": 36,
+      "summary": "A tariff is a tax on imports, mostly paid through higher prices by buyers in the importing country.",
+      "prereqs": [
+        "econ.international_trade",
+        "econ.taxes_and_incentives"
+      ],
+      "hook": "When the U.S. puts a tariff on imported washing machines, who ends up paying it?",
+      "links": [
+        {
+          "to": "pf.fixed_vs_variable",
+          "type": "application",
+          "why": "Tariffs show up in the prices of everyday goods."
+        }
+      ],
+      "sources": [
+        "Congressional Budget Office",
+        "Federal Reserve research"
+      ],
+      "facts_that_change": [
+        "Current tariff rates"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "econ.exchange_rates",
+      "name": "Exchange rates",
+      "unit": "global",
+      "order": 37,
+      "summary": "The price of one currency in another, moved by trade, interest rates, and confidence.",
+      "prereqs": [
+        "econ.money",
+        "econ.international_trade"
+      ],
+      "hook": "Why does a stronger dollar make your vacation abroad cheaper but hurt American factories?",
+      "links": [
+        {
+          "to": "pf.inflation_real_returns",
+          "type": "parallel",
+          "why": "Both measure what a dollar can buy."
+        }
+      ],
+      "sources": [
+        "Federal Reserve Education",
+        "IMF"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.behavioral_biases",
+      "name": "Behavioral economics",
+      "unit": "behavior",
+      "order": 38,
+      "summary": "People are predictably irrational about money: loss aversion, present bias, mental accounting, and anchoring.",
+      "prereqs": [
+        "econ.opportunity_cost",
+        "econ.incentives"
+      ],
+      "hook": "Most people won't take a coin flip where they win $110 or lose $100. Why?",
+      "links": [
+        {
+          "to": "crit.cognitive_biases",
+          "type": "foundation",
+          "why": "The general psychology of biases."
+        },
+        {
+          "to": "pf.money_psychology",
+          "type": "application",
+          "why": "Biases in personal money decisions."
+        },
+        {
+          "to": "health.habit_formation",
+          "type": "parallel",
+          "why": "Present bias explains skipped workouts too."
+        }
+      ],
+      "sources": [
+        "Nobel Prize summaries (Kahneman 2002, Thaler 2017)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.efficient_markets",
+      "name": "Efficient markets",
+      "unit": "behavior",
+      "order": 39,
+      "summary": "Public information gets priced in fast, so consistently beating the market is rare, though markets aren't perfectly rational.",
+      "prereqs": [
+        "econ.supply_and_demand",
+        "econ.information_asymmetry"
+      ],
+      "hook": "If a stock is obviously cheap, why hasn't someone already bought it?",
+      "links": [
+        {
+          "to": "pf.index_funds_and_fees",
+          "type": "application",
+          "why": "The case for index funds."
+        },
+        {
+          "to": "crit.survivorship_bias",
+          "type": "foundation",
+          "why": "Why winners' track records mislead."
+        }
+      ],
+      "sources": [
+        "Investor.gov (SEC)",
+        "Nobel Prize summary (Fama, Shiller, Hansen 2013)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "econ.bubbles_and_crashes",
+      "name": "Bubbles and crashes",
+      "unit": "behavior",
+      "order": 40,
+      "summary": "Prices can detach from fundamentals when buyers expect to resell higher, and the reversal is usually sudden.",
+      "prereqs": [
+        "econ.efficient_markets",
+        "econ.behavioral_biases"
+      ],
+      "hook": "The Nasdaq fell about 78% from 2000 to 2002, and many of its hottest companies had never made a profit. Why were they priced so high?",
+      "links": [
+        {
+          "to": "pf.investment_scams",
+          "type": "application",
+          "why": "Hype cycles and scams use the same psychology."
+        },
+        {
+          "to": "crit.persuasion_red_flags",
+          "type": "foundation",
+          "why": "Social proof drives bubbles."
+        }
+      ],
+      "sources": [
+        "Federal Reserve History",
+        "Investor.gov (SEC)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    }
+  ]
+}

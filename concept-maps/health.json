@@ -1,0 +1,1373 @@
+{
+  "schema_version": 1,
+  "field": {
+    "id": "health",
+    "name": "Health and the body",
+    "locale": "US"
+  },
+  "units": [
+    {
+      "id": "body",
+      "name": "How the body works"
+    },
+    {
+      "id": "nutrition",
+      "name": "Food and energy"
+    },
+    {
+      "id": "lifestyle",
+      "name": "Exercise, sleep, and habits"
+    },
+    {
+      "id": "germs",
+      "name": "Germs and immunity"
+    },
+    {
+      "id": "chronic",
+      "name": "Chronic disease"
+    },
+    {
+      "id": "medicine",
+      "name": "Medicine and evidence"
+    },
+    {
+      "id": "safety",
+      "name": "Injuries and emergencies"
+    },
+    {
+      "id": "prevention",
+      "name": "Prevention and aging"
+    }
+  ],
+  "link_types": {
+    "foundation": "The linked concept explains why this one works.",
+    "application": "This concept gets used or shows up in the linked field.",
+    "parallel": "Same underlying idea in a different setting."
+  },
+  "concepts": [
+    {
+      "id": "health.cells_and_organs",
+      "name": "Cells, tissues, and organs",
+      "unit": "body",
+      "order": 1,
+      "summary": "The body is built from cells grouped into tissues, organs, and systems that depend on each other.",
+      "prereqs": [],
+      "hook": "Many of your cells are replaced every few weeks or years, yet some neurons last your whole life. Are you the same body you were 10 years ago?",
+      "links": [
+        {
+          "to": "home.how_a_house_works",
+          "type": "parallel",
+          "why": "Systems that depend on each other, in a different setting."
+        }
+      ],
+      "sources": [
+        "NIH (MedlinePlus)",
+        "OpenStax Anatomy and Physiology"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.hormones_and_feedback",
+      "name": "Feedback loops and hormones",
+      "unit": "body",
+      "order": 2,
+      "summary": "The body holds temperature, blood sugar, and more in narrow ranges using feedback loops, often run by hormones.",
+      "prereqs": [
+        "health.cells_and_organs"
+      ],
+      "hook": "Your house thermostat and your body use the same trick to stay stable. What is it?",
+      "links": [
+        {
+          "to": "econ.monetary_policy",
+          "type": "parallel",
+          "why": "The Fed uses a feedback loop to steer inflation."
+        },
+        {
+          "to": "home.furnaces",
+          "type": "parallel",
+          "why": "A thermostat is a feedback controller."
+        }
+      ],
+      "sources": [
+        "OpenStax Anatomy and Physiology"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.heart_and_circulation",
+      "name": "The heart and circulation",
+      "unit": "body",
+      "order": 3,
+      "summary": "The heart pumps blood through arteries, capillaries, and veins, delivering oxygen and removing waste.",
+      "prereqs": [
+        "health.cells_and_organs"
+      ],
+      "hook": "Your heart beats about 100,000 times a day. What's it actually pushing, and where?",
+      "links": [
+        {
+          "to": "phys.fluid_flow",
+          "type": "foundation",
+          "why": "Narrower vessels mean less flow."
+        },
+        {
+          "to": "phys.pressure",
+          "type": "foundation",
+          "why": "Blood moves from high to low pressure."
+        }
+      ],
+      "sources": [
+        "American Heart Association",
+        "NIH (NHLBI)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.blood_pressure",
+      "name": "Blood pressure",
+      "unit": "body",
+      "order": 4,
+      "summary": "The pressure of blood on artery walls during and between beats; high readings strain the heart and vessels for years before symptoms.",
+      "prereqs": [
+        "health.heart_and_circulation"
+      ],
+      "hook": "What do the two numbers in a reading like 120/80 actually measure?",
+      "links": [
+        {
+          "to": "phys.pressure",
+          "type": "foundation",
+          "why": "Pressure as force on an area."
+        },
+        {
+          "to": "crit.distributions",
+          "type": "application",
+          "why": "'Normal' cutoffs come from population data."
+        }
+      ],
+      "sources": [
+        "American Heart Association",
+        "CDC"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.lungs_and_breathing",
+      "name": "The lungs and breathing",
+      "unit": "body",
+      "order": 5,
+      "summary": "Breathing swaps oxygen for carbon dioxide; the urge to breathe is driven mostly by rising CO2.",
+      "prereqs": [
+        "health.heart_and_circulation"
+      ],
+      "hook": "Why does your urge to breathe come from too much carbon dioxide, not too little oxygen?",
+      "links": [
+        {
+          "to": "phys.atmospheric_pressure",
+          "type": "foundation",
+          "why": "Breathing works by changing chest pressure."
+        },
+        {
+          "to": "home.carbon_monoxide",
+          "type": "application",
+          "why": "CO blocks oxygen transport."
+        }
+      ],
+      "sources": [
+        "NIH (NHLBI)",
+        "American Lung Association"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.nervous_system",
+      "name": "The nervous system",
+      "unit": "body",
+      "order": 6,
+      "summary": "The brain, spinal cord, and nerves carry electrical and chemical signals that control the body.",
+      "prereqs": [
+        "health.cells_and_organs"
+      ],
+      "hook": "Why do you pull your hand off a hot stove before you feel the pain?",
+      "links": [
+        {
+          "to": "phys.charge_and_current",
+          "type": "foundation",
+          "why": "Nerves signal with moving charge."
+        }
+      ],
+      "sources": [
+        "NIH (NINDS)",
+        "OpenStax Anatomy and Physiology"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.bones_and_muscles",
+      "name": "Bones and muscles",
+      "unit": "body",
+      "order": 7,
+      "summary": "Bones and muscles adapt to the loads you put on them, getting stronger with use and weaker without it.",
+      "prereqs": [
+        "health.cells_and_organs"
+      ],
+      "hook": "Astronauts lose bone mass in space. What does that say about how bones stay strong?",
+      "links": [
+        {
+          "to": "phys.gravity_and_weight",
+          "type": "foundation",
+          "why": "Weight-bearing load signals bones to strengthen."
+        },
+        {
+          "to": "phys.center_of_mass_and_torque",
+          "type": "foundation",
+          "why": "Leverage and spine load when lifting."
+        }
+      ],
+      "sources": [
+        "NIH (NIAMS)",
+        "NASA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.body_temperature",
+      "name": "Body temperature control",
+      "unit": "body",
+      "order": 8,
+      "summary": "Shivering, sweating, and blood flow changes keep your core near 98.6\u00b0F (37\u00b0C).",
+      "prereqs": [
+        "health.hormones_and_feedback"
+      ],
+      "hook": "Why do you shiver when you're cold and flush red when you're hot?",
+      "links": [
+        {
+          "to": "phys.heat_transfer",
+          "type": "foundation",
+          "why": "How the body sheds or keeps heat."
+        },
+        {
+          "to": "phys.phase_changes",
+          "type": "foundation",
+          "why": "Evaporating sweat carries heat away."
+        }
+      ],
+      "sources": [
+        "OpenStax Anatomy and Physiology"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.genetics_and_inheritance",
+      "name": "Genes and inheritance",
+      "unit": "body",
+      "order": 9,
+      "summary": "Genes are instructions inherited from both parents; most traits and diseases involve many genes plus environment.",
+      "prereqs": [
+        "health.cells_and_organs"
+      ],
+      "hook": "Two brown-eyed parents can have a blue-eyed child. How?",
+      "links": [
+        {
+          "to": "crit.probability_basics",
+          "type": "foundation",
+          "why": "Inheritance odds are probability."
+        },
+        {
+          "to": "crit.confounding_variables",
+          "type": "application",
+          "why": "Separating genes from shared environment."
+        }
+      ],
+      "sources": [
+        "NIH (National Human Genome Research Institute)",
+        "MedlinePlus Genetics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.immune_system",
+      "name": "The immune system",
+      "unit": "body",
+      "order": 10,
+      "summary": "Innate defenses respond fast and generally; adaptive immunity learns specific invaders and remembers them.",
+      "prereqs": [
+        "health.cells_and_organs"
+      ],
+      "hook": "Why do most people catch chickenpox only once?",
+      "links": [
+        {
+          "to": "crit.bayesian_updating",
+          "type": "parallel",
+          "why": "Memory cells update the body's 'beliefs' about threats."
+        }
+      ],
+      "sources": [
+        "NIH (NIAID)",
+        "OpenStax Anatomy and Physiology"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.hearing",
+      "name": "Hearing and noise",
+      "unit": "body",
+      "order": 11,
+      "summary": "Tiny hair cells in the inner ear turn sound into signals, and loud noise destroys them permanently.",
+      "prereqs": [
+        "health.nervous_system"
+      ],
+      "hook": "Why does ringing in your ears after a concert matter?",
+      "links": [
+        {
+          "to": "phys.sound_and_decibels",
+          "type": "foundation",
+          "why": "How decibels and exposure time add up."
+        }
+      ],
+      "sources": [
+        "NIDCD",
+        "NIOSH"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.skin_and_sun",
+      "name": "Skin and the sun",
+      "unit": "body",
+      "order": 12,
+      "summary": "Skin protects and regulates the body; UV radiation damages its DNA, causing aging and skin cancer.",
+      "prereqs": [
+        "health.cells_and_organs"
+      ],
+      "hook": "You can get sunburned on a cloudy day. How?",
+      "links": [
+        {
+          "to": "phys.ionizing_radiation",
+          "type": "foundation",
+          "why": "UV has enough energy to damage DNA."
+        }
+      ],
+      "sources": [
+        "American Academy of Dermatology",
+        "CDC",
+        "National Cancer Institute"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.metabolism_and_energy_balance",
+      "name": "Metabolism and energy balance",
+      "unit": "nutrition",
+      "order": 13,
+      "summary": "Calories in vs. calories out decides weight change over time, though appetite and metabolism adjust in response.",
+      "prereqs": [
+        "health.cells_and_organs"
+      ],
+      "hook": "Your brain is about 2% of your body weight. Why does it use around 20% of your energy?",
+      "links": [
+        {
+          "to": "phys.work_and_energy",
+          "type": "foundation",
+          "why": "Food energy obeys conservation of energy."
+        },
+        {
+          "to": "phys.energy_and_power",
+          "type": "parallel",
+          "why": "A resting body runs at roughly 100 watts."
+        },
+        {
+          "to": "pf.cash_flow",
+          "type": "parallel",
+          "why": "Same in-minus-out logic as a budget."
+        }
+      ],
+      "sources": [
+        "NIH (NIDDK)",
+        "OpenStax Anatomy and Physiology"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.macronutrients",
+      "name": "Protein, carbs, and fat",
+      "unit": "nutrition",
+      "order": 14,
+      "summary": "The three macronutrients supply energy and building material, each in different ways.",
+      "prereqs": [
+        "health.metabolism_and_energy_balance"
+      ],
+      "hook": "A gram of fat has more than twice the calories of a gram of sugar. Why?",
+      "links": [
+        {
+          "to": "crit.evaluating_sources",
+          "type": "application",
+          "why": "Diet trends vs. nutrition consensus."
+        }
+      ],
+      "sources": [
+        "USDA Dietary Guidelines for Americans",
+        "Harvard T.H. Chan School of Public Health (Nutrition Source)"
+      ],
+      "facts_that_change": [
+        "Dietary guideline updates"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "health.blood_sugar_and_insulin",
+      "name": "Blood sugar and insulin",
+      "unit": "nutrition",
+      "order": 15,
+      "summary": "Insulin moves sugar from blood into cells; when cells stop responding well, blood sugar stays high.",
+      "prereqs": [
+        "health.macronutrients",
+        "health.hormones_and_feedback"
+      ],
+      "hook": "Why do doctors check an 'A1C' instead of relying on a single blood sugar test?",
+      "links": [
+        {
+          "to": "crit.averages_and_spread",
+          "type": "foundation",
+          "why": "A1C is an average over about three months."
+        }
+      ],
+      "sources": [
+        "CDC",
+        "NIH (NIDDK)",
+        "American Diabetes Association"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.micronutrients_and_supplements",
+      "name": "Vitamins, minerals, and supplements",
+      "unit": "nutrition",
+      "order": 16,
+      "summary": "Small amounts of vitamins and minerals are essential, but most people eating a varied diet don't benefit from supplements.",
+      "prereqs": [
+        "health.macronutrients"
+      ],
+      "hook": "Sailors once died of scurvy on long voyages. What were they missing, and do most people today need vitamin pills?",
+      "links": [
+        {
+          "to": "crit.evidence_hierarchy",
+          "type": "foundation",
+          "why": "Large trials of supplements mostly found no benefit."
+        },
+        {
+          "to": "econ.information_asymmetry",
+          "type": "application",
+          "why": "Supplements aren't FDA-approved before sale."
+        }
+      ],
+      "sources": [
+        "NIH Office of Dietary Supplements",
+        "USPSTF",
+        "FDA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.fiber_and_gut",
+      "name": "Fiber and the gut",
+      "unit": "nutrition",
+      "order": 17,
+      "summary": "Fiber passes mostly undigested but feeds gut bacteria, slows sugar absorption, and is linked to lower disease risk.",
+      "prereqs": [
+        "health.macronutrients"
+      ],
+      "hook": "Fiber passes through you mostly undigested. Why is it still important?",
+      "links": [
+        {
+          "to": "crit.correlation_vs_causation",
+          "type": "application",
+          "why": "Much fiber evidence is observational."
+        }
+      ],
+      "sources": [
+        "USDA Dietary Guidelines for Americans",
+        "Harvard T.H. Chan School of Public Health (Nutrition Source)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.body_composition",
+      "name": "Body weight and composition",
+      "unit": "nutrition",
+      "order": 18,
+      "summary": "Weight alone hides how much is fat vs. muscle; BMI is a rough screening tool, and waist size adds information.",
+      "prereqs": [
+        "health.metabolism_and_energy_balance",
+        "health.bones_and_muscles"
+      ],
+      "hook": "Two people weigh exactly the same, but one is far healthier. How can BMI miss that?",
+      "links": [
+        {
+          "to": "phys.buoyancy",
+          "type": "foundation",
+          "why": "Underwater weighing measures body fat."
+        },
+        {
+          "to": "crit.averages_and_spread",
+          "type": "application",
+          "why": "BMI was built from population averages."
+        }
+      ],
+      "sources": [
+        "CDC",
+        "NIH (NHLBI)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.exercise_and_fitness",
+      "name": "Exercise and cardiovascular fitness",
+      "unit": "lifestyle",
+      "order": 19,
+      "summary": "Regular aerobic activity strengthens the heart and is linked to longer life, even without weight loss.",
+      "prereqs": [
+        "health.heart_and_circulation",
+        "health.bones_and_muscles"
+      ],
+      "hook": "Why is regular brisk walking linked to a longer life, even for people who don't lose weight?",
+      "links": [
+        {
+          "to": "econ.human_capital",
+          "type": "parallel",
+          "why": "Health as an investment that pays off over decades."
+        },
+        {
+          "to": "crit.confounding_variables",
+          "type": "application",
+          "why": "Active people differ in other ways too."
+        }
+      ],
+      "sources": [
+        "Physical Activity Guidelines for Americans (HHS)",
+        "CDC"
+      ],
+      "facts_that_change": [
+        "Guideline updates"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "health.strength_training",
+      "name": "Strength training",
+      "unit": "lifestyle",
+      "order": 20,
+      "summary": "Resistance training builds and preserves muscle and bone, which matters more with age.",
+      "prereqs": [
+        "health.bones_and_muscles",
+        "health.exercise_and_fitness"
+      ],
+      "hook": "Adults gradually lose muscle starting in their 30s. Why does strength training matter more as you age, not less?",
+      "links": [
+        {
+          "to": "phys.newtons_laws",
+          "type": "foundation",
+          "why": "Load and force on muscles."
+        },
+        {
+          "to": "pf.compound_interest",
+          "type": "parallel",
+          "why": "Early gains compound over decades."
+        }
+      ],
+      "sources": [
+        "Physical Activity Guidelines for Americans (HHS)",
+        "NIH (National Institute on Aging)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.sleep",
+      "name": "Sleep",
+      "unit": "lifestyle",
+      "order": 21,
+      "summary": "Sleep restores the brain and body; chronic short sleep impairs judgment, mood, and long-term health.",
+      "prereqs": [
+        "health.nervous_system"
+      ],
+      "hook": "After about 17 to 19 hours awake, reaction times can match a blood alcohol level of 0.05%. Why?",
+      "links": [
+        {
+          "to": "crit.cognitive_biases",
+          "type": "application",
+          "why": "Tired brains make more biased decisions."
+        }
+      ],
+      "sources": [
+        "CDC",
+        "NIH (NHLBI)",
+        "Williamson and Feyer (2000)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.stress_response",
+      "name": "The stress response",
+      "unit": "lifestyle",
+      "order": 22,
+      "summary": "Stress hormones prepare you for action; useful in short bursts, harmful when they never switch off.",
+      "prereqs": [
+        "health.hormones_and_feedback",
+        "health.nervous_system"
+      ],
+      "hook": "Your heart pounds before a big presentation. Why is that useful once and harmful if it never stops?",
+      "links": [
+        {
+          "to": "pf.money_psychology",
+          "type": "application",
+          "why": "Money is a leading source of stress."
+        }
+      ],
+      "sources": [
+        "American Psychological Association",
+        "NIH (NIMH)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.habit_formation",
+      "name": "How habits form",
+      "unit": "lifestyle",
+      "order": 23,
+      "summary": "Habits form from repeated cue, routine, and reward; changing cues and environment works better than willpower.",
+      "prereqs": [
+        "health.nervous_system"
+      ],
+      "hook": "New Year's resolutions often fade within weeks. Why do some habits stick and others don't?",
+      "links": [
+        {
+          "to": "econ.behavioral_biases",
+          "type": "foundation",
+          "why": "Present bias explains skipped workouts."
+        },
+        {
+          "to": "pf.money_psychology",
+          "type": "parallel",
+          "why": "Same mechanisms drive spending habits."
+        },
+        {
+          "to": "econ.incentives",
+          "type": "foundation",
+          "why": "Rewards shape behavior."
+        }
+      ],
+      "sources": [
+        "American Psychological Association",
+        "Lally et al. (2010), European Journal of Social Psychology"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.bacterial_growth",
+      "name": "Bacteria and food safety",
+      "unit": "germs",
+      "order": 24,
+      "summary": "Bacteria can double every 20 minutes in warm food, which is why the 40 to 140\u00b0F danger zone and the 2-hour rule exist.",
+      "prereqs": [
+        "health.immune_system"
+      ],
+      "hook": "Why does food left out for more than 2 hours become risky to eat?",
+      "links": [
+        {
+          "to": "crit.exponential_growth",
+          "type": "foundation",
+          "why": "Doubling makes small numbers huge fast."
+        },
+        {
+          "to": "pf.compound_interest",
+          "type": "parallel",
+          "why": "Same doubling math as compound interest."
+        },
+        {
+          "to": "home.water_heaters",
+          "type": "application",
+          "why": "Low water heater settings can grow Legionella."
+        }
+      ],
+      "sources": [
+        "USDA Food Safety and Inspection Service",
+        "FDA",
+        "CDC"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.viruses_and_infection",
+      "name": "Viruses and how infections spread",
+      "unit": "germs",
+      "order": 25,
+      "summary": "Viruses hijack your cells to copy themselves and spread by air, contact, food, or blood.",
+      "prereqs": [
+        "health.immune_system"
+      ],
+      "hook": "Why don't antibiotics work on a cold?",
+      "links": [
+        {
+          "to": "crit.exponential_growth",
+          "type": "application",
+          "why": "Outbreaks grow exponentially at first."
+        }
+      ],
+      "sources": [
+        "CDC",
+        "NIH (NIAID)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.vaccines",
+      "name": "Vaccines",
+      "unit": "germs",
+      "order": 26,
+      "summary": "Vaccines train adaptive immunity safely, and high coverage protects people who can't be vaccinated.",
+      "prereqs": [
+        "health.immune_system",
+        "health.viruses_and_infection"
+      ],
+      "hook": "How can a shot of something harmless teach your body to fight a disease it's never met?",
+      "links": [
+        {
+          "to": "econ.externalities",
+          "type": "application",
+          "why": "Herd immunity is a positive externality."
+        },
+        {
+          "to": "crit.relative_vs_absolute_risk",
+          "type": "application",
+          "why": "Comparing disease risks to side-effect risks."
+        }
+      ],
+      "sources": [
+        "CDC",
+        "WHO",
+        "FDA"
+      ],
+      "facts_that_change": [
+        "Recommended schedules"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "health.antibiotics_and_resistance",
+      "name": "Antibiotics and resistance",
+      "unit": "germs",
+      "order": 27,
+      "summary": "Antibiotics kill bacteria, and overuse lets resistant strains survive and spread.",
+      "prereqs": [
+        "health.bacterial_growth"
+      ],
+      "hook": "Why do doctors tell you to use antibiotics only when you truly need them?",
+      "links": [
+        {
+          "to": "econ.public_goods",
+          "type": "parallel",
+          "why": "Antibiotic effectiveness is a shared resource that overuse depletes."
+        }
+      ],
+      "sources": [
+        "CDC",
+        "WHO"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.chronic_disease",
+      "name": "Chronic disease",
+      "unit": "chronic",
+      "order": 28,
+      "summary": "Heart disease, cancer, and other slow-developing conditions now cause most deaths in the U.S.",
+      "prereqs": [
+        "health.heart_and_circulation",
+        "health.blood_sugar_and_insulin"
+      ],
+      "hook": "Heart disease and cancer have been the top two causes of U.S. deaths for decades. Why do slow diseases now kill more people than infections?",
+      "links": [
+        {
+          "to": "pf.disability_insurance",
+          "type": "application",
+          "why": "Most long disabilities come from illness."
+        },
+        {
+          "to": "crit.probability_over_time",
+          "type": "foundation",
+          "why": "Small yearly risks add up over decades."
+        }
+      ],
+      "sources": [
+        "CDC (National Center for Health Statistics)"
+      ],
+      "facts_that_change": [
+        "Leading-cause rankings"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "health.risk_factors",
+      "name": "Risk factors",
+      "unit": "chronic",
+      "order": 29,
+      "summary": "Smoking, inactivity, poor diet, alcohol, and high blood pressure drive much of chronic disease; some risks are far larger than others.",
+      "prereqs": [
+        "health.chronic_disease"
+      ],
+      "hook": "Smoking raises lung cancer risk roughly 15 to 30 times. Why are other risk factors so much harder to pin down?",
+      "links": [
+        {
+          "to": "crit.relative_vs_absolute_risk",
+          "type": "foundation",
+          "why": "Sizing risks honestly."
+        },
+        {
+          "to": "crit.confounding_variables",
+          "type": "foundation",
+          "why": "Lifestyle studies are full of confounders."
+        },
+        {
+          "to": "econ.elasticity",
+          "type": "application",
+          "why": "Why cigarette taxes reduce teen smoking."
+        }
+      ],
+      "sources": [
+        "CDC",
+        "National Cancer Institute"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.cardiovascular_disease",
+      "name": "Heart disease and stroke",
+      "unit": "chronic",
+      "order": 30,
+      "summary": "Plaque builds in arteries over decades; heart attacks and strokes happen when blood flow is suddenly blocked.",
+      "prereqs": [
+        "health.blood_pressure",
+        "health.chronic_disease"
+      ],
+      "hook": "Most heart attacks happen when a fatty plaque ruptures and a clot forms. Why does that make cholesterol and blood pressure matter?",
+      "links": [
+        {
+          "to": "phys.fluid_flow",
+          "type": "foundation",
+          "why": "Narrowed arteries restrict flow."
+        }
+      ],
+      "sources": [
+        "American Heart Association",
+        "NIH (NHLBI)",
+        "CDC"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.type2_diabetes",
+      "name": "Type 2 diabetes",
+      "unit": "chronic",
+      "order": 31,
+      "summary": "Insulin resistance leads to high blood sugar that damages vessels and nerves, often silently for years.",
+      "prereqs": [
+        "health.blood_sugar_and_insulin",
+        "health.chronic_disease"
+      ],
+      "hook": "Type 2 diabetes often has no symptoms for years. How can that be?",
+      "links": [
+        {
+          "to": "crit.base_rates",
+          "type": "application",
+          "why": "Many cases go undiagnosed."
+        },
+        {
+          "to": "pf.health_plan_terms",
+          "type": "application",
+          "why": "Chronic conditions make out-of-pocket maximums matter."
+        }
+      ],
+      "sources": [
+        "CDC",
+        "NIH (NIDDK)",
+        "American Diabetes Association"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.cancer_basics",
+      "name": "How cancer works",
+      "unit": "chronic",
+      "order": 32,
+      "summary": "Cancer is many diseases sharing one feature: cells whose DNA damage lets them grow out of control.",
+      "prereqs": [
+        "health.genetics_and_inheritance",
+        "health.chronic_disease"
+      ],
+      "hook": "Cancer isn't one disease. Why does that make a single 'cure for cancer' unlikely?",
+      "links": [
+        {
+          "to": "home.radon",
+          "type": "application",
+          "why": "Radon is a major cause of lung cancer."
+        },
+        {
+          "to": "phys.ionizing_radiation",
+          "type": "foundation",
+          "why": "Radiation can damage DNA."
+        }
+      ],
+      "sources": [
+        "National Cancer Institute",
+        "American Cancer Society"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.allergies_and_asthma",
+      "name": "Allergies and asthma",
+      "unit": "chronic",
+      "order": 33,
+      "summary": "The immune system overreacts to harmless things like pollen or dust mites; in asthma, airways tighten and swell.",
+      "prereqs": [
+        "health.immune_system",
+        "health.lungs_and_breathing"
+      ],
+      "hook": "Why does your immune system attack harmless pollen?",
+      "links": [
+        {
+          "to": "home.mold",
+          "type": "application",
+          "why": "Mold triggers allergies and asthma."
+        },
+        {
+          "to": "home.ventilation_and_humidity",
+          "type": "application",
+          "why": "Humidity drives dust mites and mold."
+        }
+      ],
+      "sources": [
+        "NIH (NIAID)",
+        "American Academy of Allergy, Asthma and Immunology",
+        "CDC"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.mental_health_basics",
+      "name": "Mental health basics",
+      "unit": "chronic",
+      "order": 34,
+      "summary": "Depression and anxiety are common, diagnosable conditions with effective treatments, diagnosed by symptoms and duration.",
+      "prereqs": [
+        "health.stress_response"
+      ],
+      "hook": "Depression and anxiety are among the most common health conditions. How are they diagnosed without a blood test?",
+      "links": [
+        {
+          "to": "crit.evaluating_sources",
+          "type": "application",
+          "why": "Telling evidence-based treatments from fads."
+        }
+      ],
+      "sources": [
+        "NIH (NIMH)",
+        "American Psychological Association"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.placebo_effect",
+      "name": "The placebo effect",
+      "unit": "medicine",
+      "order": 35,
+      "summary": "Expectation and natural recovery can make people feel better after inactive treatments, mostly for symptoms like pain.",
+      "prereqs": [
+        "health.nervous_system"
+      ],
+      "hook": "Sugar pills can reduce reported pain in some trials. What does that tell us, and what doesn't it?",
+      "links": [
+        {
+          "to": "crit.controlled_experiments",
+          "type": "foundation",
+          "why": "Why trials need control groups."
+        },
+        {
+          "to": "crit.regression_to_the_mean",
+          "type": "foundation",
+          "why": "People seek treatment at their worst."
+        }
+      ],
+      "sources": [
+        "NIH (NCCIH)",
+        "Harvard Health Publishing"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.dose_and_toxicity",
+      "name": "The dose makes the poison",
+      "unit": "medicine",
+      "order": 36,
+      "summary": "Almost anything is harmful at a high enough dose, and some things, like lead, are harmful at very low doses.",
+      "prereqs": [
+        "health.cells_and_organs"
+      ],
+      "hook": "Drinking too much water too fast can kill you. Does that make water toxic?",
+      "links": [
+        {
+          "to": "crit.arguments_and_fallacies",
+          "type": "application",
+          "why": "'Natural' and 'chemical' tell you nothing about safety."
+        },
+        {
+          "to": "home.lead_and_asbestos",
+          "type": "application",
+          "why": "Lead paint in older homes."
+        }
+      ],
+      "sources": [
+        "CDC (ATSDR)",
+        "FDA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.medications_and_dosage",
+      "name": "How medications work",
+      "unit": "medicine",
+      "order": 37,
+      "summary": "Drugs act on specific targets; dose, timing, food, and other drugs change how well and how safely they work.",
+      "prereqs": [
+        "health.dose_and_toxicity"
+      ],
+      "hook": "Why do some medicines say 'take with food' and others 'take on an empty stomach'?",
+      "links": [
+        {
+          "to": "crit.controlled_experiments",
+          "type": "foundation",
+          "why": "How drugs are tested before approval."
+        },
+        {
+          "to": "pf.health_plan_terms",
+          "type": "application",
+          "why": "Drug costs depend on your plan's tiers."
+        }
+      ],
+      "sources": [
+        "FDA",
+        "NIH (MedlinePlus)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.medical_imaging",
+      "name": "Medical imaging",
+      "unit": "medicine",
+      "order": 38,
+      "summary": "X-rays, CT, MRI, and ultrasound see inside the body in different ways, with different costs and risks.",
+      "prereqs": [
+        "health.cells_and_organs"
+      ],
+      "hook": "When is an MRI used instead of an X-ray, and why does one use radiation while the other doesn't?",
+      "links": [
+        {
+          "to": "phys.ionizing_radiation",
+          "type": "foundation",
+          "why": "X-ray and CT radiation dose."
+        },
+        {
+          "to": "phys.magnetism_and_induction",
+          "type": "foundation",
+          "why": "How MRI magnets work."
+        },
+        {
+          "to": "phys.waves",
+          "type": "foundation",
+          "why": "Ultrasound uses sound waves."
+        }
+      ],
+      "sources": [
+        "FDA",
+        "Radiological Society of North America (RadiologyInfo)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.screening_tradeoffs",
+      "name": "Screening tests and their tradeoffs",
+      "unit": "medicine",
+      "order": 39,
+      "summary": "Screening can catch disease early, but false positives and overdiagnosis mean more screening isn't always better.",
+      "prereqs": [
+        "health.cancer_basics"
+      ],
+      "hook": "If screening finds cancer early, why don't experts recommend screening everyone for everything?",
+      "links": [
+        {
+          "to": "crit.base_rates",
+          "type": "foundation",
+          "why": "False positives dominate when a disease is rare."
+        },
+        {
+          "to": "crit.bayesian_updating",
+          "type": "foundation",
+          "why": "Why follow-up tests matter."
+        },
+        {
+          "to": "crit.framing_effects",
+          "type": "application",
+          "why": "How results are framed changes decisions."
+        }
+      ],
+      "sources": [
+        "USPSTF",
+        "National Cancer Institute"
+      ],
+      "facts_that_change": [
+        "Screening recommendations"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "health.reading_health_news",
+      "name": "Reading health news",
+      "unit": "medicine",
+      "order": 40,
+      "summary": "Most health headlines come from single, often observational studies; know what to check before changing your habits.",
+      "prereqs": [
+        "health.placebo_effect"
+      ],
+      "hook": "A headline says red wine is good for your heart. What should you ask before you pour a glass?",
+      "links": [
+        {
+          "to": "crit.correlation_vs_causation",
+          "type": "foundation",
+          "why": "Most nutrition headlines are correlations."
+        },
+        {
+          "to": "crit.relative_vs_absolute_risk",
+          "type": "foundation",
+          "why": "Decoding risk numbers."
+        },
+        {
+          "to": "crit.evidence_hierarchy",
+          "type": "foundation",
+          "why": "How much one study proves."
+        },
+        {
+          "to": "crit.publication_bias_and_replication",
+          "type": "foundation",
+          "why": "Why single studies flip."
+        }
+      ],
+      "sources": [
+        "Health News Review archive",
+        "NIH"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.injury_prevention",
+      "name": "Injury prevention",
+      "unit": "safety",
+      "order": 41,
+      "summary": "Most serious injuries come from falls, crashes, and poisonings, and simple precautions prevent many of them.",
+      "prereqs": [
+        "health.bones_and_muscles"
+      ],
+      "hook": "Falls send more older adults to the ER than any other injury. What actually prevents them?",
+      "links": [
+        {
+          "to": "phys.momentum_and_collisions",
+          "type": "foundation",
+          "why": "Spreading impact over time reduces force."
+        },
+        {
+          "to": "phys.kinetic_energy",
+          "type": "foundation",
+          "why": "Why speed matters so much in crashes."
+        },
+        {
+          "to": "home.ladder_and_tool_safety",
+          "type": "application",
+          "why": "Preventing falls at home."
+        }
+      ],
+      "sources": [
+        "CDC (Injury Center)",
+        "NHTSA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.burns_and_heat_illness",
+      "name": "Burns and heat illness",
+      "unit": "safety",
+      "order": 42,
+      "summary": "Burn severity depends on heat delivered and contact time; heat stroke is an emergency when the body can't shed heat.",
+      "prereqs": [
+        "health.body_temperature"
+      ],
+      "hook": "Why is heat stroke an emergency when heat exhaustion usually isn't?",
+      "links": [
+        {
+          "to": "phys.temperature_and_heat",
+          "type": "foundation",
+          "why": "Heat vs. temperature in burns."
+        },
+        {
+          "to": "phys.phase_changes",
+          "type": "foundation",
+          "why": "Humidity blocks sweat cooling."
+        },
+        {
+          "to": "home.water_heaters",
+          "type": "application",
+          "why": "Scalds from hot tap water."
+        }
+      ],
+      "sources": [
+        "CDC",
+        "American Red Cross",
+        "National Weather Service"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.electric_shock",
+      "name": "Electric shock",
+      "unit": "safety",
+      "order": 43,
+      "summary": "Current through the body can stop the heart or cause deep burns; never touch someone still in contact with the source.",
+      "prereqs": [
+        "health.nervous_system",
+        "health.heart_and_circulation"
+      ],
+      "hook": "If someone is being shocked, why shouldn't you grab them?",
+      "links": [
+        {
+          "to": "phys.electric_shock",
+          "type": "foundation",
+          "why": "Why current, driven by voltage, is what injures."
+        },
+        {
+          "to": "home.gfci_and_afci",
+          "type": "application",
+          "why": "GFCIs prevent most household electrocutions."
+        }
+      ],
+      "sources": [
+        "OSHA",
+        "American Red Cross"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "health.preventive_care",
+      "name": "Preventive care",
+      "unit": "prevention",
+      "order": 44,
+      "summary": "Evidence-based screenings, vaccines, and checkups by age, and who decides what's recommended.",
+      "prereqs": [
+        "health.screening_tradeoffs",
+        "health.cardiovascular_disease"
+      ],
+      "hook": "Which checkups and screenings actually matter at your age, and who decides?",
+      "links": [
+        {
+          "to": "pf.health_plan_terms",
+          "type": "application",
+          "why": "Many plans cover preventive care at no cost."
+        },
+        {
+          "to": "home.maintenance_schedule",
+          "type": "parallel",
+          "why": "Small regular checks catch big problems."
+        }
+      ],
+      "sources": [
+        "USPSTF",
+        "CDC",
+        "HealthCare.gov"
+      ],
+      "facts_that_change": [
+        "Recommendations by age"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "health.lifespan_and_longevity",
+      "name": "Lifespan and healthy aging",
+      "unit": "prevention",
+      "order": 45,
+      "summary": "Life expectancy averages hide that surviving to older ages raises your expected lifespan; healthy habits add years and healthy years.",
+      "prereqs": [
+        "health.risk_factors",
+        "health.exercise_and_fitness"
+      ],
+      "hook": "U.S. life expectancy at birth is under 80, yet a 65-year-old can expect to live to about 84. How?",
+      "links": [
+        {
+          "to": "pf.retirement_planning",
+          "type": "application",
+          "why": "Savings must last a long life."
+        },
+        {
+          "to": "pf.social_security",
+          "type": "application",
+          "why": "Claiming age depends on expected lifespan."
+        },
+        {
+          "to": "crit.base_rates",
+          "type": "foundation",
+          "why": "Conditional vs. overall averages."
+        }
+      ],
+      "sources": [
+        "CDC (National Center for Health Statistics)",
+        "Social Security Administration (life tables)"
+      ],
+      "facts_that_change": [
+        "Life expectancy figures"
+      ],
+      "heavy": false
+    }
+  ]
+}

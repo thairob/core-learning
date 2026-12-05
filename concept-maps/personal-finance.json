@@ -1,0 +1,1318 @@
+{
+  "schema_version": 1,
+  "field": {
+    "id": "pf",
+    "name": "Personal finance",
+    "locale": "US"
+  },
+  "units": [
+    {
+      "id": "cash_flow",
+      "name": "Cash flow basics"
+    },
+    {
+      "id": "banking",
+      "name": "Banking and the time value of money"
+    },
+    {
+      "id": "debt",
+      "name": "Debt and credit"
+    },
+    {
+      "id": "protection",
+      "name": "Protection and insurance"
+    },
+    {
+      "id": "investing",
+      "name": "Investing"
+    },
+    {
+      "id": "tax_retirement",
+      "name": "Taxes and retirement"
+    },
+    {
+      "id": "big_decisions",
+      "name": "Big decisions and guarding your money"
+    }
+  ],
+  "link_types": {
+    "foundation": "The linked concept explains why this one works.",
+    "application": "This concept gets used or shows up in the linked field.",
+    "parallel": "Same underlying idea in a different setting."
+  },
+  "concepts": [
+    {
+      "id": "pf.gross_vs_net",
+      "name": "Gross vs. net pay",
+      "unit": "cash_flow",
+      "order": 1,
+      "summary": "Your salary is not your paycheck: taxes, benefits, and retirement contributions come out first.",
+      "prereqs": [],
+      "hook": "You got a $60,000 offer. Why is your first paycheck nowhere near $2,500?",
+      "links": [
+        {
+          "to": "econ.labor_markets",
+          "type": "foundation",
+          "why": "Why wages are what they are."
+        }
+      ],
+      "sources": [
+        "IRS",
+        "CFPB"
+      ],
+      "facts_that_change": [
+        "Payroll tax rates and wage base"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.cash_flow",
+      "name": "Cash flow",
+      "unit": "cash_flow",
+      "order": 2,
+      "summary": "Money in minus money out each month is the number that decides whether you save or sink.",
+      "prereqs": [
+        "pf.gross_vs_net"
+      ],
+      "hook": "Two people both earn $80k. One is broke every month, one saves $1,000. What single number separates them?",
+      "links": [
+        {
+          "to": "econ.flows_vs_stocks",
+          "type": "foundation",
+          "why": "Flows (per month) vs. stocks (totals) is a core economics distinction."
+        }
+      ],
+      "sources": [
+        "CFPB"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.net_worth",
+      "name": "Net worth",
+      "unit": "cash_flow",
+      "order": 3,
+      "summary": "Assets minus liabilities: a snapshot of where you stand, separate from how much you earn.",
+      "prereqs": [
+        "pf.cash_flow"
+      ],
+      "hook": "A doctor with a $900k house and a renter teacher: who is wealthier? You can't tell yet. Why not?",
+      "links": [
+        {
+          "to": "econ.flows_vs_stocks",
+          "type": "foundation",
+          "why": "Net worth is a stock; cash flow is the flow that changes it."
+        },
+        {
+          "to": "crit.misleading_comparisons",
+          "type": "application",
+          "why": "Income and wealth get confused in headlines."
+        }
+      ],
+      "sources": [
+        "CFPB",
+        "Federal Reserve (Survey of Consumer Finances)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.budgeting",
+      "name": "Budgeting as a plan",
+      "unit": "cash_flow",
+      "order": 4,
+      "summary": "A budget is a plan for money before you spend it; methods like 50/30/20 or zero-based are just formats.",
+      "prereqs": [
+        "pf.cash_flow"
+      ],
+      "hook": "If you had to find $300 a month by Friday, where would you look first, and how would you know?",
+      "links": [
+        {
+          "to": "econ.opportunity_cost",
+          "type": "foundation",
+          "why": "Every dollar assigned to one thing is a dollar not available for another."
+        },
+        {
+          "to": "econ.behavioral_biases",
+          "type": "foundation",
+          "why": "Mental accounting explains why separate 'buckets' work."
+        }
+      ],
+      "sources": [
+        "CFPB"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.fixed_vs_variable",
+      "name": "Fixed vs. variable expenses",
+      "unit": "cash_flow",
+      "order": 5,
+      "summary": "Big recurring costs (housing, car, insurance) matter far more than small daily ones.",
+      "prereqs": [
+        "pf.budgeting"
+      ],
+      "hook": "Cutting a daily $6 coffee saves about $2,000 a year. Is that where the real money is?",
+      "links": [
+        {
+          "to": "home.energy_efficiency",
+          "type": "application",
+          "why": "Heating and cooling are among the largest variable household bills."
+        },
+        {
+          "to": "phys.energy_and_power",
+          "type": "foundation",
+          "why": "Your electric bill is priced in kilowatt-hours, a unit of energy."
+        }
+      ],
+      "sources": [
+        "CFPB",
+        "U.S. Energy Information Administration"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.emergency_fund",
+      "name": "Emergency fund",
+      "unit": "cash_flow",
+      "order": 6,
+      "summary": "A cash buffer (commonly 3 to 6 months of essential expenses) keeps surprises from becoming debt.",
+      "prereqs": [
+        "pf.cash_flow",
+        "pf.fixed_vs_variable"
+      ],
+      "hook": "Your car needs a $1,200 repair tomorrow. What's the most expensive way to pay for it?",
+      "links": [
+        {
+          "to": "crit.probability_over_time",
+          "type": "foundation",
+          "why": "An unlikely event in any one month becomes likely over years."
+        },
+        {
+          "to": "home.component_lifespans",
+          "type": "application",
+          "why": "Water heaters and furnaces fail on fairly predictable schedules."
+        }
+      ],
+      "sources": [
+        "CFPB"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.sinking_funds",
+      "name": "Sinking funds",
+      "unit": "cash_flow",
+      "order": 7,
+      "summary": "Saving monthly for expenses you know are coming but that arrive irregularly.",
+      "prereqs": [
+        "pf.emergency_fund"
+      ],
+      "hook": "Your roof will need replacing someday and your car will need tires. Are those emergencies?",
+      "links": [
+        {
+          "to": "home.component_lifespans",
+          "type": "application",
+          "why": "Roof, HVAC, and appliance lifespans tell you how much to set aside."
+        }
+      ],
+      "sources": [
+        "CFPB"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.bank_accounts",
+      "name": "Bank accounts and deposit insurance",
+      "unit": "banking",
+      "order": 8,
+      "summary": "Checking vs. savings vs. high-yield savings, and how FDIC/NCUA insurance protects deposits.",
+      "prereqs": [
+        "pf.cash_flow"
+      ],
+      "hook": "Your bank fails overnight. What happens to the $10,000 in your checking account?",
+      "links": [
+        {
+          "to": "econ.banking_system",
+          "type": "foundation",
+          "why": "Why banks pay interest at all: they lend your deposits out."
+        }
+      ],
+      "sources": [
+        "FDIC",
+        "NCUA"
+      ],
+      "facts_that_change": [
+        "FDIC coverage limit (currently $250,000 per depositor, per bank, per ownership category)"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.interest_apr_apy",
+      "name": "Interest, APR, and APY",
+      "unit": "banking",
+      "order": 9,
+      "summary": "Interest is the price of using money over time; APY includes compounding, APR usually doesn't.",
+      "prereqs": [
+        "pf.bank_accounts"
+      ],
+      "hook": "Two accounts both say 5%. One pays you more. How?",
+      "links": [
+        {
+          "to": "econ.interest_rates",
+          "type": "foundation",
+          "why": "What sets interest rates in the economy."
+        }
+      ],
+      "sources": [
+        "CFPB",
+        "FDIC"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.compound_interest",
+      "name": "Compound interest",
+      "unit": "banking",
+      "order": 10,
+      "summary": "Earning interest on interest makes growth exponential; the Rule of 72 estimates doubling time.",
+      "prereqs": [
+        "pf.interest_apr_apy"
+      ],
+      "hook": "Would you rather have $1 million today, or a penny that doubles every day for 30 days?",
+      "links": [
+        {
+          "to": "crit.exponential_growth",
+          "type": "foundation",
+          "why": "Humans systematically underestimate exponential growth."
+        },
+        {
+          "to": "health.bacterial_growth",
+          "type": "parallel",
+          "why": "Same doubling math explains how infections spread."
+        }
+      ],
+      "sources": [
+        "Investor.gov (SEC)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.inflation_real_returns",
+      "name": "Inflation and real returns",
+      "unit": "banking",
+      "order": 11,
+      "summary": "Inflation shrinks what money buys; the real return is your return minus inflation.",
+      "prereqs": [
+        "pf.compound_interest"
+      ],
+      "hook": "Your savings grew 1% last year, and you still lost money. How?",
+      "links": [
+        {
+          "to": "econ.inflation",
+          "type": "foundation",
+          "why": "What causes inflation and how it's measured (CPI)."
+        },
+        {
+          "to": "econ.nominal_vs_real",
+          "type": "foundation",
+          "why": "Adjusting numbers for inflation before comparing them."
+        }
+      ],
+      "sources": [
+        "Bureau of Labor Statistics",
+        "Investor.gov (SEC)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.time_value_of_money",
+      "name": "Time value of money",
+      "unit": "banking",
+      "order": 12,
+      "summary": "A dollar today is worth more than a dollar later because it can earn a return in the meantime.",
+      "prereqs": [
+        "pf.compound_interest",
+        "pf.inflation_real_returns"
+      ],
+      "hook": "Someone offers you $1,000 now or $1,100 in a year. Which is bigger?",
+      "links": [
+        {
+          "to": "econ.interest_rates",
+          "type": "foundation",
+          "why": "Interest rates are the market price of waiting."
+        },
+        {
+          "to": "econ.opportunity_cost",
+          "type": "foundation",
+          "why": "Waiting costs you what the money could have earned."
+        }
+      ],
+      "sources": [
+        "Investor.gov (SEC)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.how_loans_work",
+      "name": "How loans work",
+      "unit": "debt",
+      "order": 13,
+      "summary": "Principal, interest rate, term, and amortization: why early payments are mostly interest.",
+      "prereqs": [
+        "pf.interest_apr_apy"
+      ],
+      "hook": "On a 30-year mortgage, why does your first payment go mostly to interest?",
+      "links": [
+        {
+          "to": "crit.framing_effects",
+          "type": "application",
+          "why": "Loan offers lead with the monthly payment, which hides total cost."
+        }
+      ],
+      "sources": [
+        "CFPB"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.good_vs_bad_debt",
+      "name": "Costly vs. productive debt",
+      "unit": "debt",
+      "order": 14,
+      "summary": "Judge debt by its interest rate against what it buys: high-rate consumer debt rarely pays off.",
+      "prereqs": [
+        "pf.how_loans_work",
+        "pf.compound_interest"
+      ],
+      "hook": "Is borrowing for school the same as borrowing for a vacation?",
+      "links": [
+        {
+          "to": "econ.human_capital",
+          "type": "foundation",
+          "why": "Education as an investment in future earnings."
+        },
+        {
+          "to": "crit.expected_value",
+          "type": "foundation",
+          "why": "Weighing likely payoff against a certain cost."
+        }
+      ],
+      "sources": [
+        "CFPB",
+        "Federal Student Aid"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.credit_cards",
+      "name": "How credit cards work",
+      "unit": "debt",
+      "order": 15,
+      "summary": "Grace periods, high APRs, and why paying only the minimum keeps you in debt for years.",
+      "prereqs": [
+        "pf.how_loans_work"
+      ],
+      "hook": "You owe $5,000 at 22% and pay only the minimum. Roughly how long until it's gone?",
+      "links": [
+        {
+          "to": "econ.behavioral_biases",
+          "type": "foundation",
+          "why": "Anchoring: the minimum payment becomes the 'normal' payment."
+        }
+      ],
+      "sources": [
+        "CFPB"
+      ],
+      "facts_that_change": [
+        "Typical credit card APRs"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.debt_payoff",
+      "name": "Paying off debt: avalanche vs. snowball",
+      "unit": "debt",
+      "order": 16,
+      "summary": "Highest rate first saves the most money; smallest balance first can help motivation. Know the trade.",
+      "prereqs": [
+        "pf.good_vs_bad_debt",
+        "pf.credit_cards"
+      ],
+      "hook": "Pay off your smallest debt first or your most expensive one? The math and the psychology disagree.",
+      "links": [
+        {
+          "to": "econ.behavioral_biases",
+          "type": "foundation",
+          "why": "Why quick wins can change behavior."
+        },
+        {
+          "to": "health.habit_formation",
+          "type": "parallel",
+          "why": "Same reward loop that makes exercise habits stick."
+        }
+      ],
+      "sources": [
+        "CFPB"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.credit_reports",
+      "name": "Credit reports",
+      "unit": "debt",
+      "order": 17,
+      "summary": "Your credit report is the raw record lenders see; you can check it free and dispute errors.",
+      "prereqs": [
+        "pf.credit_cards"
+      ],
+      "hook": "An FTC study found about 1 in 5 people had an error on at least one credit report. How would you even know?",
+      "links": [
+        {
+          "to": "crit.claims_and_evidence",
+          "type": "application",
+          "why": "Disputing an error means documenting evidence."
+        }
+      ],
+      "sources": [
+        "CFPB",
+        "FTC",
+        "AnnualCreditReport.com"
+      ],
+      "facts_that_change": [
+        "How often free reports are available"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.credit_scores",
+      "name": "Credit scores",
+      "unit": "debt",
+      "order": 18,
+      "summary": "Scores predict repayment from payment history, utilization, credit age, mix, and new credit.",
+      "prereqs": [
+        "pf.credit_reports"
+      ],
+      "hook": "Closing an old, paid-off credit card can lower your credit score. Why?",
+      "links": [
+        {
+          "to": "crit.correlation_vs_causation",
+          "type": "foundation",
+          "why": "Scores use patterns that predict default; they don't measure character."
+        },
+        {
+          "to": "crit.base_rates",
+          "type": "application",
+          "why": "Lenders price risk from group default rates."
+        }
+      ],
+      "sources": [
+        "CFPB",
+        "myFICO (Fair Isaac)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.car_loans",
+      "name": "Car loans",
+      "unit": "debt",
+      "order": 19,
+      "summary": "Longer terms lower the payment but raise total cost, and fast depreciation can leave you owing more than the car is worth.",
+      "prereqs": [
+        "pf.how_loans_work",
+        "pf.credit_scores"
+      ],
+      "hook": "Same car, same rate. Why does a 72-month loan cost more than a 48-month one if the payment is lower?",
+      "links": [
+        {
+          "to": "crit.framing_effects",
+          "type": "application",
+          "why": "Monthly payment framing hides total cost."
+        }
+      ],
+      "sources": [
+        "CFPB"
+      ],
+      "facts_that_change": [
+        "Typical auto loan rates"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.student_loans",
+      "name": "Student loans",
+      "unit": "debt",
+      "order": 20,
+      "summary": "Federal and private loans differ in protections, repayment options, and forgiveness; borrow against expected earnings.",
+      "prereqs": [
+        "pf.how_loans_work",
+        "pf.good_vs_bad_debt"
+      ],
+      "hook": "A federal and a private student loan can carry the same rate. Why is one much safer to owe?",
+      "links": [
+        {
+          "to": "econ.human_capital",
+          "type": "foundation",
+          "why": "Education as an investment in future earnings."
+        }
+      ],
+      "sources": [
+        "Federal Student Aid",
+        "CFPB"
+      ],
+      "facts_that_change": [
+        "Federal loan rates",
+        "Repayment and forgiveness plans (changed in 2025)"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.mortgage_basics",
+      "name": "Mortgage basics",
+      "unit": "debt",
+      "order": 21,
+      "summary": "Fixed vs. adjustable rates, 15- vs. 30-year terms, and how small rate changes move the payment.",
+      "prereqs": [
+        "pf.how_loans_work",
+        "pf.credit_scores",
+        "pf.time_value_of_money"
+      ],
+      "hook": "Why does a 1-point rise in mortgage rates cut how much house people can afford by tens of thousands of dollars?",
+      "links": [
+        {
+          "to": "econ.interest_rates",
+          "type": "foundation",
+          "why": "How Federal Reserve policy and bond markets move mortgage rates."
+        }
+      ],
+      "sources": [
+        "CFPB"
+      ],
+      "facts_that_change": [
+        "Current mortgage rates"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.home_buying_costs",
+      "name": "Down payments, PMI, and closing costs",
+      "unit": "debt",
+      "order": 22,
+      "summary": "The cash needed to buy a home goes well beyond the down payment; under 20% down usually adds mortgage insurance.",
+      "prereqs": [
+        "pf.mortgage_basics"
+      ],
+      "hook": "You saved 10% for a down payment. Why might you still need thousands more at closing, plus an extra monthly fee?",
+      "links": [
+        {
+          "to": "home.home_inspection",
+          "type": "application",
+          "why": "Knowing what you're actually buying before you borrow."
+        }
+      ],
+      "sources": [
+        "CFPB"
+      ],
+      "facts_that_change": [
+        "PMI and loan program rules"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.insurance_basics",
+      "name": "How insurance works",
+      "unit": "protection",
+      "order": 23,
+      "summary": "Pooling risk: pay a small certain cost to avoid a large uncertain one. Insure catastrophes, not small losses.",
+      "prereqs": [
+        "pf.emergency_fund"
+      ],
+      "hook": "Insurers profit on average, so buying insurance loses money on average. Why is it still smart?",
+      "links": [
+        {
+          "to": "crit.expected_value",
+          "type": "foundation",
+          "why": "Insurance has negative expected value but reduces ruin risk."
+        },
+        {
+          "to": "crit.law_of_large_numbers",
+          "type": "foundation",
+          "why": "Why pooling makes losses predictable for the insurer."
+        }
+      ],
+      "sources": [
+        "NAIC"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.health_plan_terms",
+      "name": "Health insurance cost sharing",
+      "unit": "protection",
+      "order": 24,
+      "summary": "Premium, deductible, copay, coinsurance, and out-of-pocket max: who pays what, and when.",
+      "prereqs": [
+        "pf.insurance_basics"
+      ],
+      "hook": "A plan with a lower premium can cost you more in a bad year. How?",
+      "links": [
+        {
+          "to": "health.preventive_care",
+          "type": "application",
+          "why": "Many plans cover preventive care at no cost; knowing that changes behavior."
+        }
+      ],
+      "sources": [
+        "HealthCare.gov",
+        "CMS"
+      ],
+      "facts_that_change": [
+        "Out-of-pocket maximum limits"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.choosing_health_plans",
+      "name": "Choosing a health plan and HSAs",
+      "unit": "protection",
+      "order": 25,
+      "summary": "Networks, plan types, and how high-deductible plans unlock a Health Savings Account.",
+      "prereqs": [
+        "pf.health_plan_terms"
+      ],
+      "hook": "An HSA has a triple tax break that no other account offers. Why can't everyone open one?",
+      "links": [
+        {
+          "to": "health.preventive_care",
+          "type": "application",
+          "why": "Plan choice depends on how much care you expect to use."
+        },
+        {
+          "to": "crit.expected_value",
+          "type": "foundation",
+          "why": "Comparing plans by expected yearly cost, not premium alone."
+        }
+      ],
+      "sources": [
+        "HealthCare.gov",
+        "IRS"
+      ],
+      "facts_that_change": [
+        "HSA contribution limits",
+        "HDHP deductible thresholds"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.home_renters_insurance",
+      "name": "Homeowners and renters insurance",
+      "unit": "protection",
+      "order": 26,
+      "summary": "Property vs. liability coverage, replacement cost vs. actual cash value, and exclusions like floods.",
+      "prereqs": [
+        "pf.insurance_basics"
+      ],
+      "hook": "Your basement floods after a storm. Standard homeowners policies usually won't pay. Why not?",
+      "links": [
+        {
+          "to": "home.water_damage",
+          "type": "application",
+          "why": "Sudden pipe bursts vs. gradual leaks vs. floods are treated differently."
+        },
+        {
+          "to": "home.roofing",
+          "type": "application",
+          "why": "Roof age and condition affect coverage and claims."
+        }
+      ],
+      "sources": [
+        "NAIC",
+        "FEMA (National Flood Insurance Program)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.auto_insurance",
+      "name": "Auto insurance",
+      "unit": "protection",
+      "order": 27,
+      "summary": "Liability, collision, and comprehensive coverage, and why state minimums rarely cover a serious crash.",
+      "prereqs": [
+        "pf.insurance_basics"
+      ],
+      "hook": "Your policy pays up to the state minimum for injuries you cause. The hospital bills come to $200,000. Who pays the rest?",
+      "links": [
+        {
+          "to": "phys.kinetic_energy",
+          "type": "foundation",
+          "why": "Crash energy grows with the square of speed, which is why speed drives injury and claim size."
+        },
+        {
+          "to": "crit.expected_value",
+          "type": "application",
+          "why": "Weighing higher premiums against rare huge liabilities."
+        }
+      ],
+      "sources": [
+        "NAIC",
+        "Insurance Information Institute"
+      ],
+      "facts_that_change": [
+        "State minimum coverage amounts"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.life_insurance",
+      "name": "Life insurance",
+      "unit": "protection",
+      "order": 28,
+      "summary": "Term vs. whole life, and sizing coverage to the income your dependents would lose.",
+      "prereqs": [
+        "pf.insurance_basics",
+        "pf.time_value_of_money"
+      ],
+      "hook": "Whole life builds cash value and never expires. Why is term usually the better fit for a young family?",
+      "links": [
+        {
+          "to": "crit.expected_value",
+          "type": "foundation",
+          "why": "Comparing what you pay against what the policy is likely to deliver."
+        },
+        {
+          "to": "health.lifespan_and_longevity",
+          "type": "foundation",
+          "why": "Mortality rates by age set what insurance costs."
+        }
+      ],
+      "sources": [
+        "NAIC",
+        "Investor.gov (SEC)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.disability_insurance",
+      "name": "Disability insurance",
+      "unit": "protection",
+      "order": 29,
+      "summary": "Your ability to earn is your biggest asset, and losing it for months is more likely than most people think.",
+      "prereqs": [
+        "pf.insurance_basics"
+      ],
+      "hook": "Working-age people are more likely to be unable to work for months than to die. Which one do most people insure?",
+      "links": [
+        {
+          "to": "crit.base_rates",
+          "type": "foundation",
+          "why": "Judging risk from actual frequencies, not vividness."
+        },
+        {
+          "to": "health.chronic_disease",
+          "type": "application",
+          "why": "Most long disabilities come from illness, not accidents."
+        }
+      ],
+      "sources": [
+        "Social Security Administration",
+        "NAIC"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.saving_vs_investing",
+      "name": "Saving vs. investing",
+      "unit": "investing",
+      "order": 30,
+      "summary": "Money needed soon belongs in safe accounts; money for the far future can take risk for higher returns.",
+      "prereqs": [
+        "pf.inflation_real_returns",
+        "pf.emergency_fund"
+      ],
+      "hook": "Why keep a house down payment in savings but retirement money in stocks?",
+      "links": [
+        {
+          "to": "crit.risk_and_variance",
+          "type": "foundation",
+          "why": "Risk as spread of outcomes, not just chance of loss."
+        }
+      ],
+      "sources": [
+        "Investor.gov (SEC)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.stocks",
+      "name": "Stocks",
+      "unit": "investing",
+      "order": 31,
+      "summary": "A stock is part ownership of a company; its value comes from expected future profits.",
+      "prereqs": [
+        "pf.saving_vs_investing"
+      ],
+      "hook": "When you buy a share of a company, what do you actually own?",
+      "links": [
+        {
+          "to": "econ.supply_and_demand",
+          "type": "foundation",
+          "why": "Prices are set by buyers and sellers."
+        },
+        {
+          "to": "econ.corporations_and_profit",
+          "type": "foundation",
+          "why": "Where company profits come from."
+        }
+      ],
+      "sources": [
+        "Investor.gov (SEC)",
+        "FINRA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.bonds",
+      "name": "Bonds",
+      "unit": "investing",
+      "order": 32,
+      "summary": "A bond is a loan to a company or government; when interest rates rise, existing bond prices fall.",
+      "prereqs": [
+        "pf.saving_vs_investing",
+        "pf.interest_apr_apy"
+      ],
+      "hook": "Bonds are called safe, yet the broad U.S. bond market lost about 13% in 2022. How?",
+      "links": [
+        {
+          "to": "econ.interest_rates",
+          "type": "foundation",
+          "why": "Why rate changes reprice every existing bond."
+        }
+      ],
+      "sources": [
+        "Investor.gov (SEC)",
+        "FINRA",
+        "TreasuryDirect"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.diversification",
+      "name": "Diversification",
+      "unit": "investing",
+      "order": 33,
+      "summary": "Spreading money across many investments cuts the risk of any one failure without giving up much return.",
+      "prereqs": [
+        "pf.stocks",
+        "pf.bonds"
+      ],
+      "hook": "Many Enron employees held their retirement savings in Enron stock. What went wrong besides the fraud?",
+      "links": [
+        {
+          "to": "crit.risk_and_variance",
+          "type": "foundation",
+          "why": "Combining uncorrelated risks shrinks total variance."
+        },
+        {
+          "to": "crit.correlation_vs_causation",
+          "type": "foundation",
+          "why": "Understanding correlation between assets."
+        }
+      ],
+      "sources": [
+        "Investor.gov (SEC)",
+        "FINRA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.index_funds_and_fees",
+      "name": "Index funds and fees",
+      "unit": "investing",
+      "order": 34,
+      "summary": "Low-cost index funds own the whole market; small annual fees compound into large losses.",
+      "prereqs": [
+        "pf.diversification",
+        "pf.compound_interest"
+      ],
+      "hook": "A 1% fee sounds tiny. Over 30 years it can eat about a quarter of your money. How?",
+      "links": [
+        {
+          "to": "crit.survivorship_bias",
+          "type": "foundation",
+          "why": "Why star fund managers' records look better than they are."
+        },
+        {
+          "to": "econ.efficient_markets",
+          "type": "foundation",
+          "why": "Why beating the market consistently is hard."
+        }
+      ],
+      "sources": [
+        "Investor.gov (SEC)",
+        "SPIVA (S&P Dow Jones Indices)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.market_volatility",
+      "name": "Market volatility and timing",
+      "unit": "investing",
+      "order": 35,
+      "summary": "Markets drop often and recover unpredictably; trying to time them usually costs more than it saves.",
+      "prereqs": [
+        "pf.diversification"
+      ],
+      "hook": "Missing a handful of the market's best days can sharply cut long-term returns. Why is timing so hard?",
+      "links": [
+        {
+          "to": "crit.randomness_and_streaks",
+          "type": "foundation",
+          "why": "Random sequences look patterned."
+        },
+        {
+          "to": "econ.business_cycle",
+          "type": "foundation",
+          "why": "Recessions and recoveries drive big market moves."
+        }
+      ],
+      "sources": [
+        "Investor.gov (SEC)",
+        "FINRA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.asset_allocation",
+      "name": "Asset allocation and rebalancing",
+      "unit": "investing",
+      "order": 36,
+      "summary": "Your stock/bond mix should match your time horizon and tolerance for drops; rebalance to keep it.",
+      "prereqs": [
+        "pf.index_funds_and_fees",
+        "pf.market_volatility"
+      ],
+      "hook": "Why should a 25-year-old and a 60-year-old with the same savings invest differently?",
+      "links": [
+        {
+          "to": "crit.risk_and_variance",
+          "type": "application",
+          "why": "Matching variance to how long you can wait."
+        }
+      ],
+      "sources": [
+        "Investor.gov (SEC)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.tax_brackets",
+      "name": "Marginal vs. effective tax rates",
+      "unit": "tax_retirement",
+      "order": 37,
+      "summary": "Brackets tax each slice of income at its own rate, so a raise never lowers income-tax take-home pay.",
+      "prereqs": [
+        "pf.gross_vs_net"
+      ],
+      "hook": "Can a raise leave you with less take-home pay because it 'bumps you into a higher bracket'?",
+      "links": [
+        {
+          "to": "econ.taxes_and_incentives",
+          "type": "foundation",
+          "why": "How taxes change behavior."
+        }
+      ],
+      "sources": [
+        "IRS"
+      ],
+      "facts_that_change": [
+        "Bracket thresholds (adjusted yearly)"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.employer_retirement_plans",
+      "name": "401(k) plans and the employer match",
+      "unit": "tax_retirement",
+      "order": 38,
+      "summary": "Workplace plans take contributions before tax, and the employer match is an instant return; vesting decides when it's yours.",
+      "prereqs": [
+        "pf.tax_brackets",
+        "pf.asset_allocation"
+      ],
+      "hook": "Your employer offers to match your 401(k). Where else can you get a guaranteed 50 to 100% return?",
+      "links": [
+        {
+          "to": "econ.taxes_and_incentives",
+          "type": "foundation",
+          "why": "Tax breaks exist to steer behavior toward saving."
+        }
+      ],
+      "sources": [
+        "IRS",
+        "U.S. Department of Labor",
+        "Investor.gov (SEC)"
+      ],
+      "facts_that_change": [
+        "Contribution limits"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.iras_roth_vs_traditional",
+      "name": "IRAs: Roth vs. traditional",
+      "unit": "tax_retirement",
+      "order": 39,
+      "summary": "Pay tax now (Roth) or later (traditional); the better choice depends on your tax rate now vs. in retirement.",
+      "prereqs": [
+        "pf.employer_retirement_plans"
+      ],
+      "hook": "Pay tax now or pay it later: why does the right answer depend on what you'll earn decades from now?",
+      "links": [
+        {
+          "to": "crit.uncertainty_and_ranges",
+          "type": "foundation",
+          "why": "Deciding when future tax rates are unknown."
+        }
+      ],
+      "sources": [
+        "IRS",
+        "Investor.gov (SEC)"
+      ],
+      "facts_that_change": [
+        "Contribution limits",
+        "Roth income limits"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.social_security",
+      "name": "Social Security",
+      "unit": "tax_retirement",
+      "order": 40,
+      "summary": "Payroll taxes fund benefits based on your 35 highest-earning years; claiming age changes the check for life.",
+      "prereqs": [
+        "pf.gross_vs_net",
+        "pf.inflation_real_returns"
+      ],
+      "hook": "Claim Social Security at 62 or wait until 70, and the monthly check differs by roughly 75%. Why?",
+      "links": [
+        {
+          "to": "health.lifespan_and_longevity",
+          "type": "application",
+          "why": "Whether waiting pays off depends on how long you live."
+        },
+        {
+          "to": "econ.government_budgets",
+          "type": "foundation",
+          "why": "How the program is funded and why its trust fund is projected to run short."
+        }
+      ],
+      "sources": [
+        "Social Security Administration"
+      ],
+      "facts_that_change": [
+        "Full retirement age",
+        "Benefit formula and trust fund projections"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "pf.retirement_planning",
+      "name": "How much is enough to retire",
+      "unit": "tax_retirement",
+      "order": 41,
+      "summary": "Your target depends on spending, not salary; withdrawal rules of thumb like 4% are rough guides.",
+      "prereqs": [
+        "pf.iras_roth_vs_traditional",
+        "pf.social_security",
+        "pf.inflation_real_returns"
+      ],
+      "hook": "How much do you need to stop working, and why is the answer about spending, not salary?",
+      "links": [
+        {
+          "to": "health.lifespan_and_longevity",
+          "type": "application",
+          "why": "Longer lives mean savings must last longer."
+        },
+        {
+          "to": "crit.uncertainty_and_ranges",
+          "type": "foundation",
+          "why": "Plans should use ranges, not single numbers."
+        }
+      ],
+      "sources": [
+        "Social Security Administration",
+        "Investor.gov (SEC)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.rent_vs_buy",
+      "name": "Renting vs. buying",
+      "unit": "big_decisions",
+      "order": 42,
+      "summary": "Compare total costs (maintenance, taxes, insurance, transaction fees, lost returns), not rent vs. mortgage payment.",
+      "prereqs": [
+        "pf.home_buying_costs",
+        "pf.time_value_of_money"
+      ],
+      "hook": "People say rent is 'throwing money away.' Is it?",
+      "links": [
+        {
+          "to": "home.maintenance_costs",
+          "type": "application",
+          "why": "Owners pay for every repair; renters don't."
+        },
+        {
+          "to": "econ.opportunity_cost",
+          "type": "foundation",
+          "why": "Down payment money could have been invested instead."
+        }
+      ],
+      "sources": [
+        "CFPB",
+        "HUD"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.investment_scams",
+      "name": "Investment scams",
+      "unit": "big_decisions",
+      "order": 43,
+      "summary": "Guaranteed high returns, pressure to act fast, and unregistered sellers are the classic red flags.",
+      "prereqs": [
+        "pf.index_funds_and_fees"
+      ],
+      "hook": "A friend's crypto 'opportunity' guarantees 2% a week. What should set off alarms?",
+      "links": [
+        {
+          "to": "crit.persuasion_red_flags",
+          "type": "foundation",
+          "why": "Urgency, authority, and social proof as manipulation tools."
+        },
+        {
+          "to": "crit.base_rates",
+          "type": "foundation",
+          "why": "Legit investments almost never promise steady high returns."
+        }
+      ],
+      "sources": [
+        "Investor.gov (SEC)",
+        "FINRA BrokerCheck",
+        "FTC"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.identity_theft",
+      "name": "Identity theft and credit freezes",
+      "unit": "big_decisions",
+      "order": 44,
+      "summary": "Stolen personal data lets criminals borrow in your name; a free credit freeze blocks most of it.",
+      "prereqs": [
+        "pf.credit_reports"
+      ],
+      "hook": "Someone opens a credit card in your name. What one free step would have stopped it?",
+      "links": [
+        {
+          "to": "crit.persuasion_red_flags",
+          "type": "application",
+          "why": "Phishing uses the same pressure tactics as investment scams."
+        }
+      ],
+      "sources": [
+        "FTC (IdentityTheft.gov)",
+        "CFPB"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.money_psychology",
+      "name": "Money psychology",
+      "unit": "big_decisions",
+      "order": 45,
+      "summary": "Loss aversion, present bias, and lifestyle creep explain most money mistakes better than lack of knowledge.",
+      "prereqs": [
+        "pf.budgeting",
+        "pf.market_volatility"
+      ],
+      "hook": "Why do raises so often vanish without making people feel richer?",
+      "links": [
+        {
+          "to": "econ.behavioral_biases",
+          "type": "foundation",
+          "why": "The research behind loss aversion and present bias."
+        },
+        {
+          "to": "health.habit_formation",
+          "type": "parallel",
+          "why": "Same mechanisms behind diet and exercise lapses."
+        },
+        {
+          "to": "crit.cognitive_biases",
+          "type": "foundation",
+          "why": "General catalog of thinking errors."
+        }
+      ],
+      "sources": [
+        "CFPB"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "pf.beneficiaries_and_wills",
+      "name": "Beneficiaries and wills",
+      "unit": "big_decisions",
+      "order": 46,
+      "summary": "Account beneficiary forms usually override a will, so both need to stay up to date.",
+      "prereqs": [
+        "pf.life_insurance",
+        "pf.iras_roth_vs_traditional"
+      ],
+      "hook": "Your will leaves everything to your sister, but your 401(k) goes to your ex. How?",
+      "links": [
+        {
+          "to": "crit.cognitive_biases",
+          "type": "application",
+          "why": "Status quo bias: forms filled out once and never revisited."
+        }
+      ],
+      "sources": [
+        "CFPB",
+        "FINRA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    }
+  ]
+}

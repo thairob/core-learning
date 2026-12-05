@@ -1,0 +1,977 @@
+{
+  "schema_version": 1,
+  "field": {
+    "id": "phys",
+    "name": "Physics",
+    "locale": "US"
+  },
+  "units": [
+    {
+      "id": "motion",
+      "name": "Motion and force"
+    },
+    {
+      "id": "energy",
+      "name": "Energy and power"
+    },
+    {
+      "id": "fluids",
+      "name": "Matter and fluids"
+    },
+    {
+      "id": "heat",
+      "name": "Heat"
+    },
+    {
+      "id": "electricity",
+      "name": "Electricity and magnetism"
+    },
+    {
+      "id": "waves",
+      "name": "Waves, light, and radiation"
+    }
+  ],
+  "link_types": {
+    "foundation": "The linked concept explains why this one works.",
+    "application": "This concept gets used or shows up in the linked field.",
+    "parallel": "Same underlying idea in a different setting."
+  },
+  "concepts": [
+    {
+      "id": "phys.units_and_measurement",
+      "name": "Units and orders of magnitude",
+      "unit": "motion",
+      "order": 1,
+      "summary": "Every physical number needs a unit, and checking units catches most calculation mistakes.",
+      "prereqs": [],
+      "hook": "In 1999 NASA lost a $125 million Mars orbiter because of a units mix-up. How?",
+      "links": [
+        {
+          "to": "crit.fermi_estimation",
+          "type": "application",
+          "why": "Rough estimates rely on units and powers of ten."
+        }
+      ],
+      "sources": [
+        "NASA",
+        "NIST"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.motion",
+      "name": "Speed, velocity, and acceleration",
+      "unit": "motion",
+      "order": 2,
+      "summary": "Acceleration is any change in speed or direction, not just speeding up.",
+      "prereqs": [
+        "phys.units_and_measurement"
+      ],
+      "hook": "Your speedometer reads 60 the whole way around a curve. Are you accelerating?",
+      "links": [
+        {
+          "to": "health.injury_prevention",
+          "type": "application",
+          "why": "Sudden deceleration causes most crash injuries."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "Khan Academy (Physics)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.newtons_laws",
+      "name": "Newton's laws of motion",
+      "unit": "motion",
+      "order": 3,
+      "summary": "Objects keep moving unless a force acts, force equals mass times acceleration, and every push has an equal push back.",
+      "prereqs": [
+        "phys.motion"
+      ],
+      "hook": "In a crash, an unbelted passenger flies forward even though nothing pushed them. Why?",
+      "links": [
+        {
+          "to": "health.injury_prevention",
+          "type": "application",
+          "why": "Why seat belts and helmets work."
+        },
+        {
+          "to": "crit.models_and_assumptions",
+          "type": "parallel",
+          "why": "Newton's laws are a model that holds within limits."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.gravity_and_weight",
+      "name": "Gravity and weight",
+      "unit": "motion",
+      "order": 4,
+      "summary": "Gravity pulls all objects at the same rate; weight is the force of gravity on your mass.",
+      "prereqs": [
+        "phys.newtons_laws"
+      ],
+      "hook": "A bowling ball and a tennis ball dropped together land at almost the same time. Why doesn't the heavier one fall faster?",
+      "links": [
+        {
+          "to": "health.bones_and_muscles",
+          "type": "application",
+          "why": "Bones strengthen in response to weight-bearing load."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "NASA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.friction",
+      "name": "Friction",
+      "unit": "motion",
+      "order": 5,
+      "summary": "Friction resists sliding; gripping (static) friction is stronger than sliding friction.",
+      "prereqs": [
+        "phys.newtons_laws"
+      ],
+      "hook": "Why do antilock brakes usually stop a car faster on dry pavement than locked, skidding wheels?",
+      "links": [
+        {
+          "to": "health.injury_prevention",
+          "type": "application",
+          "why": "Slips and falls are a friction problem."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "NHTSA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.momentum_and_collisions",
+      "name": "Momentum and collisions",
+      "unit": "motion",
+      "order": 6,
+      "summary": "Stopping a moving object takes force over time; spreading the stop over more time means less force.",
+      "prereqs": [
+        "phys.newtons_laws"
+      ],
+      "hook": "Car crumple zones wreck the car. Why do they save the people inside?",
+      "links": [
+        {
+          "to": "health.injury_prevention",
+          "type": "application",
+          "why": "Airbags, helmets, and bending your knees on landing."
+        },
+        {
+          "to": "pf.auto_insurance",
+          "type": "application",
+          "why": "Why modern cars are expensive to repair but safer."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "IIHS"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.center_of_mass_and_torque",
+      "name": "Leverage, torque, and balance",
+      "unit": "motion",
+      "order": 7,
+      "summary": "A force's turning effect grows with distance from the pivot, which explains levers, tipping, and back strain.",
+      "prereqs": [
+        "phys.newtons_laws"
+      ],
+      "hook": "How can a 4-foot pry bar let you lift something you couldn't budge by hand, and why should you lift boxes close to your body?",
+      "links": [
+        {
+          "to": "health.bones_and_muscles",
+          "type": "application",
+          "why": "Lifting far from the body multiplies spine load."
+        },
+        {
+          "to": "home.ladder_and_tool_safety",
+          "type": "application",
+          "why": "Ladders tip when your weight leaves the base."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "OSHA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.work_and_energy",
+      "name": "Energy and its conservation",
+      "unit": "energy",
+      "order": 8,
+      "summary": "Energy changes form (motion, height, heat, chemical) but is never created or destroyed.",
+      "prereqs": [
+        "phys.newtons_laws"
+      ],
+      "hook": "A roller coaster has no engine after the first hill. Where does its speed come from?",
+      "links": [
+        {
+          "to": "health.metabolism_and_energy_balance",
+          "type": "application",
+          "why": "Food energy follows the same accounting."
+        },
+        {
+          "to": "crit.claims_and_evidence",
+          "type": "application",
+          "why": "'Free energy' devices violate conservation."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.kinetic_energy",
+      "name": "Kinetic energy and speed",
+      "unit": "energy",
+      "order": 9,
+      "summary": "Energy of motion grows with the square of speed, so doubling speed quadruples it.",
+      "prereqs": [
+        "phys.work_and_energy"
+      ],
+      "hook": "Going from 30 to 60 mph doubles your speed. Why does it roughly quadruple your braking distance?",
+      "links": [
+        {
+          "to": "pf.auto_insurance",
+          "type": "application",
+          "why": "Speed drives crash severity and claims."
+        },
+        {
+          "to": "health.injury_prevention",
+          "type": "application",
+          "why": "Why small speed increases matter so much for pedestrians."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "NHTSA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.energy_and_power",
+      "name": "Power, watts, and kilowatt-hours",
+      "unit": "energy",
+      "order": 10,
+      "summary": "Power is energy per second (watts); your utility bills you for energy in kilowatt-hours.",
+      "prereqs": [
+        "phys.work_and_energy"
+      ],
+      "hook": "A 1,500-watt space heater and a 10-watt LED bulb. What does each actually cost per hour?",
+      "links": [
+        {
+          "to": "pf.fixed_vs_variable",
+          "type": "application",
+          "why": "Reading and cutting your electric bill."
+        },
+        {
+          "to": "home.energy_efficiency",
+          "type": "application",
+          "why": "Which appliances actually use the energy."
+        },
+        {
+          "to": "health.metabolism_and_energy_balance",
+          "type": "parallel",
+          "why": "A resting body runs at roughly 100 watts."
+        }
+      ],
+      "sources": [
+        "U.S. Energy Information Administration",
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [
+        "Electricity prices"
+      ],
+      "heavy": false
+    },
+    {
+      "id": "phys.density",
+      "name": "Density",
+      "unit": "fluids",
+      "order": 11,
+      "summary": "Density is mass per volume; it decides what floats, what sinks, and how layers separate.",
+      "prereqs": [
+        "phys.units_and_measurement"
+      ],
+      "hook": "Oil floats on water. Why does that make water a terrible way to put out a grease fire?",
+      "links": [
+        {
+          "to": "home.fire_safety",
+          "type": "application",
+          "why": "Grease fires and why lids, not water, put them out."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "NFPA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.pressure",
+      "name": "Pressure",
+      "unit": "fluids",
+      "order": 12,
+      "summary": "Pressure is force spread over area; the same push can be gentle or piercing.",
+      "prereqs": [
+        "phys.newtons_laws"
+      ],
+      "hook": "Why does a nail go into wood point-first but not head-first?",
+      "links": [
+        {
+          "to": "health.blood_pressure",
+          "type": "application",
+          "why": "Blood pressure is a fluid pressure."
+        },
+        {
+          "to": "home.water_supply_and_pressure",
+          "type": "application",
+          "why": "Household water pressure."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.buoyancy",
+      "name": "Buoyancy",
+      "unit": "fluids",
+      "order": 13,
+      "summary": "An object floats when it displaces water weighing as much as it does.",
+      "prereqs": [
+        "phys.density",
+        "phys.pressure"
+      ],
+      "hook": "Why does a steel ship float when a steel bolt sinks?",
+      "links": [
+        {
+          "to": "health.body_composition",
+          "type": "application",
+          "why": "Underwater weighing measures body fat with buoyancy."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.atmospheric_pressure",
+      "name": "Air pressure",
+      "unit": "fluids",
+      "order": 14,
+      "summary": "The air above us presses on everything with about 14.7 pounds per square inch at sea level.",
+      "prereqs": [
+        "phys.pressure"
+      ],
+      "hook": "Why can't a suction pump lift water more than about 33 feet?",
+      "links": [
+        {
+          "to": "health.lungs_and_breathing",
+          "type": "application",
+          "why": "Breathing works by changing pressure in the chest."
+        },
+        {
+          "to": "home.drain_and_vent_system",
+          "type": "application",
+          "why": "Plumbing vents keep air pressure from siphoning traps dry."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "NOAA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.fluid_flow",
+      "name": "Fluid flow in pipes",
+      "unit": "fluids",
+      "order": 15,
+      "summary": "Flow depends on pressure difference and pipe size; narrow or long pipes cut flow sharply.",
+      "prereqs": [
+        "phys.pressure"
+      ],
+      "hook": "Why does your shower lose pressure when someone flushes a toilet?",
+      "links": [
+        {
+          "to": "home.water_supply_and_pressure",
+          "type": "application",
+          "why": "Why pipe size and layout matter."
+        },
+        {
+          "to": "health.heart_and_circulation",
+          "type": "application",
+          "why": "Narrowed arteries cut blood flow the same way."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.temperature_and_heat",
+      "name": "Temperature vs. heat",
+      "unit": "heat",
+      "order": 16,
+      "summary": "Temperature is how hot something is; heat is energy transferred, which depends on how much stuff there is.",
+      "prereqs": [
+        "phys.work_and_energy"
+      ],
+      "hook": "Sparkler sparks are over 1,000\u00b0C, yet they barely hurt when they land on your skin. Why?",
+      "links": [
+        {
+          "to": "health.burns_and_heat_illness",
+          "type": "application",
+          "why": "Burn severity depends on heat delivered, not just temperature."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.heat_transfer",
+      "name": "Conduction, convection, and radiation",
+      "unit": "heat",
+      "order": 17,
+      "summary": "Heat moves by direct contact, by moving fluids, and by light; insulation slows all three.",
+      "prereqs": [
+        "phys.temperature_and_heat"
+      ],
+      "hook": "A metal bench and a wooden bench sit in the same cold air. Why does the metal feel colder?",
+      "links": [
+        {
+          "to": "home.insulation_and_air_sealing",
+          "type": "application",
+          "why": "How insulation and air sealing cut heat loss."
+        },
+        {
+          "to": "home.windows",
+          "type": "application",
+          "why": "Windows lose heat all three ways."
+        },
+        {
+          "to": "health.body_temperature",
+          "type": "application",
+          "why": "How the body sheds heat."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "U.S. Department of Energy"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.phase_changes",
+      "name": "Phase changes and hidden heat",
+      "unit": "heat",
+      "order": 18,
+      "summary": "Melting, boiling, and evaporating absorb large amounts of heat without changing temperature.",
+      "prereqs": [
+        "phys.temperature_and_heat"
+      ],
+      "hook": "Sweating cools you down. Why does it stop working on humid days?",
+      "links": [
+        {
+          "to": "health.burns_and_heat_illness",
+          "type": "application",
+          "why": "Heat stroke risk rises with humidity."
+        },
+        {
+          "to": "home.heat_pumps_and_ac",
+          "type": "application",
+          "why": "Air conditioners move heat by evaporating refrigerant."
+        },
+        {
+          "to": "home.ventilation_and_humidity",
+          "type": "application",
+          "why": "Humidity and condensation in a house."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "National Weather Service"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.thermal_expansion",
+      "name": "Thermal expansion and freezing water",
+      "unit": "heat",
+      "order": 19,
+      "summary": "Most materials expand when heated, but water expands when it freezes, which bursts pipes and cracks rock.",
+      "prereqs": [
+        "phys.temperature_and_heat"
+      ],
+      "hook": "Why do water pipes burst when they freeze?",
+      "links": [
+        {
+          "to": "home.frozen_pipes",
+          "type": "application",
+          "why": "Preventing burst pipes in winter."
+        },
+        {
+          "to": "home.roofing",
+          "type": "application",
+          "why": "Ice dams form from freeze-thaw cycles on roofs."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "American Red Cross"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.heat_engines",
+      "name": "Engines and wasted heat",
+      "unit": "heat",
+      "order": 20,
+      "summary": "Any engine that turns heat into motion must waste some heat; most car engines lose the majority of fuel energy.",
+      "prereqs": [
+        "phys.work_and_energy",
+        "phys.heat_transfer"
+      ],
+      "hook": "Why does a gas car engine waste most of its fuel's energy as heat?",
+      "links": [
+        {
+          "to": "econ.externalities",
+          "type": "application",
+          "why": "Burning fuel creates pollution costs outside the sale."
+        },
+        {
+          "to": "home.furnaces",
+          "type": "application",
+          "why": "Furnace efficiency ratings measure how much heat goes up the flue."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "U.S. Department of Energy (fueleconomy.gov)"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.heat_pumps_and_refrigeration",
+      "name": "Heat pumps and refrigeration",
+      "unit": "heat",
+      "order": 21,
+      "summary": "Heat pumps don't make heat, they move it, so they can deliver several times more heat than the electricity they use.",
+      "prereqs": [
+        "phys.phase_changes",
+        "phys.heat_engines"
+      ],
+      "hook": "A heat pump can deliver 3 units of heat for every 1 unit of electricity. Isn't that free energy?",
+      "links": [
+        {
+          "to": "home.heat_pumps_and_ac",
+          "type": "application",
+          "why": "How home heat pumps and AC work."
+        },
+        {
+          "to": "home.energy_efficiency",
+          "type": "application",
+          "why": "Why heat pumps cut heating bills."
+        }
+      ],
+      "sources": [
+        "U.S. Department of Energy"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.charge_and_current",
+      "name": "Charge and current",
+      "unit": "electricity",
+      "order": 22,
+      "summary": "Electric current is moving charge, measured in amps.",
+      "prereqs": [
+        "phys.units_and_measurement"
+      ],
+      "hook": "Why do you get a shock touching a doorknob after walking across carpet in winter?",
+      "links": [
+        {
+          "to": "health.nervous_system",
+          "type": "application",
+          "why": "Nerves signal with electrical charge."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.voltage",
+      "name": "Voltage",
+      "unit": "electricity",
+      "order": 23,
+      "summary": "Voltage is the push that drives current; current flows only where there's a voltage difference and a path.",
+      "prereqs": [
+        "phys.charge_and_current"
+      ],
+      "hook": "A bird sits on a high-voltage power line and is fine. Why?",
+      "links": [
+        {
+          "to": "home.electrical_safety_limits",
+          "type": "application",
+          "why": "Why touching one live wire while grounded is deadly."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.resistance_and_ohms_law",
+      "name": "Resistance and Ohm's law",
+      "unit": "electricity",
+      "order": 24,
+      "summary": "Current equals voltage divided by resistance, so lower resistance means more current.",
+      "prereqs": [
+        "phys.voltage"
+      ],
+      "hook": "Why is a wet hand far more dangerous near electricity than a dry one?",
+      "links": [
+        {
+          "to": "home.gfci_and_afci",
+          "type": "application",
+          "why": "Why bathrooms and kitchens need GFCI outlets."
+        },
+        {
+          "to": "health.electric_shock",
+          "type": "application",
+          "why": "Skin resistance and shock severity."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "OSHA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.circuits",
+      "name": "Series and parallel circuits",
+      "unit": "electricity",
+      "order": 25,
+      "summary": "In series, one break stops everything; in parallel, each path works on its own, as in your house.",
+      "prereqs": [
+        "phys.resistance_and_ohms_law"
+      ],
+      "hook": "When one bulb on an old string of Christmas lights burned out, the whole string went dark. Why doesn't that happen in your house?",
+      "links": [
+        {
+          "to": "home.circuits_and_amperage",
+          "type": "application",
+          "why": "How household circuits are laid out."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.electrical_power_and_heating",
+      "name": "Electrical power and overheating",
+      "unit": "electricity",
+      "order": 26,
+      "summary": "Power equals voltage times current, and current through resistance makes heat, which is why wires have limits.",
+      "prereqs": [
+        "phys.circuits",
+        "phys.energy_and_power"
+      ],
+      "hook": "Why does a thin extension cord get warm with a space heater plugged in?",
+      "links": [
+        {
+          "to": "home.electrical_load",
+          "type": "application",
+          "why": "Why circuits and cords have amp ratings."
+        },
+        {
+          "to": "home.fire_safety",
+          "type": "application",
+          "why": "Overloaded cords are a fire risk."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "NFPA",
+        "U.S. Consumer Product Safety Commission"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.grounding_and_faults",
+      "name": "Short circuits and grounding",
+      "unit": "electricity",
+      "order": 27,
+      "summary": "A ground wire gives stray current an easy path so a breaker trips instead of you becoming the path.",
+      "prereqs": [
+        "phys.electrical_power_and_heating"
+      ],
+      "hook": "What is the third, round prong on a plug actually for?",
+      "links": [
+        {
+          "to": "home.grounding_and_outlets",
+          "type": "application",
+          "why": "Grounded outlets and why they matter."
+        },
+        {
+          "to": "home.service_panel_and_breakers",
+          "type": "application",
+          "why": "Breakers trip on fault current."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "OSHA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.electric_shock",
+      "name": "Electric shock and the body",
+      "unit": "electricity",
+      "order": 28,
+      "summary": "Current through the body, especially across the heart, is what injures; voltage matters because it drives that current.",
+      "prereqs": [
+        "phys.resistance_and_ohms_law"
+      ],
+      "hook": "People say current kills, not voltage. Then why do the warning signs say 'High Voltage'?",
+      "links": [
+        {
+          "to": "health.electric_shock",
+          "type": "application",
+          "why": "What shock does to the heart and how to respond."
+        }
+      ],
+      "sources": [
+        "OSHA",
+        "NIOSH"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.magnetism_and_induction",
+      "name": "Magnetism and induction",
+      "unit": "electricity",
+      "order": 29,
+      "summary": "Moving magnets make current and current makes magnetism, which runs motors, generators, and transformers.",
+      "prereqs": [
+        "phys.charge_and_current"
+      ],
+      "hook": "Power plants burn coal, split atoms, or catch wind. Why do nearly all of them end up spinning a magnet?",
+      "links": [
+        {
+          "to": "home.heat_pumps_and_ac",
+          "type": "application",
+          "why": "Compressor and fan motors."
+        },
+        {
+          "to": "health.medical_imaging",
+          "type": "application",
+          "why": "MRI machines use powerful magnets."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "U.S. Energy Information Administration"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.ac_vs_dc",
+      "name": "AC vs. DC",
+      "unit": "electricity",
+      "order": 30,
+      "summary": "Alternating current switches direction many times a second, which lets transformers change voltage for efficient transmission.",
+      "prereqs": [
+        "phys.magnetism_and_induction"
+      ],
+      "hook": "Why does your house run on alternating current when batteries use direct current?",
+      "links": [
+        {
+          "to": "home.service_panel_and_breakers",
+          "type": "application",
+          "why": "How 120 and 240 volts arrive at your panel."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics",
+        "U.S. Department of Energy"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.waves",
+      "name": "Waves",
+      "unit": "waves",
+      "order": 31,
+      "summary": "Waves carry energy without carrying matter; frequency, wavelength, and amplitude describe them.",
+      "prereqs": [
+        "phys.units_and_measurement"
+      ],
+      "hook": "Why does a passing ambulance siren drop in pitch?",
+      "links": [
+        {
+          "to": "health.medical_imaging",
+          "type": "application",
+          "why": "Ultrasound uses sound waves to image the body."
+        }
+      ],
+      "sources": [
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.sound_and_decibels",
+      "name": "Sound and decibels",
+      "unit": "waves",
+      "order": 32,
+      "summary": "Decibels are logarithmic: each 10 dB is ten times the sound energy, though it sounds only about twice as loud.",
+      "prereqs": [
+        "phys.waves"
+      ],
+      "hook": "90 decibels sounds only about twice as loud as 80. Why does it damage your hearing so much faster?",
+      "links": [
+        {
+          "to": "health.hearing",
+          "type": "application",
+          "why": "Noise-induced hearing loss."
+        },
+        {
+          "to": "crit.exponential_growth",
+          "type": "foundation",
+          "why": "Logarithmic scales compress exponential differences."
+        }
+      ],
+      "sources": [
+        "NIOSH",
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.light_and_em_spectrum",
+      "name": "Light and the electromagnetic spectrum",
+      "unit": "waves",
+      "order": 33,
+      "summary": "Radio, microwaves, visible light, UV, and X-rays are all the same kind of wave at different frequencies.",
+      "prereqs": [
+        "phys.waves"
+      ],
+      "hook": "Radio waves, light, and X-rays are the same thing. What's actually different about them?",
+      "links": [
+        {
+          "to": "home.windows",
+          "type": "application",
+          "why": "Low-E coatings block infrared but pass visible light."
+        }
+      ],
+      "sources": [
+        "NASA",
+        "OpenStax College Physics"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    },
+    {
+      "id": "phys.ionizing_radiation",
+      "name": "Ionizing vs. non-ionizing radiation",
+      "unit": "waves",
+      "order": 34,
+      "summary": "Only high-frequency radiation (UV, X-rays, gamma) has enough energy per photon to damage DNA directly.",
+      "prereqs": [
+        "phys.light_and_em_spectrum"
+      ],
+      "hook": "Why can X-rays and sunlight damage DNA when Wi-Fi and microwave ovens can't?",
+      "links": [
+        {
+          "to": "health.skin_and_sun",
+          "type": "application",
+          "why": "UV and skin cancer."
+        },
+        {
+          "to": "health.medical_imaging",
+          "type": "application",
+          "why": "Radiation dose from scans."
+        },
+        {
+          "to": "home.radon",
+          "type": "application",
+          "why": "Radon is the leading source of radiation exposure in many homes."
+        },
+        {
+          "to": "crit.evaluating_sources",
+          "type": "application",
+          "why": "Sorting real radiation risks from myths."
+        }
+      ],
+      "sources": [
+        "U.S. EPA",
+        "National Cancer Institute",
+        "FDA"
+      ],
+      "facts_that_change": [],
+      "heavy": false
+    }
+  ]
+}
