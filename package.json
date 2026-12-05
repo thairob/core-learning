@@ -6,10 +6,13 @@
     "node": ">=20"
   },
   "scripts": {
+    "build": "node scripts/build-site.mjs",
     "dev": "node dev-server.mjs",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "vendor": "node scripts/vendor-sdk.mjs"
   },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0"
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "esbuild": "^0.25.0"
   }
 }

@@ -18,8 +18,11 @@ import {
   save,
   shuffle,
 } from "./store.js";
+import { FIELDS, getMap as mapFor, loadMaps } from "./maps.js";
+import { SYSTEM_PROMPT, buildGradeRequest, buildLessonRequest } from "./lesson.js";
+import { mockGrade, mockLesson } from "./mock.js";
+import { DEMO_KEY, askForJSON, clearKey, getKey, isDemo, maskedKey, setKey, testKey } from "./ai.js";
 
-const PASS_KEY = "core-learning.passcode";
 const FORMAT_LABELS = {
   typed: "Quick answer",
   reverse: "Name it",
@@ -32,8 +35,7 @@ const FORMAT_LABELS = {
 
 const app = document.getElementById("app");
 let state = load(localStorage);
-let fields = [];
-const maps = {};
+const fields = FIELDS;
 
 function persist() {
   save(localStorage, state);
@@ -77,36 +79,19 @@ function rich(text) {
     .join("");
 }
 
-function passcode() {
-  return localStorage.getItem(PASS_KEY) || "";
-}
-
-async function api(path, body) {
-  const res = await fetch(path, {
-    method: body ? "POST" : "GET",
-    headers: { "Content-Type": "application/json", "x-app-passcode": passcode() },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  let data = null;
-  try {
-    data = await res.json();
-  } catch {
-    /* ignore */
-  }
-  if (!res.ok) {
-    const err = new Error(data?.error || `Request failed (${res.status}).`);
-    err.status = res.status;
-    throw err;
-  }
-  return data;
-}
-
+/** Loads the concept maps (once). Throws if they can't be loaded. */
 async function getMap(fieldId) {
-  if (maps[fieldId]) return maps[fieldId];
-  const data = await api(`/api/map?field=${encodeURIComponent(fieldId)}`);
-  fields = data.fields;
-  maps[fieldId] = data.map;
-  return data.map;
+  await loadMaps();
+  const map = mapFor(fieldId);
+  if (!map) throw new Error("That field isn't available yet.");
+  return map;
+}
+
+/** Writes a lesson or review with the AI (or canned content in demo mode). */
+async function writeLesson(body) {
+  const r = buildLessonRequest(body);
+  const lesson = isDemo() ? mockLesson(r) : await askForJSON({ system: SYSTEM_PROMPT, user: r.user, schema: r.schema, effort: r.effort });
+  return { mode: r.mode, meta: r.meta || null, lesson };
 }
 
 function concept(map, id) {
@@ -151,13 +136,13 @@ function route(name, arg) {
 // ---------- screens ----------
 
 async function home() {
-  if (!passcode()) return settings(true);
+  if (!getKey()) return settings(true);
   if (dailyTopUp(state, Date.now())) persist();
   render(`${header()}<main><p class="muted">Loading…</p></main>`);
   try {
-    if (!fields.length) fields = (await api("/api/map")).fields;
+    await loadMaps();
   } catch (err) {
-    return render(`${header()}<main>${errorBox(err, "home")}</main>`);
+    return render(`${header()}<main>${errorBox(err)}<button class="primary" data-go="home">Try again</button></main>`);
   }
   const resume = state.current
     ? `<button class="card resume" data-go="lesson"><span class="eyebrow">In progress</span><strong>${esc(state.current.title)}</strong><span class="muted">Pick up where you left off</span></button>`
@@ -244,7 +229,7 @@ async function startSession(fieldId, map, pick) {
     ${teaser ? `<div class="card"><span class="eyebrow">While you wait, think about this</span><p class="hook-teaser">${esc(teaser)}</p></div>` : ""}
   </main>`);
   try {
-    const data = await api("/api/lesson", { field: fieldId, ...pick, learner: learnerSummary(state, map) });
+    const data = await writeLesson({ field: fieldId, ...pick, learner: learnerSummary(state, map) });
     state.current = buildSession(fieldId, map, pick, data);
     persist();
     lessonScreen();
@@ -487,13 +472,10 @@ async function grade(step) {
       };
     }
   }
-  return api("/api/grade", {
-    concept_id: q.concept_id,
-    question: q,
-    user_answer: step.answer,
-    user_order: step.order,
-    bet: step.bet,
-  });
+  const body = { concept_id: q.concept_id, question: q, user_answer: step.answer, user_order: step.order, bet: step.bet };
+  const r = buildGradeRequest(body);
+  if (isDemo()) return mockGrade(body, r);
+  return askForJSON({ system: r.system, user: r.user, schema: r.schema, effort: "low", maxTokens: 8000 });
 }
 
 function finishQuestion(cur, step, r) {
@@ -555,7 +537,7 @@ function doneScreen(cur, map) {
 
 async function progress() {
   render(`${header("home")}<main><p class="muted">Loading…</p></main>`);
-  const enabled = (fields.length ? fields : (await api("/api/map")).fields).filter((f) => f.enabled);
+  const enabled = fields.filter((f) => f.enabled);
   let html = "";
   const now = Date.now();
   for (const f of enabled) {
@@ -584,13 +566,22 @@ async function progress() {
 // ---------- settings ----------
 
 function settings(firstRun = false) {
+  const has = Boolean(getKey());
   render(`${firstRun ? `<header class="top"><span class="brand">Core Learning</span></header>` : header("home")}<main>
     <h1>${firstRun ? "Welcome" : "Settings"}</h1>
-    ${firstRun ? `<p>Enter the passcode you set as <code>APP_PASSCODE</code> when you deployed. It keeps strangers from using your AI credit.</p>` : ""}
-    <label for="pass">App passcode</label>
-    <input id="pass" type="password" autocomplete="current-password" value="${esc(passcode())}">
-    <button class="primary" id="savepass">Save and test</button>
-    <div id="passmsg"></div>
+    ${
+      firstRun
+        ? `<p>Core Learning uses Claude, Anthropic's AI, to write your lessons and check your answers. It needs your Anthropic API key, which you created in the Claude Console.</p>
+           <p class="muted small">The key is saved only on this phone, inside this app. It's sent only to Anthropic, never to anyone else.</p>`
+        : `<h2>Anthropic API key</h2>`
+    }
+    ${has ? `<p class="muted small">Saved key: <code>${esc(maskedKey())}</code></p>` : ""}
+    <label for="key">${has ? "Replace with a new key" : "Paste your API key"}</label>
+    <input id="key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="sk-ant-...">
+    <button class="primary" id="savekey">Save and test</button>
+    <div id="keymsg"></div>
+    ${has ? `<button class="danger" id="clearkey">Remove key from this phone</button>` : ""}
+    ${firstRun ? `<p class="muted small">No key yet? Type <code>demo</code> to click through with sample lessons that cost nothing.</p>` : ""}
     ${
       firstRun
         ? ""
@@ -601,21 +592,46 @@ function settings(firstRun = false) {
     <button class="danger" id="reset">Erase all progress</button>`
     }
   </main>`);
-  document.getElementById("savepass").onclick = async () => {
-    const v = document.getElementById("pass").value.trim();
-    localStorage.setItem(PASS_KEY, v);
-    const msg = document.getElementById("passmsg");
-    msg.innerHTML = `<p class="muted">Testing…</p>`;
+  document.getElementById("savekey").onclick = async () => {
+    const input = document.getElementById("key");
+    const v = input.value.trim().replace(/\s+/g, "");
+    const msg = document.getElementById("keymsg");
+    if (!v) {
+      input.focus();
+      return;
+    }
+    if (v !== DEMO_KEY && !v.startsWith("sk-ant-")) {
+      msg.innerHTML = `<p class="error">That doesn't look like an Anthropic API key. It should start with sk-ant-.</p>`;
+      return;
+    }
+    const previous = getKey();
+    setKey(v);
+    input.value = "";
+    if (v === DEMO_KEY) {
+      msg.innerHTML = `<p class="ok">Demo mode on. Lessons are samples, not real.</p>`;
+      setTimeout(home, 900);
+      return;
+    }
+    msg.innerHTML = `<p class="muted">Testing the key…</p>`;
     try {
-      const r = await api("/api/ping");
-      msg.innerHTML = r.has_api_key
-        ? `<p class="ok">Connected. You're all set.</p>`
-        : `<p class="error">Passcode works, but the server has no ANTHROPIC_API_KEY yet.</p>`;
-      if (firstRun && r.has_api_key) setTimeout(home, 700);
+      await testKey();
+      msg.innerHTML = `<p class="ok">Key works. You're all set.</p>`;
+      setTimeout(firstRun ? home : () => settings(false), 900);
     } catch (err) {
+      if (previous) setKey(previous);
+      else clearKey();
       msg.innerHTML = errorBox(err);
     }
   };
+  const clearBtn = document.getElementById("clearkey");
+  if (clearBtn) {
+    clearBtn.onclick = () => {
+      if (confirm("Remove your API key from this phone? You'll need to paste it again to get lessons.")) {
+        clearKey();
+        settings(true);
+      }
+    };
+  }
   if (firstRun) return;
   document.getElementById("export").onclick = () => {
     const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
@@ -649,13 +665,13 @@ function settings(firstRun = false) {
 }
 
 function errorBox(err, back) {
-  const hint = err.status === 401 ? ` <button class="link" data-go="settings">Fix passcode</button>` : "";
+  const hint = err.kind === "key" ? ` <button class="link" data-go="settings">Open Settings</button>` : "";
   return `<div class="card error"><p>${esc(err.message || "Something went wrong.")}${hint}</p>${back ? `<button class="link" data-go="${back}">Back</button>` : ""}</div>`;
 }
 
 // ---------- start ----------
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/sw.js").catch(() => {});
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 home();

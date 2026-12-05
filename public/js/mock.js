@@ -1,5 +1,5 @@
-// Fake AI answers for local testing (MOCK_AI=1). Never used in production
-// unless MOCK_AI is set.
+// Fake AI answers for trying the app without spending anything.
+// Used when the saved API key is the word "demo".
 import { getConcept } from "./maps.js";
 
 function q(id, format, extra = {}) {

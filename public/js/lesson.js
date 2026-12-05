@@ -1,5 +1,5 @@
 // Builds lesson and grading prompts from the concept map, and the JSON shapes
-// the AI must answer in.
+// the AI must answer in. Every concept id is checked against the map first.
 import { getConcept, getMap, fieldName } from "./maps.js";
 
 export const FORMATS = [

@@ -20,9 +20,11 @@ Not built yet: the visual knowledge map, the other five fields, and checked sour
 
 ### How it's put together
 
-- `public/` is the app itself: plain HTML, CSS, and JavaScript with no build step. `public/js/store.js` holds progress, spaced review, and lesson choice. `public/js/app.js` is the screens.
-- `api/` holds three small server functions that run on Vercel. `api/lesson.js` writes a lesson, `api/grade.js` grades typed answers, and `api/map.js` serves the concept maps. They read the Anthropic API key from an environment variable, so the key never appears in the code or in your browser. Every request needs the app passcode.
-- `lib/` is shared server code. `lib/lesson.js` builds the prompts from the concept map and checks that every requested concept exists in it, so the AI can't wander outside the map.
+- It's a static website published by GitHub Pages (see `.github/workflows/pages.yml`). There's no server of our own.
+- `public/` is the app: plain HTML, CSS, and JavaScript. `scripts/build-site.mjs` copies it into `_site/` along with the concept maps (`concept-maps/*.json` become `maps/`), so the maps stay the single source of truth.
+- The app calls the Claude API straight from the phone, using an API key the user pastes into Settings. The key is stored only in the phone's local storage and sent only to Anthropic. It is never in the code.
+- `public/js/store.js` holds progress, spaced review, and lesson choice. `public/js/lesson.js` builds the prompts and checks that every concept requested exists in the map, so the AI can't wander outside it. `public/js/ai.js` talks to Claude. `public/js/app.js` is the screens.
+- `public/js/vendor/anthropic.js` is a browser copy of the official Anthropic SDK, so no code is loaded from other websites. Rebuild it with `npm install && npm run vendor`.
 - Lessons use Claude Opus 5.5 (`claude-opus-5-5`).
 
 ### Running it on a computer (optional)
@@ -32,10 +34,11 @@ With Node.js 20 or newer:
 ```
 npm install
 npm test
-APP_PASSCODE=test MOCK_AI=1 npm run dev
+npm run build
+npm run dev
 ```
 
-`MOCK_AI=1` uses canned lessons so you can click through without an API key. To use the real AI locally, set `ANTHROPIC_API_KEY` instead of `MOCK_AI`.
+Then open http://localhost:3000 and type `demo` as the key to click through with sample lessons.
 
 ## Concept maps
 

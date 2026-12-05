@@ -1,6 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildGradeRequest, buildLessonRequest } from "../lib/lesson.js";
+import { readFileSync } from "node:fs";
+import { FIELDS, setMaps } from "../public/js/maps.js";
+import { buildGradeRequest, buildLessonRequest } from "../public/js/lesson.js";
+
+setMaps(Object.fromEntries(FIELDS.map((f) => [f.id, JSON.parse(readFileSync(`concept-maps/${f.file}`, "utf8"))])));
 
 function walk(schema, fn) {
   fn(schema);
