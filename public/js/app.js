@@ -95,7 +95,7 @@ async function getMap(fieldId) {
 /** Writes a lesson or review with the AI (or canned content in demo mode). */
 async function writeLesson(body) {
   const r = buildLessonRequest(body);
-  const lesson = isDemo() ? mockLesson(r) : await askForJSON({ system: SYSTEM_PROMPT, user: r.user, schema: r.schema, effort: r.effort });
+  const lesson = isDemo() ? mockLesson(r) : await askForJSON({ system: SYSTEM_PROMPT, user: r.user, schema: r.schema, effort: r.effort, strict: r.strict, maxTokens: r.maxTokens });
   return { mode: r.mode, meta: r.meta || null, lesson };
 }
 
