@@ -34,8 +34,12 @@ A pull request is a proposed change to the code. Merging it puts the app onto th
 1. Go to **platform.claude.com** and sign in.
 2. Open **Billing** and add credit. $10 is plenty to start.
 3. Set a monthly spending limit, so a mistake can never run up a big bill. It's under **Settings**, in the limits section. $20 a month is a safe cap.
-4. Go to **platform.claude.com/keys/api-keys** and tap **Create key**. If it asks how you'll connect, choose **Continue with an API key**. Name it `core-learning` and pick the longest expiry offered.
-5. Tap the copy button next to the key. The Console shows it only once. If you lose it, delete it and create a new one.
+4. Go to **platform.claude.com/keys/api-keys** and tap **Create key**. If it asks how you'll connect, choose **Continue with an API key**. Fill in the form:
+   - **Name:** `core-learning`
+   - **Expires:** **Never**, or the longest choice offered. A short expiry makes the key stop working later.
+   - **Linked account:** leave it on your own name, marked "(you)".
+   - **Scope:** pick your workspace (usually called **Default**). Don't pick **Organization**: keys scoped to the whole organization need an extra setting the app doesn't have.
+5. Tap the copy button next to the key on the screen that appears right after you create it. That's the only time the Console shows the whole key. The list of keys afterward shows a shortened version that won't work. If you lose the key, delete it and create a new one.
 
 Don't paste the key into GitHub, a chat, or an email. It only goes into the app in Part 4.
 

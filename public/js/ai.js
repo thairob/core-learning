@@ -34,16 +34,43 @@ function getClient() {
   if (!client) {
     // dangerouslyAllowBrowser: fine here because the key is the phone
     // owner's own and never ships with the site.
-    client = new Anthropic({ apiKey: getKey(), dangerouslyAllowBrowser: true, maxRetries: 2 });
+    // The key goes in the x-api-key header on purpose. Passed as `apiKey`, this
+    // SDK version sends "Authorization: Bearer", which Anthropic ignores on
+    // requests made directly from a browser (it answered "x-api-key header is
+    // required"), so every key was rejected.
+    client = new Anthropic({
+      apiKey: null,
+      authToken: null,
+      defaultHeaders: { "x-api-key": getKey() },
+      dangerouslyAllowBrowser: true,
+      maxRetries: 2,
+    });
   }
   return client;
 }
 
 export class AIError extends Error {
-  constructor(message, kind = "other") {
+  constructor(message, kind = "other", details = "") {
     super(message);
     this.kind = kind;
+    this.details = details; // Anthropic's own error text, shown small for troubleshooting
   }
+}
+
+/** Cleans a pasted key: drops spaces, line breaks, and invisible characters. */
+export function cleanKey(raw) {
+  return String(raw || "").replace(/[^\x21-\x7E]/g, "");
+}
+
+/** Anthropic's own error text (never contains the key). */
+function details(err) {
+  if (!(err instanceof Anthropic.APIError)) return "";
+  const body = err.error?.error;
+  const parts = [`HTTP ${err.status ?? "?"}`];
+  if (body?.type) parts.push(body.type);
+  if (body?.message) parts.push(body.message);
+  if (err.requestID) parts.push(`request ${err.requestID}`);
+  return parts.join(" · ");
 }
 
 /** Free check that the key works (looks up the model, no tokens used). */
@@ -103,8 +130,14 @@ export async function askForJSON({ system, user, schema, effort = "medium", maxT
 // Plain-language messages. Never includes the key or raw error details.
 function toAIError(err) {
   if (err instanceof AIError) return err;
+  const e = classify(err);
+  e.details = details(err);
+  return e;
+}
+
+function classify(err) {
   if (err instanceof Anthropic.AuthenticationError) {
-    return new AIError("Anthropic didn't accept your API key. Check it in Settings (it starts with sk-ant-).", "key");
+    return new AIError("Anthropic didn't accept your API key. It may be incomplete, expired, or deleted. Copy it again from the Claude Console and paste it in Settings.", "key");
   }
   if (err instanceof Anthropic.PermissionDeniedError) {
     return new AIError("Your API key isn't allowed to use this model. Check your Claude Console account.", "key");
@@ -117,6 +150,9 @@ function toAIError(err) {
   }
   if (err instanceof Anthropic.APIConnectionError) {
     return new AIError("Couldn't reach Anthropic. Check your internet connection and try again.");
+  }
+  if (err instanceof Anthropic.BadRequestError && /anthropic-workspace-id/.test(err.error?.error?.message || "")) {
+    return new AIError("This key was created for the whole organization. Create a new key with the scope set to your workspace (usually \"Default\") and paste that instead.", "key");
   }
   if (err instanceof Anthropic.APIError && err.status === 400) {
     return new AIError("Anthropic rejected the request. If this keeps happening, your account may be out of credit (check Billing in the Claude Console).");

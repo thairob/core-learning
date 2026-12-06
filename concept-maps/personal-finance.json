@@ -63,7 +63,8 @@
       "facts_that_change": [
         "Payroll tax rates and wage base"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "jars"
     },
     {
       "id": "pf.cash_flow",
@@ -86,7 +87,8 @@
         "CFPB"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "jars"
     },
     {
       "id": "pf.net_worth",
@@ -115,7 +117,8 @@
         "Federal Reserve (Survey of Consumer Finances)"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "sort"
     },
     {
       "id": "pf.budgeting",
@@ -143,7 +146,8 @@
         "CFPB"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "jars"
     },
     {
       "id": "pf.fixed_vs_variable",
@@ -172,7 +176,8 @@
         "U.S. Energy Information Administration"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "sort"
     },
     {
       "id": "pf.emergency_fund",
@@ -201,7 +206,8 @@
         "CFPB"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.sinking_funds",
@@ -224,7 +230,8 @@
         "CFPB"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "jars"
     },
     {
       "id": "pf.bank_accounts",
@@ -250,7 +257,8 @@
       "facts_that_change": [
         "FDIC coverage limit (currently $250,000 per depositor, per bank, per ownership category)"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.interest_apr_apy",
@@ -274,7 +282,8 @@
         "FDIC"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.compound_interest",
@@ -302,7 +311,8 @@
         "Investor.gov (SEC)"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.inflation_real_returns",
@@ -331,7 +341,8 @@
         "Investor.gov (SEC)"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.time_value_of_money",
@@ -360,7 +371,8 @@
         "Investor.gov (SEC)"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.how_loans_work",
@@ -383,7 +395,8 @@
         "CFPB"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.good_vs_bad_debt",
@@ -413,7 +426,8 @@
         "Federal Student Aid"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "sort"
     },
     {
       "id": "pf.credit_cards",
@@ -438,7 +452,8 @@
       "facts_that_change": [
         "Typical credit card APRs"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.debt_payoff",
@@ -467,7 +482,8 @@
         "CFPB"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.credit_reports",
@@ -494,7 +510,8 @@
       "facts_that_change": [
         "How often free reports are available"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "sort"
     },
     {
       "id": "pf.credit_scores",
@@ -523,7 +540,8 @@
         "myFICO (Fair Isaac)"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "jars"
     },
     {
       "id": "pf.car_loans",
@@ -549,7 +567,8 @@
       "facts_that_change": [
         "Typical auto loan rates"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.student_loans",
@@ -577,7 +596,8 @@
         "Federal loan rates",
         "Repayment and forgiveness plans (changed in 2025)"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.mortgage_basics",
@@ -604,7 +624,8 @@
       "facts_that_change": [
         "Current mortgage rates"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.home_buying_costs",
@@ -629,7 +650,8 @@
       "facts_that_change": [
         "PMI and loan program rules"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "jars"
     },
     {
       "id": "pf.insurance_basics",
@@ -657,7 +679,8 @@
         "NAIC"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.health_plan_terms",
@@ -683,7 +706,8 @@
       "facts_that_change": [
         "Out-of-pocket maximum limits"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "jars"
     },
     {
       "id": "pf.choosing_health_plans",
@@ -715,7 +739,8 @@
         "HSA contribution limits",
         "HDHP deductible thresholds"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.home_renters_insurance",
@@ -744,7 +769,8 @@
         "FEMA (National Flood Insurance Program)"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "sort"
     },
     {
       "id": "pf.auto_insurance",
@@ -775,7 +801,8 @@
       "facts_that_change": [
         "State minimum coverage amounts"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "sort"
     },
     {
       "id": "pf.life_insurance",
@@ -805,7 +832,8 @@
         "Investor.gov (SEC)"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.disability_insurance",
@@ -834,7 +862,8 @@
         "NAIC"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.saving_vs_investing",
@@ -858,7 +887,8 @@
         "Investor.gov (SEC)"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "sort"
     },
     {
       "id": "pf.stocks",
@@ -887,7 +917,8 @@
         "FINRA"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.bonds",
@@ -913,7 +944,8 @@
         "TreasuryDirect"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "sort"
     },
     {
       "id": "pf.diversification",
@@ -943,7 +975,8 @@
         "FINRA"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.index_funds_and_fees",
@@ -973,7 +1006,8 @@
         "SPIVA (S&P Dow Jones Indices)"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.market_volatility",
@@ -1002,7 +1036,8 @@
         "FINRA"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.asset_allocation",
@@ -1026,7 +1061,8 @@
         "Investor.gov (SEC)"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "jars"
     },
     {
       "id": "pf.tax_brackets",
@@ -1051,7 +1087,8 @@
       "facts_that_change": [
         "Bracket thresholds (adjusted yearly)"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "jars"
     },
     {
       "id": "pf.employer_retirement_plans",
@@ -1079,7 +1116,8 @@
       "facts_that_change": [
         "Contribution limits"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.iras_roth_vs_traditional",
@@ -1106,7 +1144,8 @@
         "Contribution limits",
         "Roth income limits"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.social_security",
@@ -1138,7 +1177,8 @@
         "Full retirement age",
         "Benefit formula and trust fund projections"
       ],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.retirement_planning",
@@ -1169,7 +1209,8 @@
         "Investor.gov (SEC)"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "growth"
     },
     {
       "id": "pf.rent_vs_buy",
@@ -1199,7 +1240,8 @@
         "HUD"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.investment_scams",
@@ -1229,7 +1271,8 @@
         "FTC"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "sort"
     },
     {
       "id": "pf.identity_theft",
@@ -1253,7 +1296,8 @@
         "CFPB"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.money_psychology",
@@ -1287,7 +1331,8 @@
         "CFPB"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     },
     {
       "id": "pf.beneficiaries_and_wills",
@@ -1312,7 +1357,8 @@
         "FINRA"
       ],
       "facts_that_change": [],
-      "heavy": false
+      "heavy": false,
+      "interactive": "choices"
     }
   ]
 }

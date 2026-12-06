@@ -21,7 +21,10 @@ import {
 import { FIELDS, getMap as mapFor, loadMaps } from "./maps.js";
 import { SYSTEM_PROMPT, buildGradeRequest, buildLessonRequest } from "./lesson.js";
 import { mockGrade, mockLesson } from "./mock.js";
-import { DEMO_KEY, askForJSON, clearKey, getKey, isDemo, maskedKey, setKey, testKey } from "./ai.js";
+import { sfx, speak, stopSpeaking, toggleSound, toggleVoice, soundOn, voiceOn, voiceAvailable, unlockAudio } from "./audio.js";
+import { maya } from "./visuals.js";
+import { mountActivity, verdictFor } from "./interactives.js";
+import { DEMO_KEY, askForJSON, cleanKey, clearKey, getKey, isDemo, maskedKey, setKey, testKey } from "./ai.js";
 
 const FORMAT_LABELS = {
   typed: "Quick answer",
@@ -35,6 +38,8 @@ const FORMAT_LABELS = {
 
 const app = document.getElementById("app");
 let state = load(localStorage);
+const SESSION_VERSION = 2;
+if (state.current && state.current.version !== SESSION_VERSION) state.current = null; // lesson from an older app version
 const fields = FIELDS;
 
 function persist() {
@@ -111,7 +116,10 @@ function fmtDate(t) {
 function header(back) {
   return `<header class="top">
     ${back ? `<button class="link back" data-go="${back}">‹ Back</button>` : `<span class="brand">Core Learning</span>`}
-    <span class="stats"><span title="Points">◆ ${state.points}</span><span title="Day streak">🔥 ${state.streak.count}</span></span>
+    <span class="stats"><span title="Points">◆ ${state.points}</span><span title="Day streak">🔥 ${state.streak.count}</span>
+      <button class="icon" id="snd" aria-label="Sound effects ${soundOn() ? "on" : "off"}" title="Sound effects">${soundOn() ? "🔊" : "🔇"}</button>
+      ${voiceAvailable() ? `<button class="icon" id="vox" aria-label="Narration ${voiceOn() ? "on" : "off"}" title="Narration">${voiceOn() ? "🗣️" : "🤐"}</button>` : ""}
+    </span>
   </header>`;
 }
 
@@ -121,6 +129,17 @@ function render(html) {
 }
 
 app.addEventListener("click", (e) => {
+  unlockAudio();
+  const t = e.target.closest("#snd, #vox, .listen");
+  if (t) {
+    e.preventDefault();
+    if (t.id === "snd") toggleSound();
+    if (t.id === "vox") toggleVoice();
+    if (t.classList.contains("listen")) return speak(t.dataset.say);
+    t.outerHTML = header().match(new RegExp(`<button class="icon" id="${t.id}"[^>]*>[^<]*</button>`))?.[0] || "";
+    return;
+  }
+  if (e.target.closest("button")) sfx("tap");
   const go = e.target.closest("[data-go]");
   if (go) {
     e.preventDefault();
@@ -129,6 +148,7 @@ app.addEventListener("click", (e) => {
 });
 
 function route(name, arg) {
+  stopSpeaking();
   const screens = { home, settings, progress, plan: () => planScreen(arg), lesson: lessonScreen, quiz: () => quizConcept(arg) };
   (screens[name] || home)();
 }
@@ -253,8 +273,11 @@ function buildSession(fieldId, map, pick, data) {
     const newId = data.meta.new_id;
     title = concept(map, newId).name;
     if (L.recall) steps.push({ ...qStep(L.recall.question, "recall"), bridge: L.recall.bridge });
-    steps.push({ type: "hook" });
-    L.sections.forEach((_, i) => steps.push({ type: "section", i }));
+    (L.hook?.panels || []).slice(0, 4).forEach((_, i) => steps.push({ type: "panel", i }));
+    steps.push({ type: "puzzle" });
+    if (L.activity) steps.push({ type: "activity", kind: data.meta.activity, key: "activity", result: null });
+    (L.cards || []).slice(0, 3).forEach((_, i) => steps.push({ type: "card", i }));
+    if (L.game) steps.push({ type: "activity", kind: "choices", key: "game", result: null });
     steps.push({ type: "takeaway" });
     L.questions.forEach((q) => steps.push(qStep(q, q.concept_id === newId ? "new" : "review")));
   } else {
@@ -264,6 +287,7 @@ function buildSession(fieldId, map, pick, data) {
   }
   steps.push({ type: "done" });
   return {
+    version: SESSION_VERSION,
     field: fieldId,
     mode: data.mode,
     newId: data.meta?.new_id || null,
@@ -290,21 +314,43 @@ async function lessonScreen() {
   let html = "";
   let next = "Continue";
 
-  if (step.type === "hook") {
-    html = `<span class="eyebrow">The puzzle</span><h1>${esc(L.hook.title)}</h1>${rich(L.hook.story)}
-      <p class="muted small">Take a moment to guess before you continue.</p>`;
-    next = "Show me";
-  } else if (step.type === "section") {
-    const s = L.sections[step.i];
-    html = `<span class="eyebrow">${esc(cur.title)} · ${step.i + 1} of ${L.sections.length}</span><h2>${esc(s.heading)}</h2>${rich(s.body)}`;
+  let say = "";
+  if (step.type === "panel") {
+    const p = L.hook.panels[step.i];
+    const n = L.hook.panels.length;
+    html = `<span class="eyebrow">${step.i === 0 ? "Meet Maya" : "Maya's story"} · ${step.i + 1} of ${n}</span>
+      <div class="panel pop-in">
+        <div class="panel-scene">${esc(p.scene)}</div>
+        <div class="panel-main"><div class="maya-box">${maya(p.mood, 110)}</div>
+          ${p.speech ? `<div class="bubble speech">${esc(p.speech)}</div>` : ""}</div>
+        <p class="caption">${esc(p.caption)}</p>
+      </div>`;
+    say = `${p.caption} ${p.speech ? `Maya says: ${p.speech}` : ""}`;
+    next = step.i + 1 < n ? "Next" : "And then?";
+  } else if (step.type === "puzzle") {
+    html = `<span class="eyebrow">The puzzle</span>
+      <div class="puzzle pop-in"><div class="maya-box">${maya("thinking", 90)}</div><p class="puzzle-q">${esc(L.hook.puzzle)}</p></div>
+      <p class="muted small">Take a guess in your head. Then find out with your own hands.</p>`;
+    say = L.hook.puzzle;
+    next = "Let's find out";
+  } else if (step.type === "activity") {
+    return activityScreen(cur, step, bar);
+  } else if (step.type === "card") {
+    const c = L.cards[step.i];
+    html = `<span class="eyebrow">${esc(cur.title)} · ${step.i + 1} of ${L.cards.length}</span>
+      <div class="explain pop-in"><div class="big-emoji">${esc(c.emoji)}</div><h2>${esc(c.title)}</h2>${rich(c.text)}</div>`;
+    say = `${c.title}. ${c.text}`;
   } else if (step.type === "takeaway") {
-    html = `<span class="eyebrow">The takeaway</span><p class="takeaway">${esc(L.takeaway)}</p>
+    say = L.takeaway;
+    html = `<span class="eyebrow">The takeaway</span>
+      <div class="puzzle pop-in"><div class="maya-box">${maya("proud", 90)}</div><p class="takeaway">${esc(L.takeaway)}</p></div>
       ${L.connection ? `<div class="card connection"><span class="eyebrow">Connection</span>${rich(L.connection)}</div>` : ""}
       ${sourcesBlock(L, cur.title)}
       <p class="muted small">Now let's lock it in. Bet points on each answer before you see it.</p>`;
     next = "Start questions";
   } else if (step.type === "intro") {
-    html = `<span class="eyebrow">Review</span><h1>Quick review</h1>${rich(L.intro)}`;
+    say = L.intro;
+    html = `<span class="eyebrow">Review</span><div class="puzzle pop-in"><div class="maya-box">${maya("happy", 90)}</div><div><h1>Quick review</h1>${rich(L.intro)}</div></div>`;
     next = "Start";
   } else if (step.type === "question") {
     return questionScreen(cur, step, map, bar);
@@ -313,11 +359,29 @@ async function lessonScreen() {
   }
 
   render(`${header("home")}<main class="lesson">${bar}${html}
+    ${say && voiceAvailable() ? `<button class="link listen" data-say="${esc(say)}">🔁 Listen again</button>` : ""}
     <div class="actions"><button class="primary big" id="next">${next}</button></div></main>`);
   document.getElementById("next").onclick = advance;
+  speak(say);
+}
+
+function activityScreen(cur, step, bar) {
+  render(`${header("home")}<main class="lesson">${bar}<span class="eyebrow">${step.key === "game" ? "Maya's call" : "Try it"}</span><div id="act"></div></main>`);
+  const spec = cur.lesson[step.key];
+  speak(step.kind === "choices" ? "" : spec?.prompt);
+  mountActivity(document.getElementById("act"), step.kind, spec, {
+    esc,
+    rich,
+    done: ({ score }) => {
+      step.result = { score };
+      advance();
+    },
+  });
 }
 
 function advance() {
+  stopSpeaking();
+  sfx("whoosh");
   state.current.idx = Math.min(state.current.idx + 1, state.current.steps.length - 1);
   persist();
   lessonScreen();
@@ -360,9 +424,11 @@ function questionScreen(cur, step, map, bar) {
           `<button class="bet" data-bet="${b.value}" ${b.value > Math.max(state.points, 0) && b.value ? "disabled" : ""}>
             <strong>${b.label}</strong><span>${b.value ? `bet ${b.value}` : "no bet"}</span></button>`,
       ).join("")}</div></main>`);
+    speak(`${step.role === "recall" ? `Remember ${c?.name}? ` : ""}${q.prompt} How sure are you?`);
     app.querySelectorAll("[data-bet]").forEach((btn) => {
       btn.onclick = () => {
         step.bet = Number(btn.dataset.bet);
+        if (step.bet) sfx("coin");
         persist();
         lessonScreen();
       };
@@ -396,6 +462,7 @@ function questionScreen(cur, step, map, bar) {
       ${step.role === "recall" && step.bridge ? `<div class="card connection"><span class="eyebrow">Why this matters today</span>${rich(step.bridge)}</div>` : ""}
       <div class="actions"><button class="primary big" id="next">Continue</button></div></main>`);
     document.getElementById("next").onclick = advance;
+    speak(`${verdictText}. ${r.feedback || ""} ${r.misconception || ""} ${step.role === "recall" && step.bridge ? step.bridge : ""}`);
     return;
   }
 
@@ -489,6 +556,7 @@ function finishQuestion(cur, step, r) {
     const doneIdx = cur.steps.length - 1;
     cur.steps.splice(doneIdx, 0, qStep({ ...r.follow_up, concept_id: step.q.concept_id }, "followup"));
   }
+  sfx(r.verdict === "incorrect" ? "wrong" : r.verdict);
   persist();
   lessonScreen();
 }
@@ -498,7 +566,13 @@ function doneScreen(cur, map) {
     const now = Date.now();
     const results = cur.steps
       .filter((s) => s.type === "question" && s.result)
-      .map((s) => ({ concept_id: s.q.concept_id, verdict: s.result.verdict, bet: s.bet, format: s.q.format }));
+      .map((s) => ({ concept_id: s.q.concept_id, verdict: s.result.verdict, bet: s.bet, format: s.q.format }))
+      .concat(
+        cur.steps
+          .filter((s) => s.type === "activity" && s.result && s.result.score !== null && cur.newId)
+          .map((s) => ({ concept_id: cur.newId, verdict: verdictFor(s.result.score), bet: 0, format: `activity:${s.kind}` })),
+      );
+    sfx("levelup");
     applyResults(state, results, cur.newId, now);
     if (cur.mode === "lesson") state.lessons += 1;
     bumpStreak(state, now);
@@ -512,6 +586,7 @@ function doneScreen(cur, map) {
   const ids = [...new Set(qs.map((s) => s.q.concept_id))];
   const learnedCount = map.concepts.filter((c) => isLearned(state, c.id)).length;
   render(`${header()}<main>
+    <div class="maya-box center pop-in">${maya("proud", 100)}</div>
     <span class="eyebrow">Done</span>
     <h1>${cur.mode === "lesson" ? `Lesson done: ${esc(cur.title)}` : "Review complete"}</h1>
     <div class="summary">
@@ -594,7 +669,7 @@ function settings(firstRun = false) {
   </main>`);
   document.getElementById("savekey").onclick = async () => {
     const input = document.getElementById("key");
-    const v = input.value.trim().replace(/\s+/g, "");
+    const v = cleanKey(input.value);
     const msg = document.getElementById("keymsg");
     if (!v) {
       input.focus();
@@ -602,6 +677,10 @@ function settings(firstRun = false) {
     }
     if (v !== DEMO_KEY && !v.startsWith("sk-ant-")) {
       msg.innerHTML = `<p class="error">That doesn't look like an Anthropic API key. It should start with sk-ant-.</p>`;
+      return;
+    }
+    if (v !== DEMO_KEY && (v.includes("…") || v.includes("...") || v.length < 60)) {
+      msg.innerHTML = `<p class="error">That key looks cut short (${v.length} characters; full keys are about 100). The Console shows the full key only once, right after you create it. Create a new key and copy it from that screen.</p>`;
       return;
     }
     const previous = getKey();
@@ -666,12 +745,22 @@ function settings(firstRun = false) {
 
 function errorBox(err, back) {
   const hint = err.kind === "key" ? ` <button class="link" data-go="settings">Open Settings</button>` : "";
-  return `<div class="card error"><p>${esc(err.message || "Something went wrong.")}${hint}</p>${back ? `<button class="link" data-go="${back}">Back</button>` : ""}</div>`;
+  const more = err.details ? `<p class="muted small">Details from Anthropic: ${esc(err.details)}</p>` : "";
+  return `<div class="card error"><p>${esc(err.message || "Something went wrong.")}${hint}</p>${more}${back ? `<button class="link" data-go="${back}">Back</button>` : ""}</div>`;
 }
 
 // ---------- start ----------
 
 if ("serviceWorker" in navigator) {
+  // When an update installs, reload once so the new version shows right away.
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hadController && !reloaded) {
+      reloaded = true;
+      location.reload();
+    }
+  });
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 home();

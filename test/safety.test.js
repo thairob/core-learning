@@ -18,3 +18,9 @@ test("the key is only sent to Anthropic", () => {
   const app = own.map((f) => readFileSync(f, "utf8")).join("\n");
   assert.doesNotMatch(app, /fetch\(\s*["'`]https?:/, "no fetch to outside sites");
 });
+
+test("pasted keys are cleaned of spaces and invisible characters", async () => {
+  globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {} };
+  const { cleanKey } = await import("../public/js/ai.js");
+  assert.equal(cleanKey(" sk-ant-api03-abc​\n-def  "), "sk-ant-api03-abc-def");
+});

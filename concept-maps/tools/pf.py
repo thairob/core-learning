@@ -142,4 +142,18 @@ pf.c("beneficiaries_and_wills","Beneficiaries and wills","big_decisions","Accoun
   "Your will leaves everything to your sister, but your 401(k) goes to your ex. How?",
   [L("crit.cognitive_biases",A,"Status quo bias: forms filled out once and never revisited.")],["CFPB","FINRA"])
 
+pf.interactives({
+  "gross_vs_net":"jars","cash_flow":"jars","net_worth":"sort","budgeting":"jars","fixed_vs_variable":"sort",
+  "emergency_fund":"choices","sinking_funds":"jars","bank_accounts":"choices","interest_apr_apy":"growth",
+  "compound_interest":"growth","inflation_real_returns":"growth","time_value_of_money":"growth",
+  "how_loans_work":"growth","good_vs_bad_debt":"sort","credit_cards":"growth","debt_payoff":"choices",
+  "credit_reports":"sort","credit_scores":"jars","car_loans":"growth","student_loans":"choices",
+  "mortgage_basics":"growth","home_buying_costs":"jars","insurance_basics":"choices","health_plan_terms":"jars",
+  "choosing_health_plans":"choices","home_renters_insurance":"sort","auto_insurance":"sort","life_insurance":"choices",
+  "disability_insurance":"choices","saving_vs_investing":"sort","stocks":"growth","bonds":"sort",
+  "diversification":"growth","index_funds_and_fees":"growth","market_volatility":"growth","asset_allocation":"jars",
+  "tax_brackets":"jars","employer_retirement_plans":"growth","iras_roth_vs_traditional":"choices",
+  "social_security":"choices","retirement_planning":"growth","rent_vs_buy":"choices","investment_scams":"sort",
+  "identity_theft":"choices","money_psychology":"choices","beneficiaries_and_wills":"choices",
+})
 pf.finish(sys.argv[1])
