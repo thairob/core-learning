@@ -21,7 +21,8 @@ import {
 import { FIELDS, getMap as mapFor, loadMaps } from "./maps.js";
 import { SYSTEM_PROMPT, buildGradeRequest, buildLessonRequest } from "./lesson.js";
 import { mockGrade, mockLesson } from "./mock.js";
-import { sfx, speak, stopSpeaking, toggleSound, toggleVoice, soundOn, voiceOn, voiceAvailable, unlockAudio } from "./audio.js";
+import { sfx, speak, stopSpeaking, toggleSound, toggleVoice, soundOn, voiceOn, voiceAvailable, unlockAudio, voicesReady, narrationVoices, allVoices, savedVoiceURI, setVoiceURI, previewVoice } from "./audio.js";
+import { isQuality } from "./voices.js";
 import { maya } from "./visuals.js";
 import { mountActivity, verdictFor } from "./interactives.js";
 import { DEMO_KEY, askForJSON, cleanKey, clearKey, getKey, isDemo, maskedKey, setKey, testKey } from "./ai.js";
@@ -660,7 +661,9 @@ function settings(firstRun = false) {
     ${
       firstRun
         ? ""
-        : `<h2>Your progress</h2>
+        : `<h2>Narration voice</h2>
+    <div id="voicebox"><p class="muted small">Loading the voices on this phone…</p></div>
+    <h2>Your progress</h2>
     <p class="muted small">Progress is saved only on this phone, inside the home-screen app. Back it up now and then.</p>
     <button id="export">Back up progress</button>
     <label class="filebtn">Restore from backup<input type="file" id="import" accept="application/json,.json"></label>
@@ -712,6 +715,7 @@ function settings(firstRun = false) {
     };
   }
   if (firstRun) return;
+  voiceSettings();
   document.getElementById("export").onclick = () => {
     const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
     const a = document.createElement("a");
@@ -740,6 +744,52 @@ function settings(firstRun = false) {
       persist();
       home();
     }
+  };
+}
+
+async function voiceSettings() {
+  const box = document.getElementById("voicebox");
+  if (!box) return;
+  if (!voiceAvailable()) {
+    box.innerHTML = `<p class="muted small">This browser can't read lessons aloud.</p>`;
+    return;
+  }
+  await voicesReady();
+  if (!document.body.contains(box)) return;
+  const list = narrationVoices();
+  const all = allVoices();
+  const auto = list[0];
+  const saved = savedVoiceURI();
+  const label = (v) => `${v.name}${isQuality(v) && !/enhanced|premium/i.test(v.name) ? " (high quality)" : ""} · ${v.lang}`;
+  const hasQuality = list.some(isQuality);
+  box.innerHTML = list.length
+    ? `<label for="voice">Voice for lessons</label>
+    <select id="voice">
+      <option value="">Automatic (best available${auto ? `: ${esc(auto.name)}` : ""})</option>
+      ${list.map((v) => `<option value="${esc(v.voiceURI)}"${v.voiceURI === saved ? " selected" : ""}>${esc(label(v))}</option>`).join("")}
+    </select>
+    <button id="preview">▶ Play a sample</button>
+    ${
+      hasQuality
+        ? ""
+        : `<p class="muted small">No high-quality (Enhanced or Premium) voice is showing up for this app, so narration may sound flat. See the list below.</p>`
+    }
+    <details><summary>Voices this app can see (${all.length})</summary>
+      <p class="muted small">This is exactly what your phone gives the app. If a voice you downloaded isn't here, the app can't use it.</p>
+      <ul class="voicelist">${all
+        .map((v) => `<li>${esc(v.name)} · ${esc(v.lang)}<br><span class="muted">${esc(v.voiceURI)}</span></li>`)
+        .join("")}</ul>
+    </details>`
+    : `<p class="muted small">Your phone didn't report any English voices to the app (it reported ${all.length} in total). Narration will use the phone's default voice.</p>`;
+  const sel = document.getElementById("voice");
+  if (!sel) return;
+  sel.onchange = () => {
+    setVoiceURI(sel.value);
+    previewVoice(sel.value);
+  };
+  document.getElementById("preview").onclick = () => {
+    unlockAudio();
+    previewVoice(sel.value);
   };
 }
 

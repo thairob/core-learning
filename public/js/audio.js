@@ -2,6 +2,8 @@
 // narration (the phone's built-in voice, free and offline). iPhones only allow
 // sound after a tap, so everything starts from tap handlers.
 
+import { chooseVoice, englishVoices } from "./voices.js";
+
 const PREFS_KEY = "core-learning.audio";
 const prefs = loadPrefs();
 
@@ -131,20 +133,97 @@ export function sfx(name) {
 
 // ---------- narration ----------
 
+// iPhone Safari fills the voice list a moment after the page loads (sometimes
+// without firing "voiceschanged"), so we keep checking for a few seconds and
+// never lock in a fallback voice picked from an empty list.
+let voices = [];
 let voice = null;
-function pickVoice() {
-  if (voice || !voiceAvailable()) return voice;
-  const voices = speechSynthesis.getVoices().filter((v) => v.lang && v.lang.startsWith("en"));
-  const prefer = ["Samantha", "Ava", "Allison", "Susan", "Karen", "Daniel", "Google US English"];
-  voice =
-    voices.find((v) => prefer.some((p) => v.name.includes(p)) && /enhanced|premium/i.test(v.name)) ||
-    voices.find((v) => prefer.some((p) => v.name.includes(p))) ||
-    voices.find((v) => v.lang === "en-US") ||
-    voices[0] ||
-    null;
-  return voice;
+const listeners = new Set();
+
+function refreshVoices() {
+  if (!voiceAvailable()) return;
+  const now = speechSynthesis.getVoices() || [];
+  if (now.length === voices.length && now.every((v, i) => v === voices[i])) return;
+  voices = now;
+  voice = chooseVoice(voices, prefs.voiceURI);
+  listeners.forEach((fn) => fn());
 }
-if (voiceAvailable()) speechSynthesis.addEventListener?.("voiceschanged", () => (voice = null));
+
+if (voiceAvailable()) {
+  refreshVoices();
+  speechSynthesis.addEventListener?.("voiceschanged", refreshVoices);
+  let tries = 0;
+  const poll = setInterval(() => {
+    refreshVoices();
+    if (++tries >= 20) clearInterval(poll);
+  }, 250);
+}
+
+/** Resolves once the phone has reported its voices (or after ~3 seconds). */
+export function voicesReady() {
+  refreshVoices();
+  if (voices.length || !voiceAvailable()) return Promise.resolve(voices);
+  return new Promise((resolve) => {
+    const done = () => {
+      listeners.delete(done);
+      clearTimeout(timer);
+      resolve(voices);
+    };
+    const timer = setTimeout(done, 3000);
+    listeners.add(done);
+  });
+}
+
+/** Every voice the browser reports (all languages), for the Settings list. */
+export function allVoices() {
+  refreshVoices();
+  return voices.slice();
+}
+
+/** English voices, best first. */
+export function narrationVoices() {
+  refreshVoices();
+  return englishVoices(voices);
+}
+
+/** The voice narration will use right now (null = phone default). */
+export function currentVoice() {
+  refreshVoices();
+  return voice || chooseVoice(voices, prefs.voiceURI);
+}
+
+/** The voiceURI saved in Settings, or "" for automatic. */
+export function savedVoiceURI() {
+  return prefs.voiceURI || "";
+}
+
+/** Save a voice choice ("" = pick automatically). */
+export function setVoiceURI(uri) {
+  if (uri) prefs.voiceURI = uri;
+  else delete prefs.voiceURI;
+  savePrefs();
+  voice = chooseVoice(voices, prefs.voiceURI);
+}
+
+function utterance(text, v) {
+  const u = new SpeechSynthesisUtterance(text);
+  if (v) {
+    u.voice = v;
+    // iOS can ignore .voice when the language doesn't match it.
+    u.lang = v.lang;
+  }
+  u.rate = 1;
+  u.pitch = 1;
+  return u;
+}
+
+/** Plays a sample of a voice, even if narration is switched off. */
+export function previewVoice(uri) {
+  if (!voiceAvailable()) return;
+  stopSpeaking();
+  const v = chooseVoice(voices, uri || prefs.voiceURI);
+  speechSynthesis.speak(utterance("Why does a steel ship float? Let's find out together.", v));
+}
 
 /** Reads text aloud (if the voice is on). Strips formatting marks first. */
 export function speak(text) {
@@ -156,12 +235,7 @@ export function speak(text) {
     .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
     .trim();
   if (!clean) return;
-  const u = new SpeechSynthesisUtterance(clean);
-  const v = pickVoice();
-  if (v) u.voice = v;
-  u.rate = 1.02;
-  u.pitch = 1;
-  speechSynthesis.speak(u);
+  speechSynthesis.speak(utterance(clean, currentVoice()));
 }
 
 export function stopSpeaking() {
