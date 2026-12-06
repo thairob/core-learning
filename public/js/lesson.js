@@ -225,7 +225,7 @@ ${concepts.map((c) => `- ${describe(c)}\n  Avoid these formats for it (used rece
 ${learnerText(learner, field)}
 
 Write one or two questions per concept (two for weak spots), 3 to 8 questions in total, using at least three different formats overall, with at least one scenario question. Put "intro" as one friendly sentence that sets up the review.`;
-    return { mode: "review", user, schema: reviewSchema(reviewIds), effort: "low" };
+    return { mode: "review", user, schema: reviewSchema(reviewIds), effort: "low", strict: true, maxTokens: 16000 };
   }
 
   const c = inField(body.new_id);
@@ -279,6 +279,11 @@ Where you can, connect the review question to today's concept.`
     user,
     schema: lessonSchema({ newId: c.id, recallId: recall?.id, reviewIds: reviews.map((r) => r.id), activity, game }),
     effort: "medium",
+    // The full lesson shape is too big for the API's structured outputs
+    // ("compiled grammar is too large"), so it's described in the prompt and
+    // checked in the app instead.
+    strict: false,
+    maxTokens: 32000,
     meta: { new_id: c.id, recall_id: recall?.id || null, review_ids: reviews.map((r) => r.id), activity, game },
   };
 }
