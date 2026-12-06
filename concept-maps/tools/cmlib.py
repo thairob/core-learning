@@ -1,5 +1,9 @@
 import json, sys
 F="foundation"; A="application"; P="parallel"
+# Hands-on activity types the app can build a lesson around:
+# growth = money over time with sliders; jars = split an amount into jars;
+# sort = put items into buckets; choices = a story where your choices have consequences.
+INTERACTIVE_TYPES=("growth","jars","sort","choices")
 def L(to,t,why): return {"to":to,"type":t,"why":why}
 class Field:
     def __init__(s,fid,name,units,locale="US"):
@@ -9,6 +13,13 @@ class Field:
         s.C.append({"id":f"{s.fid}.{id}","name":name,"unit":unit,"order":len(s.C)+1,"summary":summary,
           "prereqs":[f"{s.fid}.{p}" for p in prereqs],"hook":hook,"links":links,"sources":sources,
           "facts_that_change":changes or [],"heavy":heavy})
+    def interactives(s,mapping):
+        """Assign each concept the hands-on activity its lesson is built around."""
+        for x in s.C:
+            k=x["id"].split(".",1)[1]
+            if k in mapping:
+                assert mapping[k] in INTERACTIVE_TYPES, mapping[k]
+                x["interactive"]=mapping[k]
     def finish(s,path):
         ids={x["id"]:x for x in s.C}; err=[]
         if len(ids)!=len(s.C): err.append("duplicate ids")

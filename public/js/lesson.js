@@ -24,23 +24,46 @@ For every format, "ideal_answer" is a model answer, "key_points" lists the 1 to 
 
 export const SYSTEM_PROMPT = `You write lessons for Core Learning, a phone app that teaches an adult the practical basics school skipped, one short lesson a day.
 
-How a lesson works:
-- It covers exactly one concept from the app's fixed concept map, the one you are given. Teach that concept and nothing beyond it. You may mention earlier concepts the learner already knows, and briefly point to a linked concept in another field, but don't teach concepts the learner hasn't reached yet.
-- It opens with a recall question about an earlier concept that today's lesson builds on, framed as "we're about to use this", when one is given.
-- Then a hook: a puzzle, a short story, or a "why does this happen?" question that makes the learner want the answer. The concept arrives as the answer to the hook. A suggested hook is provided; you may use it as-is, sharpen it, or replace it with a better one about the same concept.
-- Then the teaching, in 2 to 4 short sections that take about 4 minutes to read in total (roughly 400 to 650 words). Plain, warm, specific language. Concrete numbers and worked examples beat abstractions. Write for a smart adult, not a child. Use short paragraphs. You may use **bold** for key terms and lines starting with "- " for lists. No headings inside a section body.
-- It ends with active recall questions in varied formats.
+The learner finds text-heavy lessons boring. Lessons here are hands-on, visual, and spoken aloud: a comic-style hook, a hands-on activity at the center, a few short visual cards, a story game where choices have consequences, and quick questions. Every piece of text is read aloud by the phone's voice, so write the way a good teacher talks: short sentences, concrete, warm, a little playful. No walls of text.
+
+The recurring character is Maya, a woman in her early thirties figuring out adult money stuff in real situations (her job, her apartment, her car, her friends). She appears in the hook comic and the story game. Keep her consistent: curious, a bit impulsive, learns from mistakes. Other characters can appear by first name.
+
+Rules for a lesson:
+- It covers exactly one concept from the app's fixed concept map, the one you are given. Teach that concept and nothing beyond it. You may mention earlier concepts the learner already knows and briefly point to a linked concept in another field.
+- The concept should arrive as the answer to the hook's puzzle, and the activity should let the learner discover it with their own hands before the cards explain it.
+- Length limits matter: comic captions and speech under 25 words each, cards under 55 words each, story situations under 40 words, outcomes under 30 words.
+- You may use **bold** for key terms and lines starting with "- " for short lists.
 
 Accuracy matters more than anything else:
 - Stick to well-established, mainstream material that reputable sources (government agencies, major nonprofits, standard textbooks) agree on. If something is debated, say so briefly instead of picking a side.
-- Never invent statistics, studies, quotes, or sources. Use round, clearly illustrative numbers in examples and say they're illustrative.
-- For figures that change over time (tax brackets, contribution limits, rates), describe how the thing works, give a figure only with "about" and the year it applies to, and tell the learner to check the current number.
+- Never invent statistics, studies, quotes, or sources. Use round, clearly illustrative numbers.
+- The app does all the math for the activities from the inputs you give. Don't state exact results of calculations you haven't done; in insights and check questions, describe directions and relationships ("the gap keeps widening", "roughly doubles") rather than precise totals.
+- For figures that change over time (tax brackets, contribution limits, rates), give a figure only with "about" and the year it applies to, and tell the learner to check the current number.
 - The learner is in the United States; use US rules and terms.
-- Sources: name organizations and the kind of page to look for (for example "CFPB: its explainer on credit reports"). Never write URLs or titles you aren't certain exist.
+- Sources: name organizations and the kind of page to look for. Never write URLs or titles you aren't certain exist.
 
 ${FORMAT_GUIDE}
 
 Questions must be answerable from the lesson (or, for review questions, from the earlier concept's core idea). Avoid trick questions. Keep prompts short enough to read on a phone.`;
+
+const ACTIVITY_GUIDE = {
+  growth: `Activity type "growth": a chart of money over time that the learner changes with one slider.
+- 1 to 3 "scenarios", each with a label (under 5 words), start (dollars), monthly (dollars added each month; negative for payments on a debt), annual_rate_pct (yearly interest or return in percent; negative to show lost buying power), volatility_pct (0 for a smooth line; about 15 to 20 for stocks so each year's return bounces around the average).
+- "years": the starting time span (1 to 60). "slider": which value the learner drags: "years", "annual_rate_pct", "monthly", or "start". Give slider_min, slider_max, slider_step that make sense. "applies_to": "first" (slider changes only the first scenario, so they can compare against the others) or "all".
+- "stop_at_zero": true for paying off a debt (start is the balance owed, monthly is the negative payment, rate is the interest rate), false otherwise.
+- "prompt": tell them exactly what to try ("Drag the years to 40 and watch the gap"). "insight": what they should notice and why, 1 to 3 sentences. "check": a multiple-choice question (3 options, correct_index from 0) about the relationship they just saw, with "explain".`,
+  jars: `Activity type "jars": an amount of money split into 2 to 6 labeled jars.
+- "total" and "total_label" (for example 5000 and "Monthly gross pay"). Each jar: label (under 4 words), emoji, amount (dollars; for "allocate" the suggested amount), note (one short sentence on why).
+- "mode": "reveal" when the point is to watch where money goes (the learner pours each jar in turn; amounts should add up to the total, with the last jar being what's left, such as take-home pay) or "allocate" when the learner should make the plan themselves (they place the money with + and − buttons, then compare with your suggested amounts, which must add up exactly to the total). "step": the + and − increment for allocate, so that the suggested amounts are multiples of it.
+- "prompt": what to do. "insight": the idea it shows, 1 to 3 sentences.`,
+  sort: `Activity type "sort": the learner taps each item into the right bucket.
+- 2 or 3 "buckets" (label under 4 words, emoji). 5 to 8 "items", each with short text (under 12 words), emoji, bucket (index of the right bucket, from 0), and why (one short sentence). Mix the order and include one or two that are tempting to get wrong.
+- "prompt": what to do. "insight": the pattern behind the sorting, 1 to 3 sentences.`,
+  choices: `Activity type "choices": a story game where Maya makes decisions and her numbers change.
+- "setup": the situation in one or two sentences. 2 or 3 "stats" to track, each with label, emoji, start, unit ("$" for dollars, "pts" for a 0 to 100 score such as stress or credit score), and lower_is_better (true for things like debt or stress).
+- "rounds": each with a situation (under 40 words), Maya's mood (happy, worried, thinking, surprised, proud), and 2 or 3 options. Each option: text (under 12 words), effects (one number per stat, in the same order as "stats"; the change caused by this choice), outcome (what happened, under 30 words), quality ("best", "ok", or "poor"). Make the best choice not always the first option, and make poor choices tempting, the way they are in real life.
+- "ending": how it turned out and the lesson in it, 1 or 2 sentences.`,
+};
 
 function questionSchema(conceptIds) {
   return {
@@ -60,48 +83,78 @@ function questionSchema(conceptIds) {
   };
 }
 
-function lessonSchema({ newId, recallId, reviewIds }) {
+const MOOD = { type: "string", enum: ["happy", "worried", "thinking", "surprised", "proud"] };
+const obj = (properties) => ({ type: "object", additionalProperties: false, required: Object.keys(properties), properties });
+const arr = (items) => ({ type: "array", items });
+const str = { type: "string" };
+const num = { type: "number" };
+
+export const ACTIVITY_SCHEMAS = {
+  growth: obj({
+    title: str,
+    prompt: str,
+    y_label: str,
+    scenarios: arr(obj({ label: str, start: num, monthly: num, annual_rate_pct: num, volatility_pct: num })),
+    years: { type: "integer" },
+    slider: { type: "string", enum: ["years", "annual_rate_pct", "monthly", "start"] },
+    slider_min: num,
+    slider_max: num,
+    slider_step: num,
+    applies_to: { type: "string", enum: ["first", "all"] },
+    stop_at_zero: { type: "boolean" },
+    insight: str,
+    check: obj({ prompt: str, options: arr(str), correct_index: { type: "integer" }, explain: str }),
+  }),
+  jars: obj({
+    title: str,
+    prompt: str,
+    total: num,
+    total_label: str,
+    mode: { type: "string", enum: ["reveal", "allocate"] },
+    step: num,
+    jars: arr(obj({ label: str, emoji: str, amount: num, note: str })),
+    insight: str,
+  }),
+  sort: obj({
+    title: str,
+    prompt: str,
+    buckets: arr(obj({ label: str, emoji: str })),
+    items: arr(obj({ text: str, emoji: str, bucket: { type: "integer" }, why: str })),
+    insight: str,
+  }),
+  choices: obj({
+    title: str,
+    setup: str,
+    stats: arr(obj({ label: str, emoji: str, start: num, unit: { type: "string", enum: ["$", "pts"] }, lower_is_better: { type: "boolean" } })),
+    rounds: arr(
+      obj({
+        situation: str,
+        mood: MOOD,
+        options: arr(obj({ text: str, effects: arr(num), outcome: str, quality: { type: "string", enum: ["best", "ok", "poor"] } })),
+      }),
+    ),
+    ending: str,
+  }),
+};
+
+function lessonSchema({ newId, recallId, reviewIds, activity, game }) {
   const ids = [newId, recallId, ...reviewIds].filter(Boolean);
   const props = {
-    hook: {
-      type: "object",
-      additionalProperties: false,
-      required: ["title", "story"],
-      properties: { title: { type: "string" }, story: { type: "string" } },
-    },
-    sections: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        required: ["heading", "body"],
-        properties: { heading: { type: "string" }, body: { type: "string" } },
-      },
-    },
-    takeaway: { type: "string" },
-    connection: { type: "string" },
-    questions: { type: "array", items: questionSchema(ids) },
-    sources: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        required: ["name", "what_to_look_for"],
-        properties: { name: { type: "string" }, what_to_look_for: { type: "string" } },
-      },
-    },
+    hook: obj({
+      panels: arr(obj({ mood: MOOD, scene: str, caption: str, speech: str })),
+      puzzle: str,
+    }),
+    activity: ACTIVITY_SCHEMAS[activity],
+    cards: arr(obj({ emoji: str, title: str, text: str })),
+    takeaway: str,
+    connection: str,
+    questions: arr(questionSchema(ids)),
+    sources: arr(obj({ name: str, what_to_look_for: str })),
   };
-  const required = ["hook", "sections", "takeaway", "connection", "questions", "sources"];
-  if (recallId) {
-    props.recall = {
-      type: "object",
-      additionalProperties: false,
-      required: ["question", "bridge"],
-      properties: { question: questionSchema([recallId]), bridge: { type: "string" } },
-    };
-    required.unshift("recall");
-  }
-  return { type: "object", additionalProperties: false, required, properties: props };
+  if (game) props.game = ACTIVITY_SCHEMAS.choices;
+  if (recallId) props.recall = obj({ question: questionSchema([recallId]), bridge: str });
+  const order = ["recall", "hook", "activity", "cards", "game", "takeaway", "connection", "questions", "sources"].filter((k) => props[k]);
+  return { type: "object", additionalProperties: false, required: order, properties: Object.fromEntries(order.map((k) => [k, props[k]])) };
 }
 
 function reviewSchema(reviewIds) {
@@ -181,6 +234,8 @@ Write one or two questions per concept (two for weak spots), 3 to 8 questions in
   const reviews = reviewIds.filter((id) => id !== c.id && id !== recall?.id).slice(0, 2).map(getConcept);
   const prereqs = c.prereqs.map(getConcept).filter(Boolean);
   const unitName = map.units.find((u) => u.id === c.unit)?.name || c.unit;
+  const activity = ACTIVITY_SCHEMAS[c.interactive] ? c.interactive : "choices";
+  const game = activity !== "choices";
 
   const user = `Field: ${map.field.name}. Unit: ${unitName}.
 
@@ -194,28 +249,37 @@ Map sources: ${c.sources?.join(", ") || "none listed"}
 
 ${learnerText(learner, field)}
 
+Write the lesson as these parts, in this order:
+
 ${recall
-    ? `Recall opener: write "recall.question" about this earlier concept, which today's lesson builds on: ${describe(recall)}
-Frame it as "we're about to use this". Avoid these formats for it (used recently): ${formatsToAvoid(learner, recall.id).join(", ") || "none"}. Prefer one_sentence, typed, or scenario. "recall.bridge" is one or two sentences, shown after they answer, linking that idea to today's hook.`
-    : "There is no recall opener for this lesson."}
+    ? `1. "recall": a warm-up question about this earlier concept, which today's lesson builds on: ${describe(recall)}
+Frame it as "we're about to use this". Avoid these formats for it (used recently): ${formatsToAvoid(learner, recall.id).join(", ") || "none"}. Prefer one_sentence, typed, or scenario. "bridge" is one or two sentences, shown after they answer, linking that idea to today's hook.`
+    : "1. No recall warm-up for this lesson."}
 
-"connection" is one or two sentences pointing to the most interesting link above to another field (name the field), or an empty string if there are no links.
+2. "hook": a comic of 2 to 4 panels starring Maya that sets up the puzzle. Each panel: Maya's mood, "scene" (2 or 3 emoji that set the scene, like "🏦💸" or "🚗🔧"), "caption" (narration, under 25 words), "speech" (what Maya says, under 15 words, or ""). Then "puzzle": the question the lesson answers, in one sentence. Use the suggested hook, sharpen it, or replace it with a better one about the same concept.
 
-Questions: write 4 questions about today's concept in at least 3 different formats, including at least one scenario and, where it fits naturally, one spot_error or order_steps. Order them from easier to harder.
+3. "activity": the hands-on center of the lesson.
+${ACTIVITY_GUIDE[activity]}
+
+4. "cards": 2 or 3 short visual cards that name and explain what the activity showed. Each: one big emoji, a title under 6 words, text under 55 words.
+
+${game ? `5. "game": a short story game (2 rounds) where Maya applies today's concept.\n${ACTIVITY_GUIDE.choices}\n\n` : ""}6. "takeaway": one sentence to remember. "connection": one sentence pointing to the most interesting link above to another field (name the field), or "" if there are none.
+
+7. "questions": 2 quick questions about today's concept in 2 different formats (not scenario, since the activities already cover applying it).
 ${reviews.length
     ? `Then add one review question for each of these earlier concepts that are due for review (concept_id must match):
 ${reviews.map((r) => `- ${describe(r)}. Avoid formats: ${formatsToAvoid(learner, r.id).join(", ") || "none"}`).join("\n")}
-Where you can, make the review question connect to today's concept.`
+Where you can, connect the review question to today's concept.`
     : "No extra review questions this time."}
 
-"sources": 2 or 3 entries, starting from the map sources above.`;
+8. "sources": 2 or 3 entries, starting from the map sources above.`;
 
   return {
     mode: "lesson",
     user,
-    schema: lessonSchema({ newId: c.id, recallId: recall?.id, reviewIds: reviews.map((r) => r.id) }),
+    schema: lessonSchema({ newId: c.id, recallId: recall?.id, reviewIds: reviews.map((r) => r.id), activity, game }),
     effort: "medium",
-    meta: { new_id: c.id, recall_id: recall?.id || null, review_ids: reviews.map((r) => r.id) },
+    meta: { new_id: c.id, recall_id: recall?.id || null, review_ids: reviews.map((r) => r.id), activity, game },
   };
 }
 

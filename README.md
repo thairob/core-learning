@@ -10,20 +10,25 @@ What works now, for personal finance:
 
 - "Pick a field, or should I choose?" on the home screen (the other five fields show as coming soon).
 - Each lesson is chosen from the concept map: the next concept whose prerequisites you've learned, preferring one that builds on something due for review.
-- A lesson opens with a recall question on an earlier concept it builds on, then a hook, a short lesson, a takeaway with a cross-field connection, and questions.
-- Seven question formats: quick answer, name it (reverse), fill in the blank, spot the error, put in order, one sentence, and use it (scenario). Formats rotate so a concept isn't asked the same way twice in a row.
-- Confidence bets on every question. A confident mistake gets an explanation of the mix-up, a follow-up question in a different format before the lesson ends, and an early review.
-- Spaced review runs in the background. Due concepts show up inside new lessons as review questions, and you can tap a learned concept under "Your concepts" to quiz yourself.
+- Lessons are hands-on, visual, and spoken:
+  - A recall warm-up on an earlier concept the lesson builds on.
+  - A comic-style hook starring Maya, the recurring character, ending in a puzzle.
+  - A hands-on activity at the center. Each concept in the map is assigned one of four: **growth** (a chart of money over time you change with a slider), **jars** (watch money pour into jars, or plan it yourself with + and −), **sort** (tap items into the right bucket), and **choices** (a story game where Maya's decisions change her numbers).
+  - Two or three short visual cards, then a short choices game where Maya applies the idea.
+  - Quick questions in varied formats, with confidence bets.
+- Narration with the phone's built-in voice, sound effects, and on/off buttons for both in the header.
+- The AI only fills in numbers, labels, and story text. The app does the math for every chart, so numbers on screen are calculated, not guessed.
+- Confident mistakes get an explanation, a follow-up question in a different format, and an early review. Spaced review runs in the background.
 - Progress is saved on the phone only, with backup and restore in Settings.
 
-Not built yet: the visual knowledge map, the other five fields, and checked source links.
+Not built yet: the visual knowledge map, the other five fields, checked source links, and visual activities in review-only sessions (those are still questions).
 
 ### How it's put together
 
 - It's a static website published by GitHub Pages (see `.github/workflows/pages.yml`). There's no server of our own.
 - `public/` is the app: plain HTML, CSS, and JavaScript. `scripts/build-site.mjs` copies it into `_site/` along with the concept maps (`concept-maps/*.json` become `maps/`), so the maps stay the single source of truth.
 - The app calls the Claude API straight from the phone, using an API key the user pastes into Settings. The key is stored only in the phone's local storage and sent only to Anthropic. It is never in the code.
-- `public/js/store.js` holds progress, spaced review, and lesson choice. `public/js/lesson.js` builds the prompts and checks that every concept requested exists in the map, so the AI can't wander outside it. `public/js/ai.js` talks to Claude. `public/js/app.js` is the screens.
+- `public/js/store.js` holds progress, spaced review, and lesson choice. `public/js/lesson.js` builds the prompts and checks that every concept requested exists in the map, so the AI can't wander outside it. `public/js/ai.js` talks to Claude. `public/js/interactives.js` holds the four activities, `public/js/visuals.js` draws Maya and the charts, `public/js/audio.js` handles narration and sound effects, and `public/js/app.js` is the screens.
 - `public/js/vendor/anthropic.js` is a browser copy of the official Anthropic SDK, so no code is loaded from other websites. Rebuild it with `npm install && npm run vendor`.
 - Lessons use Claude Opus 5.5 (`claude-opus-5-5`).
 

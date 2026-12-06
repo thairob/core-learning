@@ -12,6 +12,7 @@ for d in D.values():
 nolink=[c["id"] for d in D.values() for c in d["concepts"] if not c["links"] and c["id"] not in inb]
 print("isolated:",nolink)
 out=sys.argv[2]
+ACT={"growth":"growth chart with sliders","jars":"split money into jars","sort":"sort items into buckets","choices":"story with choices and consequences"}
 for k,d in D.items():
     o=[f"# {d['field']['name']} concept map\n",f"{len(d['concepts'])} concepts in teaching order, US-focused. Generated from `{names[k]}.json`, which is the source of truth.\n",
        "Each concept lists its hook, what it builds on, links to other fields (foundation = the other concept explains this one; application = this concept shows up there; parallel = same idea elsewhere), sources, and facts the app must not hardcode.\n"]
@@ -23,6 +24,7 @@ for k,d in D.items():
             o.append(f"- **Builds on:** {', '.join(ids[p]['name'] for p in c['prereqs']) or 'nothing (entry point)'}")
             if c["links"]: o.append("- **Links out:** "+"; ".join(f"{ids[l['to']]['name']} ({fname[l['to'].split('.')[0]]}, {l['type']}): {l['why']}" for l in c["links"]))
             if c["id"] in inb: o.append("- **Linked from:** "+", ".join(f"{ids[x]['name']} ({fname[x.split('.')[0]]})" for x in inb[c["id"]]))
+            if c.get("interactive"): o.append(f"- **Activity:** {ACT[c['interactive']]}")
             o.append(f"- **Sources:** {', '.join(c['sources'])}")
             if c["facts_that_change"]: o.append(f"- **Changes over time:** {'; '.join(c['facts_that_change'])}")
             o.append("")

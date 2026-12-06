@@ -1,6 +1,6 @@
 // Offline shell: the app's own files and concept maps load even with a bad
 // connection. Calls to Anthropic (a different site) are never cached.
-const CACHE = "core-learning-v3";
+const CACHE = "core-learning-v4";
 const SHELL = [
   "./",
   "index.html",
@@ -12,6 +12,9 @@ const SHELL = [
   "js/lesson.js",
   "js/ai.js",
   "js/mock.js",
+  "js/audio.js",
+  "js/visuals.js",
+  "js/interactives.js",
   "js/vendor/anthropic.js",
   "icons/icon-192.png",
   "icons/apple-touch-icon.png",

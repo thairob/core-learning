@@ -17,6 +17,12 @@ test("lesson request stays in the map and has a strict schema", () => {
   assert.match(r.user, /Emergency fund/);
   assert.match(r.user, /Cash flow/);
   assert.ok(r.schema.required.includes("recall"));
+  assert.equal(r.meta.activity, "choices");
+  assert.ok(!r.schema.required.includes("game"), "choices lessons don't add a second game");
+  const g = buildLessonRequest({ field: "pf", new_id: "pf.compound_interest", recall_id: "pf.interest_apr_apy", learner: {} });
+  assert.equal(g.meta.activity, "growth");
+  assert.ok(g.schema.required.includes("game"));
+  assert.ok(g.schema.properties.activity.properties.scenarios);
   walk(r.schema, (s) => {
     if (s.type === "object") {
       assert.equal(s.additionalProperties, false);
